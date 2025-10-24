@@ -46,7 +46,7 @@ mwp provides logging and the replay of:
 * BulletGCSS logs
 * Ardupilot (`.bin`) log
 
-Log replay requires tools from the [flightlog2x](https://codeberg.org/stronnag/bbl2kml) project.
+Log replay requires tools from the [flightlog2x](https://codeberg.org/stronnag/flightlog2kml) project.
 
 mwp also proivdes legacy suport for Multiwii navigation functions.
 
