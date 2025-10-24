@@ -37,7 +37,7 @@ go build -ldflags "-w -s"
 
 Place the resulting `wintz` / `wintz.exe` somewhere that mwp can find it.
 
-Note: You can download the Windows `wintz.exe` from [wiki assets](https://github.com/stronnag/mwptools/wiki/assets/mwp-misc-windows-exe.zip) .
+Note: You can download the Windows `wintz.exe` from [wiki assets](https://codeberg.org/stronnag/mwptools/wiki/assets/mwp-misc-windows-exe.zip) .
 
 ## On POSIX platforms
 

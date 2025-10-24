@@ -1,4 +1,4 @@
-module github.com/stronnag/mwptools/samples/set-test
+module codeberg.org/stronnag/mwptools/samples/set-test
 
 go 1.15
 

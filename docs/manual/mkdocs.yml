@@ -1,9 +1,9 @@
 site_name: mwptools
 site_description: Mission Planner, Ground Control Station, Log Replay
 site_author: Jonathan Hudson
-copyright: Copyright &copy; 2014 - 2025 <a href="https://github.com/stronnag/mwptools">Jonathan Hudson</a>
+copyright: Copyright &copy; 2014 - 2025 <a href="https://codeberg.org/stronnag/mwptools">Jonathan Hudson</a>
 repo_name: Github
-repo_url: https://github.com/stronnag/mwptools/
+repo_url: https://codeberg.org/stronnag/mwptools/
 edit_uri: edit/master/docs/manual/docs/
 
 theme:
@@ -123,6 +123,6 @@ nav:
 
 extra:
     inav: "[INAV](https://github.com/iNavFlight/inav)"
-    mwp: "[mwp](https://github.com/stronnag/mwptools)"
-    bbl2kml: "[bbl2kml](https://github.com/stronnag/bbl2kml)"
+    mwp: "[mwp](https://codeberg.org/stronnag/mwptools)"
+    bbl2kml: "[flightlog2kml](https://codeberg.org/stronnag/flightlog2kml)"
     impload: "[impload](https://codeberg.org/stronnag/impload)"

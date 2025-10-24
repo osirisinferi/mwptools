@@ -39,6 +39,6 @@ Once mwp has transmitted the desired location (WP#255), mwp will interrogate the
 
 It's probably 6 years since anyone has used this sort of INAV functionality, so take care. In particular, I'm not sure how well the altitude item works (in the firmware, mwp appears to send the correct data). So start will plenty of altitude and `0` as the altitude setting.
 
-Note also that this has not been flight tested; the images and data tests have been done using the INAV  SITL (software in the loop), i.e. running INAV firmware as a desktop application, with [fl2sitl]( https://github.com/stronnag/bbl2kml/wiki/fl2sitl) as the (trivial) sensor provider and [ser2tcp]( https://github.com/stronnag/bbl2kml/tree/master/tools/ser2tcp) allowing a physical RX/TX to be used with the SITL.
+Note also that this has not been flight tested; the images and data tests have been done using the INAV  SITL (software in the loop), i.e. running INAV firmware as a desktop application, with [fl2sitl]( https://codeberg.org/stronnag/flightlog2kml/wiki/fl2sitl) as the (trivial) sensor provider and [ser2tcp]( https://codeberg.org/stronnag/flightlog2kml/tree/master/tools/ser2tcp) allowing a physical RX/TX to be used with the SITL.
 
 In the event that someone flight tests this, a mwp "stderr" log and a blackbox log would be appreciated.

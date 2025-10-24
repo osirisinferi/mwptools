@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	//	geo "github.com/stronnag/bbl2kml/pkg/geo"
 	kml "github.com/twpayne/go-kml"
 	"github.com/twpayne/go-kml/icon"
 	"image/color"

@@ -21,7 +21,7 @@ internal const string GSK_NOTICE="""Setting "GSK_RENDERER=cairo" for maximum GPU
 	Export an alternate value from `~/.config/mwp/cmdopts`, `.profile`,
 	`/etc/environment` or `~/.config/environment.d/` to use a potentially
 	more performant setting, see:
-	https://stronnag.github.io/mwptools/mwp-Gtk4-migration-guide/#display-variables-tweaks
+	https://stronnag.codeberg.page/mwptools/mwp-Gtk4-migration-guide/#display-variables-tweaks
 """;
 
 namespace Mwp {

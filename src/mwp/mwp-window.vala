@@ -656,7 +656,7 @@ namespace Mwp {
 		}
 
 		private void launch_manual() {
-			var ul = new Gtk.UriLauncher("https://stronnag.github.io/mwptools/");
+			var ul = new Gtk.UriLauncher("https://stronnag.codeberg.page/mwptools/");
 			ul.launch.begin(null, null);
 		}
 

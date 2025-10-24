@@ -91,7 +91,7 @@ The following  binary components are from the [Msys2](https://www.msys2.org/) Pr
 Also included (replay tools):
 
 * INAV `blackbox_decode` : GPL3 [https://github.com/iNavFlight/blackbox-tools](https://github.com/iNavFlight/blackbox-tools)
-* `fl2ltm` `flightlog2kml` : GPL3 [https://github.com/stronnag/bbl2kml](https://github.com/stronnag/bbl2kml)
+* `fl2ltm` `flightlog2kml` : GPL3 {{ bbl2kml }}
 
 ## Post Install Tasks
 

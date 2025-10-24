@@ -62,7 +62,7 @@ sudo apt $CONFIRM install libsdl2-compat-dev || sudo apt $CONFIRM install libsdl
 
 [ -n "$DEPSONLY" ] && exit
 
-git clone --depth 1 https://github.com/stronnag/mwptools
+git clone --depth 1 https://coderberg.org/stronnag/mwptools
 (
   mkdir -p ~/.local/bin
   cd mwptools
@@ -73,4 +73,4 @@ git clone --depth 1 https://github.com/stronnag/mwptools
 echo
 echo "If all went OK, you should have mwp(tools) in $HOME/.local/bin"
 echo "Please ensure that $HOME/.local/bin is on your PATH"
-echo "Don't forget to install replay tools, see https://stronnag.github.io/mwptools/replay-tools/"
+echo "Don't forget to install replay tools, see https://stronnag.codeberg.org/mwptools/replay-tools/"

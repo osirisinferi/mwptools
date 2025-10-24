@@ -350,7 +350,7 @@ class FCMgr :Object {
     }
 
     private void dump_diff() {
-        const string intro="# mwptools / fc-cli dump at %s\n# fc-cli is a toolset # (fc-set, fc-get) to manage\n# iNav / βF CLI diff backup and restore\n# <https://github.com/stronnag/mwptools>\n\n";
+        const string intro="# mwptools / fc-cli dump at %s\n# fc-cli is a toolset # (fc-set, fc-get) to manage\n# iNav / βF CLI diff backup and restore\n# <https://codeberg.org/stronnag/mwptools>\n\n";
         var dt = new DateTime.now_local();
         string fn = (filename == null) ? "/tmp/dump.txt" : filename;
         int fd = Posix.open (fn, Posix.O_TRUNC|Posix.O_CREAT|Posix.O_WRONLY, 0640);

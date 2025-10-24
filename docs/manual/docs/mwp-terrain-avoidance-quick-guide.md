@@ -37,7 +37,7 @@ So it looks good. Or does it?
 
 ## Terrain may not be the only hazard
 
-The terrain analysis is only as good as the terrain data. If we zoom in closely, or look at a difference map source (e.g. OpenTopo), or examine the route in 3D (Google Earth) via [flightlog2kml / mission2kml](https://github.com/stronnag/bbl2kml), maybe from [fl2xui](https://github.com/stronnag/fl2xui) we can see another hazard. Between WP36-WP37 and WP47-WP48 there are high voltage overhead transmission lines. Hitting these, or at WP48, the tower would be sub-optimal.
+The terrain analysis is only as good as the terrain data. If we zoom in closely, or look at a difference map source (e.g. OpenTopo), or examine the route in 3D (Google Earth) via [flightlog2kml / mission2kml](https://codeberg.org/stronnag/flightlog2kml), maybe from [fl2xui](https://codeberg.org/stronnag/fl2xui) we can see another hazard. Between WP36-WP37 and WP47-WP48 there are high voltage overhead transmission lines. Hitting these, or at WP48, the tower would be sub-optimal.
 
 ![Wire alert](images/ta_wires-2d.avif){: width="30%" }
 ![Tower alert](images/ta_wires-3d.avif){: width="30%" }

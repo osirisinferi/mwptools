@@ -22,7 +22,7 @@ namespace About {
 	public void show_about () {
 		string[] developers = { "Jonathan Hudson" };
 		//		string release_notes = "<p>This release adds the following features:</p>\n<ul><li>GTK4 UI</li>\n  <li>Shumate Map layer.</li>\n  <li>Bug fixes and performance improvements.</li>\n</ul>\n\n";
-		var release_notes = "<p>For release info, please see : https://github.com/stronnag/mwptools/releases</p>";
+		var release_notes = "<p>For release info, please see : https://codeberg.org/stronnag/mwptools/releases</p>";
 		var copyright = "© 2014-%d Jonathan Hudson".printf(new DateTime.now_local().get_year());
 
 		var details = "\"A mission planner for the rest of us\"\n\nCommit: %s\n".printf(MwpVers.get_build());
@@ -37,19 +37,19 @@ namespace About {
 					documenters = developers,
 					copyright = copyright,
 					license_type = Gtk.License.GPL_3_0,
-					issue_url = "https://github.com/stronnag/mwptools/issues",
+					issue_url = "https://codeberg.org/stronnag/mwptools/issues",
 					comments = details,
-					website = "https://stronnag.github.io/mwptools/",
+					website = "https://stronnag.codeberg.page/mwptools/",
 					release_notes = release_notes,
 					release_notes_version = avers,
 					debug_info = dbgstr,
-					support_url = "https://stronnag.github.io/mwptools/mwp_support/"
+					support_url = "https://stronnag.codeberg.page/mwptools/mwp_support/"
 					};
 
-		about.add_link("User Gude", "https://stronnag.github.io/mwptools/");
-		about.add_link("Github Repository", "https://github.com/stronnag/mwptools");
+		about.add_link("User Gude", "https://stronnag.codeberg.page/mwptools/");
+		about.add_link("Github Repository", "https://codeberg.org/stronnag/mwptools");
 
-		about.add_link("Flightlog2kml", "https://github.com/stronnag/bbl2kml");
+		about.add_link("Flightlog2kml", "https://codeberg.org/stronnag/flightlog2kml");
 		about.add_link("Blackbox decode", "https://github.com/iNavFlight/blackbox-tools");
 		about.width_request = 600;
 		about.present (Mwp.window);

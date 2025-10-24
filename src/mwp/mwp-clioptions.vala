@@ -141,7 +141,7 @@ namespace Cli {
 					StringBuilder vsb = new StringBuilder();
 					vsb.append_printf("Failed to find \"%s\" on $PATH", s);
 					if(si == 0 || si > 4) {
-						vsb.append("; see https://stronnag.github.io/mwptools/replay-tools/");
+						vsb.append("; see https://stronnag.codeberg.page/mwptools/replay-tools/");
 					}
 					vsb.append_c('\n');
 					MWPLog.message(vsb.str);

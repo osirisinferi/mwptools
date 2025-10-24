@@ -39,7 +39,7 @@ and knowing that the land rises to the north and west, we can check that we do i
 
 where:
 
-* `west_field.mission` is the MW-XML mission file (via [mwp](https://github.com/stronnag/mwptools), INAV configurator, [ezgui, mission planner for INAV] or [impload](https://codeberg.org/stronnag/impload))
+* `west_field.mission` is the MW-XML mission file (via [mwp](https://codeberg.org/stronnag/mwptools), INAV configurator, [ezgui, mission planner for INAV] or [impload](https://codeberg.org/stronnag/impload))
 * the `--home lat,lon` option defines the home position (which may also be set by the environment variable `MWP_HOME`), the command line having preference. Note that for modern {{ mwp }} generated mission files, this information is provided in the mission file.
 * The graphical output is `profile.svg`, via the `--plotfile` option.
 
@@ -113,7 +113,7 @@ Note that while OpenTopo appears to be an accurate web service, it has significa
 
 For these reasons, {{ mwp }} used locally hosted Mapzen DEMs.
 
-There is a more detailed analysis of the available DEMs [on the wiki](https://github.com/stronnag/mwptools/wiki/Comparison-of-Digital-Elevations-Models-%28DEMs%29).
+There is a more detailed analysis of the available DEMs [on the wiki](https://codeberg.org/stronnag/mwptools/wiki/Comparison-of-Digital-Elevations-Models-%28DEMs%29).
 
 ## So who's right?
 

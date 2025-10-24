@@ -91,9 +91,9 @@ hr {
 }
 
 /* display external links with icon */
-div.md-content a[href^="http://"]:not([href*="stronnag.gitlab.io"]):after,
-div.md-content a[href^="https://"]:not([href*="stronnag.gitlab.io"]):after,
-div.md-content a[href^="https://"]:not([href*="github.com/stronnag"]):after,
+div.md-content a[href^="http://"]:not([href*="stronnag.codeberg.page"]):after,
+div.md-content a[href^="https://"]:not([href*="stronnag.codeberg.page"]):after,
+div.md-content a[href^="https://"]:not([href*="codeberg.org/stronnag"]):after,
 {
     content: "↗";
     font-weight: normal;

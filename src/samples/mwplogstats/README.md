@@ -36,7 +36,7 @@ Logged as time offset (s), version (MSP1/MSP2), direction ('<', '>'), Cmd name, 
 	0.002 MSP2 < MSP_BOARD_INFO (4,0x4) paylen=0
 	0.002 MSP2 > MSP_BOARD_INFO (4,0x4) paylen=13 [0x53, 0x49, 0x54, 0x4c, 0x00, 0x00, 0x02, 0x00, 0x04, 0x53, 0x49, 0x54, 0x4c]
 
-This sequence is from [mwp](https://github.com/stronnag/mwptools); as mwp supports all versions of INAV and Multiwii 2.4+, it first tries MSP1 MSP_IDENT (100), which fails on modern INAV (direction = '!').
+This sequence is from [mwp](https://codeberg.org/stronnag/mwptools); as mwp supports all versions of INAV and Multiwii 2.4+, it first tries MSP1 MSP_IDENT (100), which fails on modern INAV (direction = '!').
 
 MSP_NAME (10, 0xa) returns a text string, which is displayed as such.
 

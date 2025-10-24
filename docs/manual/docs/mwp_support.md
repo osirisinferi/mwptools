@@ -6,16 +6,16 @@
 * The [migration guide](mwp-Gtk4-migration-guide.md) provides some useful hints for the current  Gtk4 based mwp.
 * Please read the [Help](Building-with-meson-and-ninja.md#help) section in the [installation guide](Building-with-meson-and-ninja.md)
 * There are a couple of articles on (rare) serial issues on the wiki:
-    * [Serial USB Checklist](https://github.com/stronnag/mwptools/wiki/Serial-USB-checklist)
-	* [Serial USB Rarely asked questions](https://github.com/stronnag/mwptools/wiki/Serial-USB-RAQ)
+    * [Serial USB Checklist](https://codeberg.org/stronnag/mwptools/wiki/Serial-USB-checklist)
+	* [Serial USB Rarely asked questions](https://codeberg.org/stronnag/mwptools/wiki/Serial-USB-RAQ)
 
 ## Support
 
 ### How, where
 
-* [**GitHub Issues preferred**](https://github.com/stronnag/mwptools/issues)
+* [**Codeberg Issues preferred**](https://codeberg.org/stronnag/mwptools/issues)
 * [irc.libera.chat #mwptools](ircs://irc.libera.chat/mwptools)
-* Most likely you will be requested to raise a [GitHub Issue](https://github.com/stronnag/mwptools/issues) for non-trivial cases or if there is an [Information requirement](#information-requirements). Hint ... you can easily cut out the middle-man here.
+* Most likely you will be requested to raise a [Codeberg Issue](https://codeberg.org/stronnag/mwptools/issues) for non-trivial cases or if there is an [Information requirement](#information-requirements). Hint ... you can easily cut out the middle-man here.
 * Ensure you're running the latest `master` version (unless otherwise requested),
 * See also [Information requirements](#information-requirements). Without this information, it is unlikely that any, non-trivial, support can be given. Please note that images are unlikely to be helpful compared to log files.
 
@@ -67,8 +67,6 @@ where:
 * `YYYY-MM-DD` : date
 * `HHMMSS` : time
 * `DEVICENAME` : normalised device name.
-
-Due to Github's file type theatre, it may be necessary to encapsulate such artefacts in `gzip`, `tar.gz` or `zip` file.
 
 Issues that do not meet these information requirements most likely be ignored / closed without explanation.
 

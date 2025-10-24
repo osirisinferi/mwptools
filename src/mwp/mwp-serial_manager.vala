@@ -516,7 +516,7 @@ namespace Msp {
 			Mwp.serstate = Mwp.SERSTATE.TELEM;
 			serial_complete_setup(serdev, ostat);
 #else
-			new Utils.Warning_box("MQTT is not enabled in this build\nPlease see the wiki for more information\nhttps://github.com/stronnag/mwptools/wiki/mqtt---bulletgcss-telemetry\n", 60);
+			new Utils.Warning_box("MQTT is not enabled in this build\nPlease see the wiki for more information\nhttps://codeberg.org/stronnag/mwptools/wiki/mqtt---bulletgcss-telemetry\n", 60);
 			return;
 #endif
 		} else {

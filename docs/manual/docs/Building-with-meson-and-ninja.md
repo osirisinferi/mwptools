@@ -2,7 +2,7 @@
 
 ## Overview
 
-If you just want to install {{ mwp }} on a Debian /derivative,  x64_64, then you can install the reasonably recent binary `.deb` package from the [Release Area](https://github.com/stronnag/mwptools/releases).
+If you just want to install {{ mwp }} on a Debian /derivative,  x64_64, then you can install the reasonably recent binary `.deb` package from the [Release Area](https://codeberg.org/stronnag/mwptools/releases).
 
 For Arch Linux, you can install the AUR package `mwptools-git`. This tracks `master`.
 
@@ -18,7 +18,7 @@ For Arch, the `PKGBLD` lists the required packages.
 
 For MacOS, use Homebrew to install required packages, having evinced the names from one of the Linux guides.
 
-For Windows (MSys2), see [Github discussion #182](https://github.com/stronnag/mwptools/discussions/182) for dependencies and workarounds).
+For Windows (MSys2), see [#182](https://codeberg.org/stronnag/mwptools/issues/182) for dependencies and workarounds).
 
 For any other distribution / platform / OS, any of the above documents should give you an idea of the packages required, typically:
 
@@ -208,7 +208,7 @@ Something, or persons unknown has removed this file.
 
 #### ERROR: Dependency "?????" not found, tried pkgconfig
 
-{{ mwp }} requires a new dependency. This ~~will~~ should be documented in the wiki [Recent Changes](https://github.com/stronnag/mwptools/wiki/Recent-Changes) document.
+{{ mwp }} requires a new dependency. This ~~will~~ should be documented in the wiki [Recent Changes](https://codeberg.org/stronnag/mwptools/wiki/Recent-Changes) document.
 
 * Install the newly required dependencies
 * Rerun your build

@@ -42,7 +42,7 @@ From its MultiWii origins mwp has evolved to support navigation capabilities in 
 * Smartport (direct /  via inverter / or from Multi-protocol Module)
 * Crossfire (CRSF)
 * Flysky AA (via Multi-protocol Module)
-* [BulletGCSS MQTT](https://github.com/stronnag/mwptools/wiki/mqtt---bulletgcss-telemetry)
+* [BulletGCSS MQTT](https://codeberg.org/stronnag/mwptools/wiki/mqtt---bulletgcss-telemetry)
 
 ### Monitoring
 
@@ -65,7 +65,7 @@ From its MultiWii origins mwp has evolved to support navigation capabilities in 
 * BulletGCSS logs
 * Ardupilot (`.bin`) log
 
-Log replay requires tools from the [flightlog2x](https://github.com/stronnag/bbl2kml) project.
+Log replay requires tools from the {{ bbl2kml }} project.
 
 ## Platforms and OS
 

@@ -6,7 +6,7 @@
 # and (most distros do provide this)
 # dfu-util => http://sourceforge.net/p/dfu-util
 #
-# This file is part of https://github.com/stronnag/mwptools
+# This file is part of https://codeberg.org/stronnag/mwptools
 #   mission planning, logging replay and utilities for iNav / multiwii 2.4+
 
 #####################################################################

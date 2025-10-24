@@ -27,7 +27,7 @@ mwp supports the following telemetry protocols:
 * Smartport (direct /  via inverter / or from Multi-protocol Module)
 * Crossfire (CRSF)
 * Flysky AA (via Multi-protocol Module)
-* [BulletGCCS MQTT](https://github.com/stronnag/mwptools/wiki/mqtt---bulletgcss-telemetry)
+* [BulletGCCS MQTT](https://codeberg.org/stronnag/mwptools/wiki/mqtt---bulletgcss-telemetry)
 
 mwp supports the real-time display of adjacent aircraft (GA / other models) using:
 
@@ -46,13 +46,13 @@ mwp provides logging and the replay of:
 * BulletGCSS logs
 * Ardupilot (`.bin`) log
 
-Log replay requires tools from the [flightlog2x](https://github.com/stronnag/bbl2kml) project.
+Log replay requires tools from the [flightlog2x](https://codeberg.org/stronnag/bbl2kml) project.
 
 mwp also proivdes legacy suport for Multiwii navigation functions.
 
 ## User Guide
 
-There is an [online user guide](https://stronnag.github.io/mwptools/).
+There is an [online user guide](https://stronnag.codeberg.page/mwptools/).
 
 ## Tools
 
@@ -69,9 +69,9 @@ mwptools is tested on aarch64, riscv64 and x86_64 architectures om Linux and Fre
 
 ## Installation
 
-Binary installers, Debian packages (`*.deb`) and a Windows installer are provided in the [Release Area](https://github.com/stronnag/mwptools/releases).
+Binary installers, Debian packages (`*.deb`) and a Windows installer are provided in the [Release Area](https://codeberg.org/stronnag/mwptools/releases).
 
-Otherwise the [online user guide](https://stronnag.github.io/mwptools/) provides dependency and build instructions.
+Otherwise the [online user guide](https://stronnag.codeberg.page/mwptools/) provides dependency and build instructions.
 
 There is a [migration guide](docs/mwp-Gtk4-migration-guide.md) describing migration from the legacy version.
 
@@ -87,4 +87,4 @@ GPL v3 or later
 ## Contact
 
 * IRC [irc.libera.chat #mwptools](ircs://irc.libera.chat/mwptools)
-* Github [Issues](https://github.com/stronnag/mwptools/issues) and [discussions](https://github.com/stronnag/mwptools/discussions)
+* Codeberg [Issues / Discussions](https://codeberg.org/stronnag/mwptools/issues)

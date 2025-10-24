@@ -97,4 +97,4 @@ mwp still supports prior FC firmware, including MW. It is a bug if this is not t
       <missionitem no="1" action="WAYPOINT" lat="54.5714148" lon="-3.2501935" alt="50" parameter1="0" parameter2="0" parameter3="0" flag="165"></missionitem>
     </mission>
 
-[Download sample mission](https://github.com/stronnag/mwptools/wiki/assets/sample-multi.mission)
+[Download sample mission](https://codeberg.org/stronnag/mwptools/wiki/assets/sample-multi.mission)

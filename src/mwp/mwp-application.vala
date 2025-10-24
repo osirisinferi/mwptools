@@ -242,7 +242,7 @@ namespace Mwp {
 			try {
 				FileUtils.set_contents(fn, """# Default user options for mwp
 # Lines starting with # are comments, blanks are ignored
-# See https://stronnag.github.io/mwptools//mwp-Configuration/ for more information
+# See https://stronnag.codeberg.page/mwptools//mwp-Configuration/ for more information
 # For example:
 #--mod-points 4
 #--radar-device adsbx://api.adsb.one?range=40&interval=1000
