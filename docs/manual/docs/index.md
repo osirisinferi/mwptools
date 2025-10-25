@@ -65,7 +65,7 @@ From its MultiWii origins mwp has evolved to support navigation capabilities in 
 * BulletGCSS logs
 * Ardupilot (`.bin`) log
 
-Log replay requires tools from the {{ bbl2kml }} project.
+Log replay requires tools from the {{ flightlog2kml }} project.
 
 ## Platforms and OS
 

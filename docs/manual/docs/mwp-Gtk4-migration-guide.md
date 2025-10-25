@@ -38,7 +38,7 @@ The following are minimum versions.
 * libsecret-1
 * librsvg
 
-For replaying blackbox log, {{ bbl2kml }} 1.0.32 or later is rquired.
+For replaying blackbox log, {{ flightlog2kml }} 1.0.32 or later is rquired.
 
 For playing video sources, there are [OS specific runtime dependencies](mwp_video_player.md).
 

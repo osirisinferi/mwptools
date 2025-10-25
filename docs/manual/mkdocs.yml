@@ -125,4 +125,5 @@ extra:
     inav: "[INAV](https://github.com/iNavFlight/inav)"
     mwp: "[mwp](https://codeberg.org/stronnag/mwptools)"
     bbl2kml: "[flightlog2kml](https://codeberg.org/stronnag/flightlog2kml)"
+    flightlog2kml: "[flightlog2kml](https://codeberg.org/stronnag/flightlog2kml)"
     impload: "[impload](https://codeberg.org/stronnag/impload)"

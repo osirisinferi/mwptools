@@ -1,6 +1,6 @@
 # Replay Tools
 
-In order to replay log files, {{ mwp }} has a number of external dependencies, in particular the **flightlog2x** `flightlog2kml` and `fl2ltm` tool provided by the {{ bbl2kml }} repository. As well as providing replay tools for {{ mwp }}, the  {{ bbl2kml }} tools offer the facility to generate  attractive animated KML / KMZ files for visualisation in **google-earth**.
+In order to replay log files, {{ mwp }} has a number of external dependencies, in particular the **flightlog2x** `flightlog2kml` and `fl2ltm` tool provided by the {{ flightlog2kml }} repository. As well as providing replay tools for {{ mwp }}, the  {{ flightlog2kml }} tools offer the facility to generate  attractive animated KML / KMZ files for visualisation in **google-earth**.
 
 <figure markdown>
 ![mode view](images/bbl2kml/v1.jpeg){: width="80%" }
@@ -17,7 +17,7 @@ In order to replay log files, {{ mwp }} has a number of external dependencies, i
 !!! Note "Analysis"
     The RSSI view shows why the aircraft is playing "failsafe ping-pong" at the right extreme of flight
 
-{{ bbl2kml }} binary packages are provided for many popular platforms.
+{{ flightlog2kml }} binary packages are provided for many popular platforms.
 
 ## Log replay
 
