@@ -1,7 +1,7 @@
 ## Sample "accels" (keyboard accelerators).
 ## Copy this template to `~/.config/mwp/accels`
 ## Add your own options or uncomment the examples below
-## see https://stronnag.github.io/mwptools/mwp-Configuration/#keyboard-accelerators
+## see https://stronnag.codeberg.page/mwptools/mwp-Configuration/#keyboard-accelerators
 ## for more details
 ##
 # radar-devices <control><shift>r
