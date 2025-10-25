@@ -15,7 +15,7 @@ mwptools revisited
 * Terrain analysis
 * Line of sight analysis
 * Log replay / blackbox replay
-* Genera; aviation (ADSB) monitoring and alarm
+* General aviation (ADSB) monitoring and alarm
 
 for [INAV](https://github.com/iNavFlight/inav) FC equipped model aircraft / UAS.
 
