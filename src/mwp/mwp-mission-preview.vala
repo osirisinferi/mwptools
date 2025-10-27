@@ -223,7 +223,18 @@ public class  MissionPreviewer : GLib.Object {
         LegPreview[] plist={};
         head_mode = {0};
 
+
 		var nsize = mi.length;
+
+        if(hp.valid) {
+			for(int k = 0; k < nsize; k++) {
+				if(mi[k].action == Msp.Action.RTH && k < nsize-1) {
+					mi[k].action = Msp.Action.WAYPOINT;
+					mi[k].lat = hp.hlat;
+					mi[k].lon = hp.hlon;
+				}
+			}
+		}
 
         jumpC = new int[nsize];
 
@@ -249,7 +260,6 @@ public class  MissionPreviewer : GLib.Object {
         }
 
         for (;;) {
-
             if(!running)
                 break;
 
@@ -376,14 +386,15 @@ public class  MissionPreviewer : GLib.Object {
 		hp = h;
 	}
 
-    public  LegPreview[]  check_mission (Mission ms, bool mincheck) {
+	public  LegPreview[]  check_mission (Mission ms, bool mincheck) {
 		this.mincheck= mincheck;
 		if(ms.homey != 0 && ms.homex !=0 ) {
 			hp.hlat = ms.homey;
 			hp.hlon = ms.homex;
 			hp.valid = true;
 		}
-        mi = ms.get_ways();
+		var msc = new Mission.clone(ms);
+		mi = msc.get_ways();
 		if(minjump) {
 			for(var j = 0; j < mi.length; j++) {
                 if (mi[j].action == Msp.Action.JUMP) {
@@ -395,7 +406,8 @@ public class  MissionPreviewer : GLib.Object {
     }
 
     public Thread<int> run_mission (Mission ms) {
-        mi = ms.get_ways();
+		var msc = new Mission.clone(ms);
+		mi = msc.get_ways();
         iterate_mission();
         var thr = new Thread<int> ("preview", () => {
                 warmup = false;

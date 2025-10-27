@@ -539,8 +539,13 @@ namespace MsnTools {
 				m.points[i]._mflag = IFlags.SKIP;
 				break;
 			case Msp.Action.RTH:
-				m.points[ii]._mflag |= IFlags.RTH;
-				m.points[i]._mflag = IFlags.SKIP;
+				if (i ==  m.npoints-1) {
+					m.points[ii]._mflag |= IFlags.RTH;
+					m.points[i]._mflag = IFlags.SKIP;
+				} else {
+					m.points[i]._mflag |= IFlags.FLYBY;
+					have_hp = true;
+				}
 				break;
 			default:
 				if(m.points[i].flag == 'H') {
