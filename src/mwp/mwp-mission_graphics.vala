@@ -68,7 +68,7 @@ namespace IconTools {
 			break;
 
 		case Msp.Action.RTH:
-			symb = ((mflag & MsnTools.IFlags.RTHL) != 0) ? "▼" : "⏏";
+			symb = (mflag == MsnTools.IFlags.RTHL) ? "▼" : "▲";
 			colour = { 0x00, 0xaa, 0xff, alpha};
 			break;
 
@@ -548,6 +548,9 @@ namespace MsnTools {
 					m.points[ii]._mflag |= (IFlags.RTH|IFlags.RTHS);
 					m.points[i]._mflag = IFlags.FLYBY;
 					have_hp = true;
+				}
+				if(m.points[i].param1 == 1) {
+					m.points[ii]._mflag |= IFlags.RTHL;
 				}
 				break;
 			default:
