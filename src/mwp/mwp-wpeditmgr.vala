@@ -53,12 +53,15 @@ namespace EditWP {
 		ei.flag  = mi.flag;
 		ei.elv = MsnTools.resolve_elevations(mi);
 		ei.optional = 0;
+		int _p1, _p2;
 		if ((mi._mflag & MsnTools.IFlags.RTH) != 0) {
 			ei.optional |= WPEditMask.RTH;
+			if(get_extra(mi.no, Msp.Action.RTH, out _p1, out _p2)) {
+				ei.rthland = _p1;
+			}
 		}
 		if ((mi._mflag & MsnTools.IFlags.JUMPF) != 0) {
 			ei.optional |= WPEditMask.JUMP;
-			int _p1, _p2;
 			if(get_extra(mi.no, Msp.Action.JUMP, out _p1, out _p2)) {
 				ei.jump1 = _p1;
 				ei.jump2 = _p2;
@@ -66,7 +69,6 @@ namespace EditWP {
 		}
 		if ((mi._mflag & MsnTools.IFlags.SET_HEAD) != 0) {
 			ei.optional |= WPEditMask.SETHEAD;
-			int _p1, _p2;
 			if(get_extra(mi.no, Msp.Action.SET_HEAD, out _p1, out _p2)) {
 				ei.heading = _p1;
 			}
