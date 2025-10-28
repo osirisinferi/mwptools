@@ -33,7 +33,7 @@ namespace IconTools {
 		}
 	}
 
-	private Hexcol get_text_for(out string text, int no, int action, uint8 mflag = 0) {
+	private Hexcol get_text_for(out string text, int no, int action, uint16 mflag = 0) {
 		Hexcol colour;
 		string symb;
         uint8 alpha = (uint8)Mwp.conf.mission_icon_alpha;
@@ -118,6 +118,8 @@ namespace MsnTools {
 		FLYBY = 32,
 		RTHL = (64+2),
 		JUMPTARGET = 128,
+		RTHS = (256),
+
 	}
 	public struct Elevdata {
 		double amsl0;
@@ -539,11 +541,12 @@ namespace MsnTools {
 				m.points[i]._mflag = IFlags.SKIP;
 				break;
 			case Msp.Action.RTH:
-				if (i ==  m.npoints-1) {
+				if (i ==  m.npoints-1 /*|| m.points[i].param1 == 1*/) {
 					m.points[ii]._mflag |= IFlags.RTH;
 					m.points[i]._mflag = IFlags.SKIP;
 				} else {
-					m.points[i]._mflag |= IFlags.FLYBY;
+					m.points[ii]._mflag |= (IFlags.RTH|IFlags.RTHS);
+					m.points[i]._mflag = IFlags.FLYBY;
 					have_hp = true;
 				}
 				break;
@@ -575,7 +578,8 @@ namespace MsnTools {
 			var lat = m.points[i].lat;
 			var lon = m.points[i].lon;
 			var dodrag = true;
-			if (m.points[i].flag == 'H' || (lat == 0 && lon == 0)) {
+			if (m.points[i].flag == 'H' || (lat == 0 && lon == 0)
+				|| m.points[i]._mflag == IFlags.RTHS) {
 				lat = m.homey;
 				lon = m.homex;
 				dodrag = false;
@@ -706,6 +710,11 @@ namespace MsnTools {
 		}
 
 		if(have_hp && HomePoint.is_valid()) {
+			var need_draw = false;
+			HomePoint.hp.drag_begin.connect((t) => {
+					need_draw = false;
+				});
+
 			HomePoint.hp.drag_motion.connect((la, lo) => {
 					int []ll = {};
 					m.homey = la;
@@ -716,17 +725,31 @@ namespace MsnTools {
 							m.points[k].lat = la;
 							m.points[k].lon = lo;
 						}
+						if ((m.points[k]._mflag & IFlags.RTHS) != 0) {
+							need_draw = true;
+						}
 					}
 					if(ll.length > 0) {
 						var mklist =  Gis.mm_layer.get_markers();
-						for (unowned GLib.List<weak Shumate.Marker> lp = mklist.first();
-							 lp != null; lp = lp.next) {
-							unowned MWPMarker mx = lp.data as MWPMarker;
-							foreach(var l in ll) {
+						foreach(var l in ll) {
+							for (unowned GLib.List<weak Shumate.Marker> lp = mklist.first();
+								 lp != null; lp = lp.next) {
+								unowned MWPMarker mx = lp.data as MWPMarker;
 								if (mx.no == l) {
 									mx.latitude = la;
 									mx.longitude = lo;
 									break;
+								}
+							}
+							if(need_draw) {
+								var mplist =  Gis.mp_layer.get_nodes();
+								for (unowned var lp = mplist.first(); lp != null; lp = lp.next) {
+									unowned MWPMarker mx = lp.data as MWPMarker;
+									if (mx.no == l) {
+										mx.latitude = la;
+										mx.longitude = lo;
+										break;
+									}
 								}
 							}
 						}

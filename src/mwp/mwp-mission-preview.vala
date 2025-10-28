@@ -228,7 +228,7 @@ public class  MissionPreviewer : GLib.Object {
 
         if(hp.valid) {
 			for(int k = 0; k < nsize; k++) {
-				if(mi[k].action == Msp.Action.RTH && k < nsize-1) {
+				if(mi[k].action == Msp.Action.RTH && mi[k].param1 == 0 && k < nsize-1) {
 					mi[k].action = Msp.Action.WAYPOINT;
 					mi[k].lat = hp.hlat;
 					mi[k].lon = hp.hlon;

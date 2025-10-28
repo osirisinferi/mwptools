@@ -37,7 +37,7 @@ public class MissionItem : Object {
 
 	// mwp field(s)
 	public mstat []stats;
-	public uint8 _mflag;
+	public uint16 _mflag;
 
 	public MissionItem() {}
 
