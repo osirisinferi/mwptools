@@ -727,6 +727,7 @@ namespace MsnTools {
 							ll += m.points[k].no;
 							m.points[k].lat = la;
 							m.points[k].lon = lo;
+							need_draw = true;
 						}
 						if ((m.points[k]._mflag & IFlags.RTHS) != 0) {
 							need_draw = true;
