@@ -718,7 +718,7 @@ namespace MsnTools {
 					need_draw = false;
 				});
 
-			HomePoint.hp.drag_motion.connect((la, lo) => {
+			HomePoint.hp.drag_motion.connect((la, lo,t) => {
 					int []ll = {};
 					m.homey = la;
 					m.homex = lo;
@@ -745,16 +745,26 @@ namespace MsnTools {
 								}
 							}
 							if(need_draw) {
-								var mplist =  Gis.mp_layer.get_nodes();
-								for (unowned var lp = mplist.first(); lp != null; lp = lp.next) {
-									unowned MWPMarker mx = lp.data as MWPMarker;
-									if (mx.no == l) {
-										mx.latitude = la;
-										mx.longitude = lo;
-										break;
+								if (!(t && Mwp.conf.touch_drag_disconnected)) {
+									var mplist =  Gis.mp_layer.get_nodes();
+									for (unowned var lp = mplist.first(); lp != null; lp = lp.next) {
+										unowned MWPMarker mx = lp.data as MWPMarker;
+										if (mx.no == l) {
+											mx.latitude = la;
+											mx.longitude = lo;
+											break;
+										}
 									}
 								}
 							}
+						}
+					}
+				});
+
+			HomePoint.hp.drag_end.connect((t) => {
+					if(need_draw) {
+						if ((t && Mwp.conf.touch_drag_disconnected)) {
+							draw_mission(m);
 						}
 					}
 				});
