@@ -118,15 +118,6 @@ namespace Gis {
 			var attributes = new GLib.HashTable<string,string> (str_hash, str_equal);
 			attributes["name"] = "mapbox-api-key";
 			attributes["domain"] = "org.stronnag.mwp";
-			/*
-			Secret.password_lookupv.begin (generic_schema, attributes,  null, (o,r) => {
-					try {
-						Gis.mapbox_key = Secret.password_lookup.end (r);
-					} catch (Error e) {
-						MWPLog.message("libsecret: %s\n", e.message);
-					}
-				});
-			*/
 			try {
 				Gis.mapbox_key = Secret.password_lookupv_sync(generic_schema, attributes,  null);
 			} catch (Error e) {
@@ -275,6 +266,7 @@ namespace Gis {
 		}
 
 		var ms = mr.get_item(nitem) as Shumate.MapSource;
+		check_map_source(ms);
 		Gis.base_layer = new Shumate.MapLayer(ms, Gis.map.viewport);
 		Gis.map.add_layer(Gis.base_layer);
 		Gis.map.set_map_source (ms);
@@ -317,6 +309,7 @@ namespace Gis {
 				var mi = mapdrop.get_selected_item() as StrIntItem;
 				var msl =  mr.get_item(mi.id) as Shumate.MapSource;
 				if(msl != null) {
+					check_map_source(msl);
 					Shumate.MapLayer? xbl=qml.peek_tail();
 					Gis.simple.license.remove_map_source(xbl.map_source);
 					Gis.base_layer = new Shumate.MapLayer(msl, Gis.map.viewport);
@@ -329,6 +322,11 @@ namespace Gis {
 					cleanup_qml();
 				}
 			});
+	}
+
+	private void check_map_source(Shumate.MapSource msl) {
+		bool is_osm = msl.name.has_prefix("Open");
+		MwpMenu.set_menu_state(Mwp.window, "seed-map", !is_osm);
 	}
 
 	public void check_annotations() {
