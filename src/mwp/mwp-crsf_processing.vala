@@ -345,6 +345,7 @@ namespace CRSF {
 				ltmflags = Msp.Ltm.LAND;
 				break;
 			case "RTH":
+				"WRTH":
 				// Ardupilot WTF ...
 			case "RTL":
 			case "QRTL":
@@ -355,6 +356,7 @@ namespace CRSF {
 				break;
 
 			case "HOLD":
+			case "LOTR":
 				//Ardupilot WTF ...
 			case "LOIT":
 			case "CIRC":
