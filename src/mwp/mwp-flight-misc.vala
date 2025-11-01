@@ -557,28 +557,30 @@ namespace Mwp {
 
 	private void check_mission_home() {
         if (have_home) {
-			var m = MissionManager.current();
 			var la = HomePoint.lat();
 			var lo = HomePoint.lon();
-			for(var k = 0; k < m.npoints; k++) {
-				if ((m.points[k]._mflag & MsnTools.IFlags.FLYBY) != 0) {
-					var mklist =  Gis.mm_layer.get_markers();
-					for (unowned GLib.List<weak Shumate.Marker> lp = mklist.first();
-						 lp != null; lp = lp.next) {
-						unowned MWPMarker mx = lp.data as MWPMarker;
-						if (mx.no == m.points[k].no) {
-							mx.latitude = la;
-							mx.longitude = lo;
-							break;
+			var m = MissionManager.current();
+			if (m != null) {
+				for(var k = 0; k < m.npoints; k++) {
+					if ((m.points[k]._mflag & MsnTools.IFlags.FLYBY) != 0) {
+						var mklist =  Gis.mm_layer.get_markers();
+						for (unowned GLib.List<weak Shumate.Marker> lp = mklist.first();
+							 lp != null; lp = lp.next) {
+							unowned MWPMarker mx = lp.data as MWPMarker;
+							if (mx.no == m.points[k].no) {
+								mx.latitude = la;
+								mx.longitude = lo;
+								break;
+							}
 						}
-					}
-					var mplist =  Gis.mp_layer.get_nodes();
-					for (unowned var lp = mplist.first(); lp != null; lp = lp.next) {
-						unowned MWPMarker mx = lp.data as MWPMarker;
-						if (mx.no == m.points[k].no) {
-							mx.latitude = la;
-							mx.longitude = lo;
-							break;
+						var mplist =  Gis.mp_layer.get_nodes();
+						for (unowned var lp = mplist.first(); lp != null; lp = lp.next) {
+							unowned MWPMarker mx = lp.data as MWPMarker;
+							if (mx.no == m.points[k].no) {
+								mx.latitude = la;
+								mx.longitude = lo;
+								break;
+							}
 						}
 					}
 				}
