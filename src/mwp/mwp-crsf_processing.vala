@@ -425,6 +425,7 @@ namespace CRSF {
 				ltmflags = Msp.Ltm.ACRO;
 				break;
 			case "OK":
+			case "GEO":
 				ltmflags = Msp.Ltm.UNDEFINED;
 				break;
 
