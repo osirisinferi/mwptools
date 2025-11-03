@@ -71,6 +71,8 @@ libargs = {
                     meson.get_compiler('vala').find_library('linux'),
                   ],
   'vala_args': dopts,
+  'vala_header': 'mwpvlib.h',
+  'vala_vapi': 'mwpvlib.vapi',
   'c_args': [dev_args, vcargs],
   'link_with': mwpclib,
   'install': true,
@@ -81,7 +83,8 @@ libargs += { 'install_dir': get_option('prefix') / 'lib'  }
 if dynalib
   libargs += {  'version': '3.0.0', 'soversion': '3', }
   libargs += { 'install_rpath': '$ORIGIN/../lib', }
-  mwpvlib = both_libraries('mwpvlib', kwargs: libargs)
+  libargs += { 'install_dir': [true, true, true], }
+  mwpvlib = shared_library('mwpvlib', kwargs: libargs)
 else
   mwpvlib = static_library('mwpvlib', kwargs: libargs)
 endif
