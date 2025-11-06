@@ -66,6 +66,7 @@ namespace SQL {
 		int windy;
 		int windz;
 		int energy;
+		double whacc;
 	}
 
 	public class Db {
@@ -73,8 +74,8 @@ namespace SQL {
 
 		const string bbquery = "SELECT min(lat),min(lon),max(lat),max(lon) FROM logs WHERE id = $1;";
 		const string mtquery = "SELECT * from meta WHERE id = $1;";
-		const string flquery = "SELECT id,idx,stamp,lat,lon,alt,galt,spd,amps,volts,hlat,hlon,vrange,cse,cog,bearing,roll,pitch,hdop,ail,ele,rud,thr,fix,numsat,fmode,rssi,status,activewp,navmode,hwfail,windx,windy,windz,energy from logs WHERE id = $1 and idx=$2;";
-		const string logquery = "SELECT id,idx,stamp,lat,lon,alt,galt,spd,amps,volts,hlat,hlon,vrange,cse,cog,bearing,roll,pitch,hdop,ail,ele,rud,thr,fix,numsat,fmode,rssi,status,activewp,navmode,hwfail,windx,windy,windz,energy from logs WHERE id = $1;";
+		const string flquery = "SELECT id,idx,stamp,lat,lon,alt,galt,spd,amps,volts,hlat,hlon,vrange,cse,cog,bearing,roll,pitch,hdop,ail,ele,rud,thr,fix,numsat,fmode,rssi,status,activewp,navmode,hwfail,windx,windy,windz,energy,whacc from logs WHERE id = $1 and idx=$2;";
+		const string logquery = "SELECT id,idx,stamp,lat,lon,alt,galt,spd,amps,volts,hlat,hlon,vrange,cse,cog,bearing,roll,pitch,hdop,ail,ele,rud,thr,fix,numsat,fmode,rssi,status,activewp,navmode,hwfail,windx,windy,windz,energy,whacc from logs WHERE id = $1;";
 
 		~Db() {
 			MWPLog.message("Closing SQLite db\n");
@@ -257,6 +258,7 @@ namespace SQL {
 					tks[n].windy = logstmt.column_int(32);
 					tks[n].windz = logstmt.column_int(33);
 					tks[n].energy = logstmt.column_int(34);
+					tks[n].whacc = logstmt.column_double(35);
 					n++;
 				}
 			}
@@ -309,6 +311,7 @@ namespace SQL {
 					t.windy = flstmt.column_int(32);
 					t.windz = flstmt.column_int(33);
 					t.energy = flstmt.column_int(34);
+					t.whacc = flstmt.column_double(35);
 				}
 			}
 			return (n==1);

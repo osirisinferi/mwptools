@@ -143,14 +143,25 @@ public struct  PowerData {
 	public float volts ; 	// volts
 	public int mah;			// mah
 	public float amps;		// amps
+	public uint32 mwhdraw; // mWh
+	public uint8 pct;
 	public void annul() {
 		volts = 0;
 		mah = 0;
 		amps = 0;
+		mwhdraw = 0;
+		pct = 0;
 	}
 	public string to_string() {
 		var sb = new StringBuilder("Power: ");
-		sb.append_printf("volts: %.2f, mah: %d\n", this.volts, this.mah);
+		sb.append_printf("volts: %.2f, mah: %d", this.volts, this.mah);
+		if (mwhdraw > 0) {
+			sb.append_printf(" mWh: %u", mwhdraw);
+		}
+		if (pct > 0)  {
+			sb.append_printf(" bat%%: %u", pct);
+		}
+		sb.append_c('\n');
 		return sb.str;
 	}
 }
@@ -262,6 +273,11 @@ public struct TrackData {
 		if (TrackDataSet.WIND in ts) {
 			sb.append("  ");
 			sb.append(wind.to_string());
+			sb.append_c('\n');
+		}
+		if (TrackDataSet.POWER in ts) {
+			sb.append("  ");
+			sb.append(power.to_string());
 			sb.append_c('\n');
 		}
 		return sb.str;

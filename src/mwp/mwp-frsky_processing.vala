@@ -41,7 +41,7 @@ namespace Frsky {
 		public int16 vario;
 		public uint16 volts;
 		public uint16 amps;
-		public uint16 mah;
+		public uint32 mah;
 	}
 
 	private uint8 sport_parse_lat_lon(uint val, out int32 value) {
@@ -99,7 +99,17 @@ namespace Frsky {
 				var an = MSP_ANALOG2();
 				an.vbat = s.volts;
 				an.amps = s.amps;
-				an.mahdraw = s.mah;
+				switch (Mwp.conf.smartport_fuel) {
+				case 1:
+					an.battpct = (uint8)s.mah;
+					break;
+				case 2:
+					an.mahdraw = s.mah;
+					break;
+				case 3:
+					an.mwhdraw = s.mah;
+					break;
+				}
 				var vres = Battery.process_msp_analog(an);
 				if (vres != 0) {
 					Mwp.panelbox.update(Panel.View.VOLTS, vres);
@@ -536,13 +546,8 @@ namespace Frsky {
 				case 0:
 					s.mah = 0;
 					break;
-				case 1:
-				case 2:
-					s.mah = (val > 0xffff) ? 0xffff : (uint16)val;
-					break;
-				case 3:
 				default:
-					s.mah = (uint16)val;
+					s.mah = val;
 					break;
 				}
 			}

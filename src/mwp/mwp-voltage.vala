@@ -101,8 +101,20 @@ namespace Voltage {
 
 				ampslabel.set_label("<span font='monospace' size='200%%'>%sA</span>".printf(ampslbl));
 
-				if(Battery.curr.mah > 0 && Mwp.conf.smartport_fuel > 0 && Mwp.conf.smartport_fuel < 4) {
-					mahlabel.set_label("<span font='monospace' size='200%%'>%5u%s</span>".printf(Battery.curr.mah,fuelunits[Mwp.conf.smartport_fuel]));
+				if(Mwp.conf.smartport_fuel > 0 && Mwp.conf.smartport_fuel < 4) {
+					uint32 fuel = 0;
+					switch (Mwp.conf.smartport_fuel) {
+					case 2:
+						fuel =	Mwp.msp.td.power.mah;
+						break;
+					case 3:
+						fuel = Mwp.msp.td.power.mwhdraw;
+						break;
+					case 1:
+						fuel = Mwp.msp.td.power.pct;
+						break;
+					}
+					mahlabel.set_label("<span font='monospace' size='200%%'>%5u%s</span>".printf(fuel,fuelunits[Mwp.conf.smartport_fuel]));
 				} else {
 					mahlabel.set_label("");
 				}

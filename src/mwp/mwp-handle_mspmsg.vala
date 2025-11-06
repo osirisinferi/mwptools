@@ -1106,7 +1106,11 @@ namespace Mwp {
 			MSP_ANALOG2 an = {0};
 			SEDE.deserialise_u16(raw+1, out an.vbat);
 			SEDE.deserialise_u16(raw+3, out an.amps);
+			SEDE.deserialise_u32(raw+5, out an.powerdraw);
 			SEDE.deserialise_u32(raw+9, out an.mahdraw);
+			SEDE.deserialise_u32(raw+13, out an.mwhdraw);
+			SEDE.deserialise_u32(raw+17, out an.remcapa);
+			an.battpct = raw[21];
 			SEDE.deserialise_u16(raw+22, out an.rssi);
 			var vres = Battery.process_msp_analog(an);
 			if (vres != 0) {

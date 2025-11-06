@@ -401,6 +401,7 @@ public class SQLPlayer : Object {
 		int jmod = (n+1-m) / 8;
 		if (jmod < 8)
 			jmod = 8;
+
 		for(var j = m; j <= n; j++) {
 			if ((j % jmod) == 0) {
 				draw = DrawMode.FORCE;
@@ -763,7 +764,8 @@ public class SQLPlayer : Object {
 	private int process_energy(SQL.TrackEntry t) {
 		MSP_ANALOG2 an = MSP_ANALOG2();
 		an.vbat = (uint16)(100*t.volts);
-		an.mahdraw = (uint16)t.energy;
+		an.mahdraw = (uint32)t.energy;
+		an.mwhdraw = (uint32)(t.whacc*1000);
 		an.amps = (uint16)(t.amps*100);
 		return Battery.process_msp_analog(an);
 	}

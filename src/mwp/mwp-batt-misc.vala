@@ -56,8 +56,12 @@ namespace Battery {
 		curr.mah = an.mahdraw;
 		float af = (float)an.amps/100.0f;
 
-		bool cdiff = ((Mwp.msp.td.power.mah != (int)an.mahdraw) || (Mwp.msp.td.power.amps !=  af));
+		bool cdiff = ((Mwp.msp.td.power.mah != (int)an.mahdraw) ||
+					  (Mwp.msp.td.power.mwhdraw != (int)an.mwhdraw) ||
+					  (Mwp.msp.td.power.amps !=  af));
 		Mwp.msp.td.power.mah = (int)an.mahdraw;
+		Mwp.msp.td.power.mwhdraw = (int)an.mwhdraw;
+		Mwp.msp.td.power.pct = an.battpct;
 		Mwp.msp.td.power.amps = af;
 		if(cdiff) {
 			curr.ampsok = true;
