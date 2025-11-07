@@ -396,12 +396,11 @@ public class SQLPlayer : Object {
 		db = new SQL.Db(fn);
 	}
 
-	private void move_fwd(int m, int n) {
+	private async void mover(int m, int n) {
 		DrawMode draw = DrawMode.OFF;
 		int jmod = (n+1-m) / 8;
 		if (jmod < 8)
 			jmod = 8;
-
 		for(var j = m; j <= n; j++) {
 			if ((j % jmod) == 0) {
 				draw = DrawMode.FORCE;
@@ -411,7 +410,19 @@ public class SQLPlayer : Object {
 			}
 			display(trks[j], draw);
 			startat = j;
+			if ((j % 4*jmod) == 0) {
+				Idle.add (mover.callback);
+				yield;
+			}
 		}
+		display(trks[n], DrawMode.FORCE);
+		newpos(n);
+	}
+
+	private void move_fwd(int m, int n) {
+		mover.begin(m,n, (o,r) => {
+				mover.end(r);
+			});
 	}
 
 
@@ -448,12 +459,12 @@ public class SQLPlayer : Object {
 		if (n <= startat) {
 			Mwp.craft.remove_back(startat, n);
 			startat = n;
+			display(trks[n], DrawMode.FORCE);
+			newpos(n);
 		} else {
 			var js = startat+1;
 			move_fwd(js, n);
 		}
-		display(trks[n], DrawMode.FORCE);
-		newpos(n);
 	}
 
 	public SQL.Meta [] get_metas() {
