@@ -117,10 +117,16 @@ int *pid_from_name(char *procname, int* array_length) {
 #else
 #include <unistd.h>
 #include <sys/types.h>
+#ifndef __NetBSD__
 #include <sys/user.h>
+#endif
 #include <sys/sysctl.h>
 
+#ifndef __NetBSD__
 typedef struct kinfo_proc kinfo_proc;
+#else
+typedef struct kinfo_proc2 kinfo_proc;
+#endif
 
 int * pid_from_name (char *procname, int* array_length) {
   int nres = 0;
@@ -180,8 +186,10 @@ int * pid_from_name (char *procname, int* array_length) {
   int *pids = calloc(sizeof(int), nalloc);
 
   for(int i = 0; i < proc_count; i++) {
-#ifdef __APPLE__
+#if defined(__APPLE__)
     if (g_regex_match_simple (procname, kp[i].kp_proc.p_comm, 0, 0)) {
+#elif defined(__NetBSD__)
+    if (g_regex_match_simple (procname, kp[i].p_comm, 0, 0)) {
 #else
     if (g_regex_match_simple (procname, kp[i].ki_comm, 0, 0)) {
 #endif
@@ -189,8 +197,10 @@ int * pid_from_name (char *procname, int* array_length) {
         nalloc += 16;
         pids = realloc(pids, (nalloc*sizeof(int)));
       }
-#ifdef __APPLE__
+#if defined(__APPLE__)
       pids[nres] = (int)kp[i].kp_proc.p_pid;
+#elif defined(__NetBSD__)
+      pids[nres] = (int)kp[i].p_pid;
 #else
       pids[nres] = (int)kp[i].ki_pid;
 #endif

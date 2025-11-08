@@ -27,7 +27,7 @@ namespace Mwp {
 				}
             });
         window.add_action(saq);
-#if UNIX
+#if VTE4
 		saq = new GLib.SimpleAction("terminal",null);
         saq.activate.connect(() => {
 				var txpoll = nopoll;

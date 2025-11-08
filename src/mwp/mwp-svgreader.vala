@@ -128,6 +128,8 @@ namespace SVGReader {
 		return scale(os.data, Mwp.conf.symbol_scale);
 	}
 
+
+#if HAVE_RSVG
 	public Gdk.Pixbuf? scale(uint8[] s, double sf) {
 		double w=0;
 		double h=0;
@@ -168,4 +170,20 @@ namespace SVGReader {
 			return null;
 		}
 	}
+#else
+	public Gdk.Pixbuf? scale(uint8[] s, double sf) {
+		Gdk.Pixbuf? px = null;
+		try {
+			FileUtils.set_data("/tmp/.mwpsvg", s);
+			int w;
+			int h;
+			Gdk.Pixbuf.get_file_info("/tmp/.mwpsvg", out w, out h);
+			double dw = (w*sf + 0.5);
+			double dh = (h*sf + 0.5);
+			px = new Gdk.Pixbuf.from_file_at_scale("/tmp/.mwpsvg", (int)dw, (int)dh, false);
+		} catch {}
+		FileUtils.unlink("/tmp/.mwpsvg");
+		return px;
+	}
+#endif
 }

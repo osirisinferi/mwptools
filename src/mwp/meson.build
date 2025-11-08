@@ -94,14 +94,23 @@ mwpdeps = [deps,
            dependency('gstreamer-1.0'),
            dependency('json-glib-1.0'),
            dependency('libsecret-1'),
-           dependency('librsvg-2.0'),
            dependency('sqlite3'),
            meson.get_compiler('vala').find_library('posix'),
            meson.get_compiler('vala').find_library('linux'),
           ]
 
-if host_machine.system() != 'windows'
-  mwpdeps += dependency('vte-2.91-gtk4')
+rsvg = dependency('librsvg-2.0', required: false)
+if rsvg.found()
+  if host_machine.system() != 'netbsd'
+    mwpdeps += rsvg
+    mwp_v_args += '--define=HAVE_RSVG'
+  endif
+endif
+
+vte4 = dependency('vte-2.91-gtk4', required: false)
+if vte4.found()
+  mwp_v_args += '--define=VTE4'
+  mwpdeps += vte4
 endif
 
 if host_machine.system() != 'linux'
@@ -162,7 +171,9 @@ endif
 
 soup3 = dependency('libsoup-3.0', version: '>=3.4', required: false)
 if soup3.found()
-  dopts += '--define=MODERN_SOUP'
+  if host_machine.system() != 'netbsd'
+    dopts += '--define=MODERN_SOUP'
+  endif
 endif
 
 common_inc_dir += include_directories('.')
