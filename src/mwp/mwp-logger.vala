@@ -336,6 +336,8 @@ namespace Logger {
 			builder.add_double_value(Mwp.msp.td.power.volts);
 			builder.set_member_name ("power");
 			builder.add_int_value(	Mwp.msp.td.power.mah);
+			builder.set_member_name ("mwhdraw");
+			builder.add_int_value(	Mwp.msp.td.power.mwhdraw);
 			builder.set_member_name ("rssi");
 			builder.add_int_value(Mwp.msp.td.rssi.rssi);
 			builder.set_member_name ("amps");
