@@ -89,7 +89,7 @@ int check_delete_name(char *s) {
 }
 
 #endif
-#ifdef __FreeBSD__
+#if defined(__FreeBSD__) || defined(__NetBSD__)
 #include <sys/stat.h>
 #include <string.h>
 char ** check_ports() {

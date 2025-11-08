@@ -18,7 +18,7 @@
  */
 
 public class CLITerm : Gtk.Window {
-#if UNIX
+#if UNIX && VTE4
     private MWSerial s;
     private MWSerial.ProtoMode oldmode;
     private Vte.Terminal term;
