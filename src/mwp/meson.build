@@ -100,8 +100,10 @@ mwpdeps = [deps,
            meson.get_compiler('vala').find_library('linux'),
           ]
 
-if host_machine.system() != 'windows'
-  mwpdeps += dependency('vte-2.91-gtk4')
+vte4 = dependency('vte-2.91-gtk4', required: false)
+if vte4.found()
+  mwp_v_args += '--define=VTE4'
+  mwpdeps += vte4
 endif
 
 if host_machine.system() != 'linux'
