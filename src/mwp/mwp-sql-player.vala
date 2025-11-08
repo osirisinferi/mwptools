@@ -407,6 +407,8 @@ public class SQLPlayer : Object {
 	private async void mover(int m, int n) {
 
 		var tm = new Timer();
+		var intvl = n / 6000.0;
+
 		DrawMode draw = DrawMode.OFF;
 		int jmod = (n+1-m) / 8;
 		if (jmod < 8)
@@ -416,7 +418,7 @@ public class SQLPlayer : Object {
 		tm.start();
 		for(var j = m; j <= n; j++) {
 			if (can.is_cancelled()) {
-				MWPLog.message("***** CANCEL ********\n");
+				//	MWPLog.message("***** CANCEL ********\n");
 				can.reset();
 				return;
 			}
@@ -429,7 +431,7 @@ public class SQLPlayer : Object {
 			display(trks[j], draw);
 			startat = j;
 			var et = tm.elapsed();
-			if (et > 0.5) {
+			if (et > intvl) {
 				tm.start();
 				Idle.add (mover.callback);
 				yield;
