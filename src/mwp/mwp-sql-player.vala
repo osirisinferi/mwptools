@@ -65,7 +65,6 @@ public class SQLSlider : Gtk.Window {
 	private int64 voffset; // nanoseconds (Gst unit)
 
 	~SQLSlider() {
-		sp.cancel();
 		if(cursig != 0) {
 			MwpVideo.player.disconnect(cursig);
 			cursig = 0;
@@ -74,7 +73,9 @@ public class SQLSlider : Gtk.Window {
 
 	public SQLSlider(string fn, int idx) {
         Mwp.xlog = Mwp.conf.logarmed;
+        //Mwp.xaudio = Mwp.conf.audioarmed;
 		Mwp.conf.logarmed = false;
+		//Mwp.conf.audioarmed = false;
 
 		voffset = 0;
 		cursig = 0;
@@ -116,17 +117,24 @@ public class SQLSlider : Gtk.Window {
 			});
 
 		start_button.clicked.connect (() => {
-				sp.cancel();
 				pstate = true;
 				toggle_pstate();
 				sp.move_at(0);
 			});
 
 		end_button.clicked.connect (() => {
-				sp.cancel();
 				pstate = true;
 				toggle_pstate();
-				sp.move_at(smax);
+				var cpos = slider.get_value();
+				var incr = (smax-cpos)/12.0;
+				Idle.add(() => {
+						cpos = double.min(smax, cpos + incr);
+						sp.move_at((int)cpos);
+						if (cpos >= smax)
+							return false;
+						return true;
+					});
+
 			});
 
 		sp.newpos.connect((v) => {
@@ -134,7 +142,6 @@ public class SQLSlider : Gtk.Window {
 			});
 
 		close_request.connect (() => {
-				sp.cancel();
 				sp.stop();
 				sp = null;
 				return false;
@@ -185,7 +192,6 @@ public class SQLSlider : Gtk.Window {
 
 			vidbox.vseek.clicked.connect(() => {
 					if(MwpVideo.player != null) {
-						sp.cancel();
 						get_voffset(vidbox);
 						var v = slider.get_value();
 						var n = (int)Math.round(v);
@@ -199,7 +205,6 @@ public class SQLSlider : Gtk.Window {
 
 			vidbox.vswitch.state_set.connect((s) => {
 					if(MwpVideo.player != null) {
-						sp.cancel();
 						get_voffset(vidbox);
 						if(s) {
 							MwpVideo.set_playing(true);
@@ -255,7 +260,6 @@ public class SQLSlider : Gtk.Window {
 		 int oid = int.parse(s);
 
 		 aq.activate.connect(() => {
-				 sp.cancel();
 				 disable_item(jn);
 				 pstate = true;
 				 toggle_pstate();
@@ -307,7 +311,6 @@ public class SQLSlider : Gtk.Window {
 				if(pstate) {
 					toggle_pstate();
 				}
-				sp.cancel();
 				sp.move_at((int)Math.round(d));
 				return true;
 			});
@@ -347,8 +350,6 @@ public class SQLPlayer : Object {
 
 	public int speed;
 	public signal void newpos(int n);
-	private Cancellable can;
-	private bool lrun;
 
 	public  enum DrawMode {
 		OFF,
@@ -356,15 +357,7 @@ public class SQLPlayer : Object {
 		FORCE
 	}
 
-	public void cancel() {
-		if(lrun) {
-			can.cancel();
-			lrun = false;
-		}
-	}
-
 	~SQLPlayer() {
-		can.cancel();
 		if (db != null) {
 			db = null;
 		}
@@ -378,7 +371,6 @@ public class SQLPlayer : Object {
 	}
 
 	public SQLPlayer() {
-		can = new Cancellable();
 		speed = 1;
 		Mwp.window.close_request.connect(() => {
 				db = null;
@@ -404,24 +396,13 @@ public class SQLPlayer : Object {
 		db = new SQL.Db(fn);
 	}
 
-	private async void mover(int m, int n) {
-
-		var tm = new Timer();
-		var intvl = n / 6000.0;
-
+	private void move_fwd(int m, int n) {
 		DrawMode draw = DrawMode.OFF;
 		int jmod = (n+1-m) / 8;
 		if (jmod < 8)
 			jmod = 8;
 
-		lrun = true;
-		tm.start();
 		for(var j = m; j <= n; j++) {
-			if (can.is_cancelled()) {
-				//	MWPLog.message("***** CANCEL ********\n");
-				can.reset();
-				return;
-			}
 			if ((j % jmod) == 0) {
 				draw = DrawMode.FORCE;
 				newpos(j);
@@ -430,22 +411,7 @@ public class SQLPlayer : Object {
 			}
 			display(trks[j], draw);
 			startat = j;
-			var et = tm.elapsed();
-			if (et > intvl) {
-				tm.start();
-				Idle.add (mover.callback);
-				yield;
-			}
 		}
-		lrun = false;
-		display(trks[n], DrawMode.FORCE);
-		newpos(n);
-	}
-
-	private void move_fwd(int m, int n) {
-		mover.begin(m,n, (o,r) => {
-				mover.end(r);
-			});
 	}
 
 
@@ -482,12 +448,12 @@ public class SQLPlayer : Object {
 		if (n <= startat) {
 			Mwp.craft.remove_back(startat, n);
 			startat = n;
-			display(trks[n], DrawMode.FORCE);
-			newpos(n);
 		} else {
 			var js = startat+1;
 			move_fwd(js, n);
 		}
+		display(trks[n], DrawMode.FORCE);
+		newpos(n);
 	}
 
 	public SQL.Meta [] get_metas() {
