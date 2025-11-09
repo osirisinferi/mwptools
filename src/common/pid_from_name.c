@@ -140,7 +140,7 @@ int * pid_from_name (char *procname, int* array_length) {
   bool  done;
   size_t length;
   int proc_count = 0;
-  int  name[] = { CTL_KERN, KERN_PROC, KERN_PROC_UID, 0, 0 };
+  int  name[] = { CTL_KERN, KERN_PROC, KERN_PROC_UID, 0, sizeof(kinfo_proc), 0};
   kp = NULL;
   done = false;
 
@@ -149,26 +149,44 @@ int * pid_from_name (char *procname, int* array_length) {
 
   do {
     length = 0;
-    err = sysctl( (int *) name, (sizeof(name) / sizeof(*name)) - 1,
+    size_t sz = 6;
+#ifndef __OpenBSD__
+    sz = 4;
+    name[4] = 0;
+#endif
+    err = sysctl( (int *) name, sz,
 		  NULL, &length,
 		  NULL, 0);
     if (err == -1) {
       err = errno;
     }
 
+#ifdef TEST
+    printf("Step 1 %d %zu\n", err, length);
+#endif
+
     if (err == 0) {
+      // length = 5*length / 4;
       kp = malloc(length);
       if (kp == NULL) {
 	err = ENOMEM;
       }
     }
     if (err == 0) {
-      err = sysctl( (int *) name, (sizeof(name) / sizeof(*name)) - 1,
-		    kp, &length,
-		    NULL, 0);
+#ifndef __OpenBSD__
+    name[4] = 0;
+    name[5] = 0;
+#else
+    name[5] =  (int)( length / sizeof(kinfo_proc)) ;
+#endif
+    err = sysctl( (int *) name, sz,
+		    kp, &length, NULL, 0);
       if (err == -1) {
 	err = errno;
       }
+#ifdef TEST
+      printf("Step 2 %d %zu\n", err, length);
+#endif
       if (err == 0) {
 	done = true;
       } else if (err == ENOMEM) {
@@ -227,7 +245,7 @@ int main(int argc, char **argv) {
       pids = pid_from_name(argv[j], &narry);
       printf("Narry = %d\n", narry);
       for(int k = 0; k < narry; k++) {
-        printf("%d: %d\n", k, pids[k]);
+        printf("%s %d: %d\n", argv[j], k, pids[k]);
       }
       free(pids);
     }
