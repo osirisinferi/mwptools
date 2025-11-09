@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 
-OUTPUT=${1:=_mwpvers.h}
+OUTPUT=$1
+
+if [ -z $OUTPUT ] ; then
+ OUTPUT=_mwpvers.h
+fi
 
 TNOW=$(date -u +%FT%T)
 NODE=$(uname -n)
