@@ -405,10 +405,10 @@ public class SQLPlayer : Object {
 	}
 
 	private async void mover(int m, int n) {
-
 		var tm = new Timer();
+		double ztm = 0;
 		var intvl = n / 6000.0;
-
+		var ointvl = intvl;
 		DrawMode draw = DrawMode.OFF;
 		int jmod = (n+1-m) / 8;
 		if (jmod < 8)
@@ -430,9 +430,9 @@ public class SQLPlayer : Object {
 			}
 			display(trks[j], draw);
 			startat = j;
-			var et = tm.elapsed();
-			if (et > intvl) {
-				tm.start();
+			ztm  = tm.elapsed();
+			if (ztm > intvl) {
+				intvl += ointvl;
 				Idle.add (mover.callback);
 				yield;
 			}
@@ -440,6 +440,9 @@ public class SQLPlayer : Object {
 		lrun = false;
 		display(trks[n], DrawMode.FORCE);
 		newpos(n);
+		ztm = tm.elapsed();
+		MWPLog.message("Mover %.3f (%.3f)\n", ztm, ointvl);
+		tm.reset();
 	}
 
 	private void move_fwd(int m, int n) {
