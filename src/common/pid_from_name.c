@@ -4,13 +4,9 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <glib.h>
-
-#ifdef TEST
-#include <stdio.h>
-#endif
+#include <unistd.h>
 
 #ifdef __linux
-#include <unistd.h>
 #include <fcntl.h>
 #include <dirent.h>
 #include <sys/types.h>
@@ -118,19 +114,13 @@ int *pid_from_name(char *procname, int* array_length) {
   return pids;
 }
 
-#else
+#elif defined (__OpenBSD) || defined(__OpenBSD)
 #include <unistd.h>
 #include <sys/types.h>
-#ifndef __NetBSD__
 #include <sys/user.h>
-#endif
 #include <sys/sysctl.h>
 
-#ifndef __NetBSD__
 typedef struct kinfo_proc kinfo_proc;
-#else
-typedef struct kinfo_proc2 kinfo_proc;
-#endif
 
 int * pid_from_name (char *procname, int* array_length) {
   int nres = 0;
@@ -210,7 +200,7 @@ int * pid_from_name (char *procname, int* array_length) {
   for(int i = 0; i < proc_count; i++) {
 #if defined(__APPLE__)
     if (g_regex_match_simple (procname, kp[i].kp_proc.p_comm, 0, 0)) {
-#elif defined(__NetBSD__) || defined(__OpenBSD__)
+#elif defined(__OpenBSD__)
     if (g_regex_match_simple (procname, kp[i].p_comm, 0, 0)) {
 #else
     if (g_regex_match_simple (procname, kp[i].ki_comm, 0, 0)) {
@@ -221,7 +211,7 @@ int * pid_from_name (char *procname, int* array_length) {
       }
 #if defined(__APPLE__)
       pids[nres] = (int)kp[i].kp_proc.p_pid;
-#elif defined(__NetBSD__) || defined(__OpenBSD__)
+#elif defined(__OpenBSD__)
       pids[nres] = (int)kp[i].p_pid;
 #else
       pids[nres] = (int)kp[i].ki_pid;
@@ -234,19 +224,50 @@ int * pid_from_name (char *procname, int* array_length) {
   *array_length = nres;
   return pids;
 }
+#else
+#include <stdio.h>
+int* pid_from_name(const char* procname, int *array_length) {
+  int nres = 0;
+  int nalloc = 16;
+  int *pids = NULL;
+  uid_t uid =  getuid();
+  char cmd[512];
+  snprintf(cmd, 512, "pgrep -l -U %u", uid);
+  FILE* fp = popen(cmd, "r");
+  if (fp != NULL) {
+    pids = calloc(sizeof(int), nalloc);
+    int pid;
+    char pname[256];
+    while(fgets(cmd, 512, fp) != NULL) {
+      sscanf(cmd, "%d %255[^\n]", &pid, pname);
+      if (g_regex_match_simple (procname, pname, 0, 0)) {
+        if (nres == nalloc) {
+          nalloc += 16;
+          pids = realloc(pids, (nalloc*sizeof(int)));
+        }
+        pids[nres] = pid;
+        nres++;
+      }
+    }
+    pclose(fp);
+  }
+  *array_length = nres;
+  return pids;
+}
 #endif
 
 #ifdef TEST
 int main(int argc, char **argv) {
-  int *pids;
+  int *pids = NULL;
   int narry;
   if(argc > 1) {
     for(int j =1; j < argc; j++) {
       pids = pid_from_name(argv[j], &narry);
-      printf("Narry = %d\n", narry);
+      printf("Narry = %d (%d)\n", narry, pids[0]);
       for(int k = 0; k < narry; k++) {
         printf("%s %d: %d\n", argv[j], k, pids[k]);
       }
+      printf("OK\n");
       free(pids);
     }
   }
