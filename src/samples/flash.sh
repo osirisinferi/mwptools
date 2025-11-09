@@ -58,7 +58,7 @@ BIN=
 RM=
 FERASE=
 SWITCH=
-CLIBOOT=
+CLIBOOT=1
 
 for P
 do
@@ -72,6 +72,7 @@ do
     noerase) FERASE= ;;
     [123456789]*) SPEED=$P ;;
     forcecli) CLIBOOT=1 ;;
+    legacy) CLIBOOT= ;;
   esac
 done
 
