@@ -223,7 +223,7 @@ executable(
   install : true,
 )
 
-if host_machine.system() != 'darwin'
+if not (host_machine.system() == 'darwin' or host_machine.system() == 'openbsd')
   executable(
     'mwp-hid-cli',
     hidclisrcs,

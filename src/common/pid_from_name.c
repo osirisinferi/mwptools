@@ -5,6 +5,10 @@
 #include <stdlib.h>
 #include <glib.h>
 
+#ifdef TEST
+#include <stdio.h>
+#endif
+
 #ifdef __linux
 #include <unistd.h>
 #include <fcntl.h>
@@ -136,7 +140,7 @@ int * pid_from_name (char *procname, int* array_length) {
   bool  done;
   size_t length;
   int proc_count = 0;
-  int  name[] = { CTL_KERN, KERN_PROC, KERN_PROC_UID, 0, 0 };
+  int  name[] = { CTL_KERN, KERN_PROC, KERN_PROC_UID, 0, sizeof(kinfo_proc), 0};
   kp = NULL;
   done = false;
 
@@ -145,26 +149,44 @@ int * pid_from_name (char *procname, int* array_length) {
 
   do {
     length = 0;
-    err = sysctl( (int *) name, (sizeof(name) / sizeof(*name)) - 1,
+    size_t sz = 6;
+#ifndef __OpenBSD__
+    sz = 4;
+    name[4] = 0;
+#endif
+    err = sysctl( (int *) name, sz,
 		  NULL, &length,
 		  NULL, 0);
     if (err == -1) {
       err = errno;
     }
 
+#ifdef TEST
+    printf("Step 1 %d %zu\n", err, length);
+#endif
+
     if (err == 0) {
+      // length = 5*length / 4;
       kp = malloc(length);
       if (kp == NULL) {
 	err = ENOMEM;
       }
     }
     if (err == 0) {
-      err = sysctl( (int *) name, (sizeof(name) / sizeof(*name)) - 1,
-		    kp, &length,
-		    NULL, 0);
+#ifndef __OpenBSD__
+    name[4] = 0;
+    name[5] = 0;
+#else
+    name[5] =  (int)( length / sizeof(kinfo_proc)) ;
+#endif
+    err = sysctl( (int *) name, sz,
+		    kp, &length, NULL, 0);
       if (err == -1) {
 	err = errno;
       }
+#ifdef TEST
+      printf("Step 2 %d %zu\n", err, length);
+#endif
       if (err == 0) {
 	done = true;
       } else if (err == ENOMEM) {
@@ -188,7 +210,7 @@ int * pid_from_name (char *procname, int* array_length) {
   for(int i = 0; i < proc_count; i++) {
 #if defined(__APPLE__)
     if (g_regex_match_simple (procname, kp[i].kp_proc.p_comm, 0, 0)) {
-#elif defined(__NetBSD__)
+#elif defined(__NetBSD__) || defined(__OpenBSD__)
     if (g_regex_match_simple (procname, kp[i].p_comm, 0, 0)) {
 #else
     if (g_regex_match_simple (procname, kp[i].ki_comm, 0, 0)) {
@@ -199,7 +221,7 @@ int * pid_from_name (char *procname, int* array_length) {
       }
 #if defined(__APPLE__)
       pids[nres] = (int)kp[i].kp_proc.p_pid;
-#elif defined(__NetBSD__)
+#elif defined(__NetBSD__) || defined(__OpenBSD__)
       pids[nres] = (int)kp[i].p_pid;
 #else
       pids[nres] = (int)kp[i].ki_pid;
@@ -211,5 +233,23 @@ int * pid_from_name (char *procname, int* array_length) {
   free(kp);
   *array_length = nres;
   return pids;
+}
+#endif
+
+#ifdef TEST
+int main(int argc, char **argv) {
+  int *pids;
+  int narry;
+  if(argc > 1) {
+    for(int j =1; j < argc; j++) {
+      pids = pid_from_name(argv[j], &narry);
+      printf("Narry = %d\n", narry);
+      for(int k = 0; k < narry; k++) {
+        printf("%s %d: %d\n", argv[j], k, pids[k]);
+      }
+      free(pids);
+    }
+  }
+  return 0;
 }
 #endif

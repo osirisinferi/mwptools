@@ -192,6 +192,9 @@ public class Craft : Object {
 				}
 			}
 		}
+		if(n == 0) {
+			pmlayer.remove_all();
+		}
 	}
 
 	public void set_normal() {
