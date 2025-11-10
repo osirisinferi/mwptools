@@ -18,11 +18,11 @@ func Enumerate_ports() string {
 			}
 		}
 	} else {
-		c, err = os.ReadDir("/dev")
+		c, err := os.ReadDir("/dev")
 		if err == nil {
 			for _, entry := range c {
 				if !entry.IsDir() {
-					if string.Contains(entry.Name(), "cu.usb") {
+					if strings.Contains(entry.Name(), "cu.usb") {
 						return strings.Join([]string{"/dev", entry.Name()}, "/")
 					}
 				}

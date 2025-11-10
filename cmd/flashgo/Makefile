@@ -1,6 +1,8 @@
 APP = flashgo
 prefix ?= $$HOME/.local
 
+all: $(APP)
+
 $(APP):	$(wildcard *.go) go.sum
 	-go build -ldflags "-w -s"
 
@@ -9,6 +11,7 @@ go.sum: go.mod
 
 clean:
 	go clean
+	rm -f go.sum
 
 install: $(APP)
 	-install -d $(prefix)/bin
