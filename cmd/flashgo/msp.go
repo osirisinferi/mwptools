@@ -4,7 +4,6 @@ import (
 	"encoding/binary"
 	"fmt"
 	"go.bug.st/serial"
-	"go.bug.st/serial/enumerator"
 	"log"
 	"os"
 )
@@ -312,21 +311,4 @@ func (m *MSPSerial) Init(c0 chan SChan) {
 
 func (m *MSPSerial) MSPClose() {
 	m.SerDev.Close()
-}
-
-func Enumerate_ports() string {
-	ports, err := enumerator.GetDetailedPortsList()
-	if err != nil {
-		log.Fatal(err)
-	}
-	for _, port := range ports {
-		if port.Name != "" {
-			if port.IsUSB {
-				if port.VID == "0483" && port.PID == "5740" {
-					return port.Name
-				}
-			}
-		}
-	}
-	return ""
 }
