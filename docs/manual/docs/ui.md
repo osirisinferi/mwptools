@@ -47,7 +47,6 @@ The following tables summarise the available menu options. Where usage is not ob
 | Static Overlay > Remove                      | Removes a loaded KML file from the display                                                                                                                                    |
 | Geozones                                     | Invokes the {{inav }} [Geozones editor](mwp-geozones.md)                                                                                                                      |
 | Safe Homes                                   | Invokes the {{inav }} [safe-home editor](mwp-safehomes-editor.md)                                                                                                             |
-| UBlox Assist Now                             | Invokes the Assist Now dialog (download / store / restore / upload GPS data                                                                                                   |
 | Quit                                         | Cleanly quits the application, saving the display layout                                                                                                                      |
 
 ### Edit Menu

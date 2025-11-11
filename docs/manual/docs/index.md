@@ -30,7 +30,6 @@ From its MultiWii origins mwp has evolved to support navigation capabilities in 
     * [Line of sight Analysis](mwp-los-tool.md) along a WP mission file.
     * [Favourite sites manager](misc-ui-elements.md#favourite-places)
     * KML/KMZ static overlays
-	* UBLOX AssistNow GPS data.
 
 ### Supported Protocols
 
