@@ -2035,7 +2035,7 @@ mwp-log-replay -d udp://localhost:40001 /path/to/my/logfile.raw
 <p>If the log file contains multiple logs,  there will be a player menu so one can switch logs without having to re-parse the whole file.</p>
 </li>
 </ul>
-<p><img alt="multilogs" src="https://github.com/user-attachments/assets/f30d9c45-4730-4e65-b6f0-7924bc1e3b98" /></p>
+<p><img alt="multilogs" src="../images/mwp-replay-menu-select.avif" /></p>
 <h3 id="sqlite-container-files">SQLite container files<a class="headerlink" href="#sqlite-container-files" title="Permanent link">#</a></h3>
 <p><a href="https://codeberg.org/stronnag/mwptools">mwp</a> processes Blackbox, OTX/ETX, BulletGCSS and mwp JSON logs into a SQLite container for replay and display. If the source is mwp JSON, or artefacts (Mission, Safehome, FW Approach, GeoZone) are  active, then these are preserved in the SQLite container. Thus the SQLite container can hold the logged data and other supporting information.</p>
 <p>If the setting <code>sqlite-log-path</code> is set to a valid directory name, then SQLite files are preserved for future use in that directory. This will considerably speed up porcessing, as the time consuming part is parsing the log file.</p>
