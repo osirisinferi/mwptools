@@ -402,7 +402,7 @@ The MSPRC function may be **Activated** / **Deactivated** as required while a MS
 
 **Activate** is controlled from the `File > Edit` menu.
 
-![Screenshot From 2025-05-13 15-21-26](https://github.com/user-attachments/assets/be1c71ce-0cb5-4e66-ab3f-7e44dd997ac3)
+![Screenshot From 2025-05-13 15-21-26](images/mwp-hid-000.avif)
 
 At startup, the **Activate** menu option is set from **Enabled** setting (but can be changed on demand). It is not currently persisted.
 

@@ -58,7 +58,7 @@ Unless you need a multi-user setup, a local install is preferable, as you don't 
 
 ### "Easy" first-time install on Debian and derivatives
 
-* Download the [first time build script](https://raw.githubusercontent.com/stronnag/mwptools/master/docs/deb-install.sh)
+* Download the [first time build script](https://codeberg.org/stronnag/mwptools/src/branch/master/docs/deb-install.sh)
 * Make it executable `chmod +x deb-install.sh`
 * Run it `./deb-install.sh -y`
 * Note that the script may ask for a password to install system packages

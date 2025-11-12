@@ -314,7 +314,7 @@ Given the header:
 
 The GCS icon (co-incident with the home icon) has its hot spot at the bottom of the blue shape (same as the pointy bit of the brown home icon). This example pointy icon is installed as `$prefix/share/mwp/pixmaps/gcs-pointy.svg`.
 
-![image](https://github.com/user-attachments/assets/038c9dbe-e41d-4c73-8a2a-af8a8f94e421)
+![image](images/gcs-home.avif)
 
 Note also that for mwp to load SVG icons, `librsvg` requires that the `svg` element contains `width` and `height` attributes.
 

@@ -17,7 +17,7 @@ It is necessary to install the [Msys2](https://www.msys2.org/) toolchain. This i
 
 * Add `export LC_ALL=C.utf8` to `.profile` (`.bash_profile`) so the `blueprint` UI definitions will compile.
 * Set your Msys terminal to UTF-8 as well (Options from the title bar icon)
-![Screenshot From 2024-12-04 21-13-24](https://github.com/user-attachments/assets/2114bc69-b419-4f1c-8bf1-1873c6241180)
+![Screenshot From 2024-12-04 21-13-24](images/msys2-i18n-select.avif)
 * It may also be neccesary to set Windows to use UTF-8.
 * Add `export LC_ALL=C.utf8` to `.profile` (`.bash_profile`).
 

@@ -119,7 +119,7 @@ There is a more detailed analysis of the available DEMs [on the wiki](https://co
 
 Many years ago, I took a GPS up South Barrule.
 
-![barrule](https://user-images.githubusercontent.com/158229/129704384-a91904b9-becc-435d-9c38-9bc0fa31563d.avif){: width="40%" }
+![barrule](images/barrule-gps.avif){: width="40%" }
 
 It reads 485m, this pretty much agrees with the OS (Survey) height (AMSL). So the real issue is with the DEM available online (either Bing or Google). The 'sea-level" height DEM reports **for this location** is c. 13m below Ordnance Survey AMSL value whilst the WGS84 ellipsoid value is 43m above the OS AMSL value.
 

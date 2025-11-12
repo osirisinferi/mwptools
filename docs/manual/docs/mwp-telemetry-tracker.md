@@ -27,7 +27,7 @@ This capability builds on extant {{mwp}} features.
 
 ## Telemetry Tracking (Secondary devices)
 
-The devices will be read for any push telemetry supported by [mwp](https://github.com/stronnag/mwptools) and {{inav}} (e.g. LTM, MAVLink, CRSF, Smartport, MPM). The protocol will be auto-detected. When valid (3D fix, geo-referenced) telemetry data is received, a symbol and name will be displayed on the map (as for the [mwp radar display](mwp-Radar-View.md)). The name associated with the symbol may be:
+The devices will be read for any push telemetry supported by {{ mwp }} and {{inav}} (e.g. LTM, MAVLink, CRSF, Smartport, MPM). The protocol will be auto-detected. When valid (3D fix, geo-referenced) telemetry data is received, a symbol and name will be displayed on the map (as for the [mwp radar display](mwp-Radar-View.md)). The name associated with the symbol may be:
 
 * Defined by the user when the device is selected in the [user interface](#user-interface) ; or
 * Automatically assigned by {{mwp}} :

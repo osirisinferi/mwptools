@@ -108,8 +108,7 @@ The (new, July 2025) "interactive" player loads a somewhat familiar chooser for 
 
 * If the log file contains multiple logs,  there will be a player menu so one can switch logs without having to re-parse the whole file.
 
-![multilogs](https://github.com/user-attachments/assets/f30d9c45-4730-4e65-b6f0-7924bc1e3b98)
-
+![multilogs](images/mwp-replay-menu-select.avif)
 
 ### SQLite container files
 
