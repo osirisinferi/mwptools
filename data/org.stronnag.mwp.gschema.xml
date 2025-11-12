@@ -335,7 +335,7 @@
       <default>"none"</default>
       <summary>User selected fuel type</summary>
       <description>
-        Units label for smartport fuel (none, %, mAh, mWh)
+        Units label for telemetry "fuel" (none, %, mAh, mWh). Used by S.Port, MSP2_ANALOG and Blackbox replay.
       </description>
     </key>
 

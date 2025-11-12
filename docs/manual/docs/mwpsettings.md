@@ -87,7 +87,7 @@
 | say-bearing | Whether audio report includes bearing | Whether audio report includes bearing | true |
 | show-sticks | Whether to show stick poisitons in log replay | If "yes", stick position is shown bottom right during log replay, if "no" , never shown. If "icon", then it shown iconified (bottom right) | "icon" |
 | sidebar-type | Internal setting | Options for the sidebar type. Unless you know better, leave at auto | "auto" |
-| smartport-fuel-unit | User selected fuel type | Units label for smartport fuel (none, %, mAh, mWh) | "none" |
+| smartport-fuel-unit | User selected fuel type | Units label for telemetry "fuel" (none, %, mAh, mWh). Used by S.Port, MSP2_ANALOG and Blackbox replay. | "none" |
 | speak-amps | When to speak amps/hr used | Enumeration of none, live-n, all-n n=1,2,4 : n = how often spoken (modulus basically) | "none" |
 | speak-interval | Interval between voice prompts | Interval between voice prompts, 0 disables | 15 |
 | speech-api | API for speech synthesis | On of espeak, speechd, flite. Only change this if you know you have the required development files at build time | "espeak" |
