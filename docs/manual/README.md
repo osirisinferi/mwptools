@@ -47,10 +47,9 @@ Push HTML to Codeberg:
 
 ``` shell
 cd docs/manual
-mkdocs build -d site
+mkdocs build -d /tmp/site/
 cd -
 git checkout pages
-mkdocs build -d /tmp/site/
 rm assets/stylesheets/*
 rsync -aP /tmp/site/ ./
 git add assets/
