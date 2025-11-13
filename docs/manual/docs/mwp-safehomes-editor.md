@@ -83,7 +83,7 @@ The image below shows a blackbox replay. Note that the flight home location (bro
 
 Please note that for the display of the geometry of the FWA, {{ mwp }} uses the same rules as the flight controller; in particular the length of "base leg / dog leg" depends two CLI parameters, `nav_fw_land_approach_length`, `nav_fw_loiter_radius`. These are not part of the safe home (or mission) definition, rather they are properties of the model (and thus are persisted in a CLI `diff` file).
 
-{{ mwp }} can load these properties from a CLI `diff`/`dump` format file, as well as other [CLI artefacts](running.md#cli-files).
+{{ mwp }} can load these properties from a CLI `diff`/`dump` format file, as well as other [CLI artefacts](running.md#cli-files), or directly from the FC if connected.
 
 In particular, the length of the "base leg / dog leg" is the **maximum** of:
 
