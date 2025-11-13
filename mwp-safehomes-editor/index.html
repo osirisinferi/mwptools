@@ -1842,7 +1842,7 @@ safehome 7 0 0 0
 <p><img alt="mwp safehomes replay" src="../images/mwp-safehomes-replay.avif" width="50%" /></p>
 <h3 id="fw-approach-fwa-visualisation">FW Approach (FWA) visualisation<a class="headerlink" href="#fw-approach-fwa-visualisation" title="Permanent link">#</a></h3>
 <p>Please note that for the display of the geometry of the FWA, <a href="https://codeberg.org/stronnag/mwptools">mwp</a> uses the same rules as the flight controller; in particular the length of "base leg / dog leg" depends two CLI parameters, <code>nav_fw_land_approach_length</code>, <code>nav_fw_loiter_radius</code>. These are not part of the safe home (or mission) definition, rather they are properties of the model (and thus are persisted in a CLI <code>diff</code> file).</p>
-<p><a href="https://codeberg.org/stronnag/mwptools">mwp</a> can load these properties from a CLI <code>diff</code>/<code>dump</code> format file, as well as other <a href="../running/#cli-files">CLI artefacts</a>.</p>
+<p><a href="https://codeberg.org/stronnag/mwptools">mwp</a> can load these properties from a CLI <code>diff</code>/<code>dump</code> format file, as well as other <a href="../running/#cli-files">CLI artefacts</a>, or directly from the FC if connected.</p>
 <p>In particular, the length of the "base leg / dog leg" is the <strong>maximum</strong> of:</p>
 <ul>
 <li><code>nav_fw_land_approach_length / 2</code> or</li>
