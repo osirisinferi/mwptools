@@ -1142,19 +1142,14 @@ namespace Mwp {
 
     private void set_replay_menus(bool state) {
 		const string [] ms = {
-			"replay-mwp-log", // 0
-			"replay-bb-log",  // 1
-			"replay-etx-log", // 2
-			"replay-raw-log", // 3
-			"replay-sql-log" // 4
+			"replay-raw-log", // 0
+			"replay-sql-log" // 1
 		};
         var n = 0;
         foreach(var s in ms) {
             var istate = state;
-			if( ((n == 1) && (x_fl2ltm == false))  ||
-                ((n == 2) && (x_otxlog == false)) ||
-                ((n == 3) && (x_rawreplay == false)) ||
-                ((n == 4) && (x_fl2kml == false))) {
+			if( ((n == 0) && (x_rawreplay == false)) ||
+                ((n == 1) && (x_fl2kml == false))) {
                 istate = false;
 			}
             MwpMenu.set_menu_state(Mwp.window, s, istate);

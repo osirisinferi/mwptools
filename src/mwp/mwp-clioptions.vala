@@ -28,9 +28,7 @@
 namespace Mwp {
 	MSP_GPSSTATISTICS gpsstats;
     bool x_kmz;
-    bool x_otxlog;
     bool x_aplog;
-    bool x_fl2ltm;
     bool x_fl2kml;
     bool x_rawreplay;
     bool x_mwpset;
@@ -125,7 +123,7 @@ namespace Cli {
 			"mwp-plot-elevations", // 3
 			"unzip", // 4
 			null, // 5
-			"fl2ltm", // 6
+			null, // 6 fl2ltm
 			"mavlogdump.py",  // 7
             "mwp-log-replay", // 8
 			"mwpset" //9
@@ -174,34 +172,6 @@ namespace Cli {
 			MWPLog.message("\"%s\" too old or missing, replay disabled\n", Mwp.conf.blackbox_decode);
 		}
 
-		if(appsts[6]) {
-			string text;
-			uint vsum = 0;
-			var ok  = get_app_status("fl2ltm", out text);
-			text = text.chomp();
-			if(ok == false || text == null || text.length == 0) {
-				ok = false;
-			} else {
-				vsum = extract_version(text);
-				if (vsum > 0x10000) {
-					Mwp.sticks_ok = true;
-					if (vsum >= FL2XVERS) {
-						Mwp.bblosd_ok = true;
-						MWPLog.message("Using %s (%x)\n", text, vsum);
-						ok = true;
-					}  else {
-						ok = false;
-					}
-				}
-			}
-			appsts[6] = ok;
-		}
-		if (appsts[6] == false) {
-			var oldmsg = "fl2ltm too old or missing, upgrade recommended";
-			MWPLog.message("%s\n", oldmsg);
-			Mwp.add_toast_text(oldmsg);
-		}
-
 		if(appsts[1]) {
 			string text;
 			var ok = get_app_status("flightlog2kml", out text);
@@ -232,7 +202,6 @@ namespace Cli {
 		Mwp.x_fl2kml = (appsts[0]&&appsts[1]);
 		Mwp.x_plot_elevations_rb = (appsts[2]&&appsts[3]);
         Mwp.x_kmz = appsts[4];
-		Mwp.x_fl2ltm = Mwp.x_otxlog = (appsts[0]&&appsts[6]);
 		Mwp.x_aplog = appsts[7];
         Mwp.x_rawreplay = appsts[8];
 		Mwp.x_mwpset = appsts[9];
@@ -246,10 +215,6 @@ namespace Cli {
 
 		if(Mwp.x_fl2kml == false) {
 			MwpMenu.set_menu_state(Mwp.window, "replay-sql-log", false);
-		}
-
-		if(Mwp.x_fl2ltm == false) {
-			MwpMenu.set_menu_state(Mwp.window, "replay-bb-log", false);
 		}
 
         XmlIO.uc = Mwp.conf.ucmissiontags;
