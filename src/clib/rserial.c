@@ -45,6 +45,9 @@
 #include <sys/time.h>
 #include <time.h>
 
+#ifdef __illumos__
+#include <sys/filio.h>
+#endif
 
 #ifdef __linux__
 #include <asm/termbits.h>
@@ -183,6 +186,18 @@ int open_serial(const char *device, int baudrate) {
   }
   return fd;
 }
+
+#ifdef __sun
+void cfmakeraw(struct termios *tio) {
+  tio->c_iflag &= ~(IGNBRK | BRKINT | PARMRK | ISTRIP | INLCR | IGNCR | ICRNL | IXON);
+  tio->c_oflag &= ~OPOST;
+  tio->c_lflag &= ~(ECHO | ECHONL | ICANON | ISIG | IEXTEN);
+  tio->c_cflag &= ~(CSIZE | PARENB);
+  tio->c_cflag |= CS8;
+  tio->c_cc[VTIME] = 1;
+  tio->c_cc[VMIN] = 1;
+}
+#endif
 
 /*
 static void set_timeout(int fd, int tenths, int number) {

@@ -223,7 +223,7 @@ executable(
   install : true,
 )
 
-if not (host_machine.system() == 'darwin' or host_machine.system() == 'openbsd')
+if not (host_machine.system() == 'darwin' or host_machine.system() == 'openbsd' or host_machine.system() == 'sunos')
   executable(
     'mwp-hid-cli',
     hidclisrcs,
@@ -250,6 +250,7 @@ if nogo == false and gook == true and gotrim != ''
     install: true,
     install_dir: 'bin')
 
+  if build_machine.system() != 'sunos'
   subdir('cmd/flashgo')
   fgo = custom_target(
     'flashgo',
@@ -279,6 +280,7 @@ if nogo == false and gook == true and gotrim != ''
     input: msc_files,
     install: true,
     install_dir: 'bin')
+  endif
 endif
 
 if host_machine.system() != 'windows'

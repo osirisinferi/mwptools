@@ -63,6 +63,10 @@ else
   deps += dependency('gio-windows-2.0')
 endif
 
+if host_machine.system() == 'sunos'
+  deps += meson.get_compiler('c').find_library('socket')
+endif
+
 libargs = {
   'sources': vcommon,
   'include_directories':  common_inc_dir,
