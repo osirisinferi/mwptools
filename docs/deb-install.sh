@@ -62,7 +62,7 @@ sudo apt $CONFIRM install libsdl2-compat-dev || sudo apt $CONFIRM install libsdl
 
 [ -n "$DEPSONLY" ] && exit
 
-git clone --depth 1 https://coderberg.org/stronnag/mwptools
+git clone --depth 1 https://codeberg.org/stronnag/mwptools
 (
   mkdir -p ~/.local/bin
   cd mwptools

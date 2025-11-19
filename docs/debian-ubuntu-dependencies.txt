@@ -80,9 +80,9 @@ apt $CONFIRM install gnuplot
 #apt $CONFIRM install unzip
 
 ## Shallow clone mwp ....
-# git clone --depth 1 https://coderberg.org/stronnag/mwptools
+# git clone --depth 1 https://codeberg.org/stronnag/mwptools
 ## Follow build instructions
-## https://coderberg.org/stronnag/mwptools/wiki/Building-with-meson-and-ninja"
+## https://codeberg.org/stronnag/mwptools/wiki/Building-with-meson-and-ninja"
 ## cd mwptools
 ## meson build --buildtype=release --strip --prefix ~/.local
 ## cd build
