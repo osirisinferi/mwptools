@@ -9,8 +9,8 @@ pkgrel=1
 pkgdesc='mission planner for INAV and MultiWii'
 arch=('any')
 mingw_arch=('mingw64' 'ucrt64' 'clang64' 'clangarm64')
-url='https://github.com/stronnag/mwptools'
-source=("$_pkgname::git+$url#wintest")
+url='https://codeberg.org/stronnag/mwptools'
+source=("$_pkgname::git+$url#master")
 license=('GPL-3.0-or-later')
 makedepends=('git'
              "${MINGW_PACKAGE_PREFIX}-gcc"
@@ -45,7 +45,6 @@ optdepends=('blackbox-tools-git: Replay Blackbox files (AUR)'
   )
 provides=("$_pkgname")
 conflicts=("$_pkgname")
-source=("$_pkgname::git+$url#branch=development")
 sha512sums=('SKIP')
 
 pkgver() {

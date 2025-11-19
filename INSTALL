@@ -32,8 +32,8 @@ For modern `ninja`, local one hit _build and install, in top level directory:
 
 $ ninja -C _build install
 
-More Information:
- https://github.com/stronnag/mwptools/wiki/Building-with-meson-and-ninja
+More Informatiion:
+https://stronnag.codeberg.page/mwptools/Building-with-meson-and-ninja/
 
 No GO(lang)
 ~~~~~~~~~~~
