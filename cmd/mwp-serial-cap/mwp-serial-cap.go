@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
-	"go.bug.st/serial"
 	"log"
 	"net"
 	"os"
@@ -187,14 +186,13 @@ func main() {
 		if len(name) == 17 && name[2] == ':' && name[8] == ':' && name[14] == ':' {
 			sd = NewBT(name)
 		} else {
-			mode := &serial.Mode{BaudRate: baud}
 			var dname string
 			if strings.HasPrefix(name, "COM") {
 				dname = "\\\\.\\" + name
 			} else {
 				dname = name
 			}
-			sd, err = serial.Open(dname, mode)
+			sd, err = NewMSPSerial(dname, baud)
 			if err != nil {
 				sd, err = os.OpenFile(name, os.O_WRONLY|os.O_CREATE|os.O_APPEND, 0777)
 				if err != nil {

@@ -250,7 +250,6 @@ if nogo == false and gook == true and gotrim != ''
     install: true,
     install_dir: 'bin')
 
-  if not (build_machine.system() == 'sunos' or build_machine.system() == 'netbsd')
     subdir('cmd/flashgo')
     fgo = custom_target(
       'flashgo',
@@ -280,7 +279,6 @@ if nogo == false and gook == true and gotrim != ''
       input: msc_files,
       install: true,
       install_dir: 'bin')
-  endif
 endif
 
 if host_machine.system() != 'windows'

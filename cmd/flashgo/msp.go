@@ -3,8 +3,6 @@ package main
 import (
 	"encoding/binary"
 	"fmt"
-	"go.bug.st/serial"
-	"log"
 	"os"
 )
 
@@ -287,28 +285,7 @@ func (p *MSPSerial) Data_read(addr uint32, needed uint16) {
 	p.Write(rb)
 }
 
-func NewMSPSerial(name string) *MSPSerial {
-	mode := &serial.Mode{
-		BaudRate: 115200,
-	}
-
-	if name[2] == ':' && len(name) == 17 {
-		bt := NewBT(name)
-		return &MSPSerial{bt}
-	} else {
-		p, err := serial.Open(name, mode)
-		if err != nil {
-			log.Fatal(err)
-		}
-		return &MSPSerial{p}
-	}
-}
-
 func (m *MSPSerial) Init(c0 chan SChan) {
 	go m.msp_reader(c0)
 	m.MSPAPIVersion()
-}
-
-func (m *MSPSerial) MSPClose() {
-	m.SerDev.Close()
 }

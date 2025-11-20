@@ -6,7 +6,6 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
-	"go.bug.st/serial"
 	"io"
 	"log"
 	"net"
@@ -288,8 +287,7 @@ func main() {
 				} else {
 					dname = name
 				}
-				mode := &serial.Mode{BaudRate: baud}
-				sd, err = serial.Open(dname, mode)
+				sd, err = NewMSPSerial(dname, baud)
 				if err != nil {
 					sd, err = os.OpenFile(name, os.O_WRONLY|os.O_CREATE|os.O_APPEND, 0777)
 					if err != nil {
