@@ -61,7 +61,7 @@ There is an [online user guide](https://stronnag.codeberg.page/mwptools/).
 
 ## Platforms and OS
 
-The tools are designed to be portable and as far as possible platform and hardware agnostic. The suite is developed on Arch Linux and is additionally tested on Debian (Trixie / Sid), Fedora (current), Void and FreeBSD (current release) (at least). It is also possible to build and run mwp on MacOS (from mwptools 2024.11.20), OpenBSD (from 25.11.10) and Windows (Msys2 / standalone installer from 2024.12.07). Most of the GCS functionality is available in NetBSD as well.
+The tools are designed to be portable and as far as possible platform and hardware agnostic. The suite is developed on Arch Linux and is additionally tested on Debian (Trixie / Sid), Fedora (current), Void and FreeBSD (current release) (at least). It is also possible to build and run mwp on MacOS (from mwptools 2024.11.20), OpenBSD (from 25.11.10), Windows (Msys2 / standalone installer from 2024.12.07), NetBSD and Illumos (OpenIndiana) from 25.11.20.
 
 mwp should  build and run on any platform that provides modern GTK4 and POSIX APIs.
 
