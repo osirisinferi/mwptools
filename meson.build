@@ -250,36 +250,36 @@ if nogo == false and gook == true and gotrim != ''
     install: true,
     install_dir: 'bin')
 
-  if build_machine.system() != 'sunos'
-  subdir('cmd/flashgo')
-  fgo = custom_target(
-    'flashgo',
-    output: 'flashgo'+exe,
-    input: [fgo_files],
-    command: [ golang, 'build', gotrim, '-o', '@OUTPUT@', '-ldflags', '-w -s',  fgo_dir ],
-    build_by_default: true,
-    install: true,
-    install_dir: 'bin')
+  if not (build_machine.system() == 'sunos' or build_machine.system() == 'netbsd')
+    subdir('cmd/flashgo')
+    fgo = custom_target(
+      'flashgo',
+      output: 'flashgo'+exe,
+      input: [fgo_files],
+      command: [ golang, 'build', gotrim, '-o', '@OUTPUT@', '-ldflags', '-w -s',  fgo_dir ],
+      build_by_default: true,
+      install: true,
+      install_dir: 'bin')
 
-  subdir('cmd/mwp-log-replay')
-  log_replay = custom_target(
-    'mwp-log-replay',
-    output: 'mwp-log-replay'+exe,
-    command: [ golang, 'build', gotrim, '-o', '@OUTPUT@', '-ldflags', '-w -s',  mlr_dir ],
-    build_by_default: true,
-    input: mlr_files,
-    install: true,
-    install_dir: 'bin')
+    subdir('cmd/mwp-log-replay')
+    log_replay = custom_target(
+      'mwp-log-replay',
+      output: 'mwp-log-replay'+exe,
+      command: [ golang, 'build', gotrim, '-o', '@OUTPUT@', '-ldflags', '-w -s',  mlr_dir ],
+      build_by_default: true,
+      input: mlr_files,
+      install: true,
+      install_dir: 'bin')
 
-  subdir('cmd/mwp-serial-cap')
-  serial_cap = custom_target(
-    'mwp-serial-cap',
-    output: 'mwp-serial-cap'+exe,
-    command: [ golang, 'build', gotrim, '-o', '@OUTPUT@', '-ldflags', '-w -s',  msc_dir ],
-    build_by_default: true,
-    input: msc_files,
-    install: true,
-    install_dir: 'bin')
+    subdir('cmd/mwp-serial-cap')
+    serial_cap = custom_target(
+      'mwp-serial-cap',
+      output: 'mwp-serial-cap'+exe,
+      command: [ golang, 'build', gotrim, '-o', '@OUTPUT@', '-ldflags', '-w -s',  msc_dir ],
+      build_by_default: true,
+      input: msc_files,
+      install: true,
+      install_dir: 'bin')
   endif
 endif
 
