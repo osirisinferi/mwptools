@@ -42,7 +42,8 @@ libargs = {
 
 if dynalib
   libargs += {  'version': '3.0.0', 'soversion': '3', }
-  mwpclib = shared_library('mwpclib', kwargs: libargs)
+  mwpclib = both_libraries('mwpclib', kwargs: libargs)
+#  mwpclib = shared_library('mwpclib', kwargs: libargs)
 else
   mwpclib = static_library('mwpclib', kwargs: libargs)
 endif
