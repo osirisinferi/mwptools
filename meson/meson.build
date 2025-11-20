@@ -76,6 +76,8 @@ if golang.found()
         message('Go compiler is too old, consider installing the latest vendor compiler')
       else
         gook = true
+        r = run_command('go', 'mod', 'tidy', check: true)
+        message('go mod tidy ' +  r.returncode().to_string())
       endif
     endif
   endif
