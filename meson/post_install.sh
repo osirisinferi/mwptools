@@ -10,7 +10,13 @@ fi
 
 ln -f ${INSTDIR}/bin/fc-get  ${INSTDIR}/bin/fc-set
 
-#install -d $INSTDIR/share/vala/vapi/
-#install -d $INSTDIR/include/
-#install ${MESON_BUILD_ROOT}/src/common/mwpvlib.vapi  $INSTDIR/share/vala/vapi/
-#install ${MESON_BUILD_ROOT}/src/common/mwpvlib.h  $INSTDIR/include/
+# Fixup Debian libraries in ~/.local
+case $INSTDIR in
+  */.local)
+    for ARCH in x86_64 aarch64 riscv64 ; do
+      if [ -e $INSTDIR/lib/${ARCH}-linux-gnu ] ; then
+	mv $INSTDIR/lib/${ARCH}-linux-gnu/libmwpvlib.* $INSTDIR/lib/
+      fi
+    done
+    ;;
+esac
