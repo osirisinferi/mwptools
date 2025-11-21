@@ -82,13 +82,11 @@ libargs = {
   'install': true,
 }
 
-ldir = get_option('prefix') / 'lib'
+libargs += { 'install_dir': get_option('prefix') / 'lib'  }
 if dynalib
   libargs += {  'version': '3.0.0', 'soversion': '3', }
   libargs += { 'install_rpath': '$ORIGIN/../lib', }
-  libargs += { 'install_dir': [true, true, true], }
   mwpvlib = both_libraries('mwpvlib', kwargs: libargs)
 else
-  libargs += { 'install_dir': ldir  }
   mwpvlib = static_library('mwpvlib', kwargs: libargs)
 endif
