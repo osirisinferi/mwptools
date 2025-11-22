@@ -118,6 +118,7 @@ if dynalib
 endif
 executable('gmproxy', kwargs: exargs)
 
+message('CLITERM ' + host_machine.system())
 if host_machine.system() != 'netbsd'
 exargs = {
   'sources': [clisrcs ],
@@ -135,6 +136,8 @@ endif
 executable('cliterm', kwargs: exargs)
 endif
 
+
+message('fc-cli ' + host_machine.system())
 exargs = {
   'sources': [fcsrcs, fccommon ],
   'dependencies': [ fcdeps ],

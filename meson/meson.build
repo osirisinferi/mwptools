@@ -53,7 +53,7 @@ if speak
   xopts += 'USE_FLITE'
 endif
 
-termcap = dependency('ncurses', required: false)
+termcap = dependency('curses', required: false)
 
 libm = meson.get_compiler('c').find_library('m', required : false)
 deps += libm
