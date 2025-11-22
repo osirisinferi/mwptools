@@ -8,6 +8,6 @@ fcdeps = [deps,
 fc_v_args = []
 
 if termcap.found()
-  fcdeps += meson.get_compiler('c').find_library('ncurses')
+  fcdeps += termcap
   fc_v_args += ['-D', 'USE_TERMCAP']
 endif
