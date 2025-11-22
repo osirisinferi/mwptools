@@ -8,8 +8,7 @@ fcdeps = [deps,
 fc_v_args = []
 
 if termcap.found()
-   if host_machine.system() != 'dragonfly'
-   fcdeps += meson.get_compiler('c').find_library('ncursesw')
+  fcdeps += termcap
   fc_v_args += ['-D', 'USE_TERMCAP']
 endif
 endif
