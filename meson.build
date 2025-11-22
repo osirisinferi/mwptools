@@ -145,6 +145,7 @@ exargs = {
   'vala_args': [dopts, fc_v_args ],
   'c_args': [dev_args, vcargs],
   'link_with': [mwpclib, mwpvlib],
+   'link_args': fc_largs,
   'install': true,
 }
 if dynalib

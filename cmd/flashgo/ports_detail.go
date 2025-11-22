@@ -1,4 +1,4 @@
-//go:build !freebsd && !darwin && !openbsd && !netbsd && !illumos
+//go:build !freebsd && !darwin && !openbsd && !netbsd && !illumos && !dragonfly
 
 package main
 

@@ -53,16 +53,16 @@ if speak
   xopts += 'USE_FLITE'
 endif
 
-<<<<<<< HEAD
-termcap = dependency('curses', required: false)
-=======
-termcap = meson.get_compiler('c').find_library('termcap', required : false)
-message(termcap.name() + ' ' + termcap.found().to_string())
-if not termcap.found()
-  termcap = meson.get_compiler('c').find_library('ncurses', required : false)
+lsearch = [ '/usr/local/lib' ]
+
+cursed = ['termcap', 'ncurses', 'curses']
+foreach c : cursed
+  termcap = meson.get_compiler('c').find_library(c, required : false, dirs: lsearch)
   message(' ' + termcap.name() + ' ' + termcap.found().to_string())
-endif
->>>>>>> ncurses-upd
+  if termcap.found()
+    break
+  endif
+endforeach
 
 libm = meson.get_compiler('c').find_library('m', required : false)
 deps += libm

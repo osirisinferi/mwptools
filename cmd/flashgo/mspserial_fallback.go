@@ -1,4 +1,4 @@
-//go:build netbsd || illumos
+//go:build netbsd || illumos || dragonfly
 
 package main
 
