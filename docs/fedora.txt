@@ -15,9 +15,9 @@ dnf install gstreamer1-devel \
 dnf install go
 
 ## Shallow clone mwp ....
-# git clone --depth 1 https://coderberg.org/stronnag/mwptools
+# git clone --depth 1 https://codeberg.org/stronnag/mwptools
 ## Follow build instructions
-## https://coderberg.org/stronnag/mwptools/wiki/Building-with-meson-and-ninja"
+## https://codeberg.org/stronnag/mwptools/wiki/Building-with-meson-and-ninja"
 
 ## for bbox-replay stuff
 dnf install ruby
@@ -69,7 +69,7 @@ dnf install rubygem-json
 # sudo /tmp/fedora-deps.sh
 
 ## Then build mwptools
-## https://coderberg.org/stronnag/mwptools/wiki/Building-with-meson-and-ninja"
+## https://codeberg.org/stronnag/mwptools/wiki/Building-with-meson-and-ninja"
 ## cd mwptools
 ## git checkout mwp4
 ## meson build --buildtype=release --strip --prefix /usr

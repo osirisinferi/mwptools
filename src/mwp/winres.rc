@@ -1,7 +1,11 @@
 2 ICON "../../data/mwp.ico"
 
 1 VERSIONINFO
+<<<<<<< HEAD
 FILEVERSION 25,11,21,0
+=======
+FILEVERSION 25,11,19,0
+>>>>>>> fix_typos
 FILEOS 0x40004
 FILETYPE 1
 {
