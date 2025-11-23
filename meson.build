@@ -141,9 +141,9 @@ exargs = {
   'dependencies': [ fcdeps ],
   'include_directories': common_inc_dir,
   'vala_args': [dopts, fc_v_args ],
-  'c_args': [dev_args, vcargs],
+  'c_args': [dev_args, vcargs, fc_cflags],
   'link_with': [mwpclib, mwpvlib],
-   'link_args': fc_largs,
+  'link_args': [fc_largs, fc_libs],
   'install': true,
 }
 if dynalib
@@ -170,9 +170,10 @@ exargs = {
   'sources': [fdlsrcs, fccommon ],
   'dependencies': fdldeps,
   'include_directories' : common_inc_dir,
-  'vala_args': [dopts, fdl_v_args ],
-  'c_args': [dev_args, vcargs],
-  'link_with': [mwpclib,mwpvlib],
+  'vala_args': [dopts, fc_v_args ],
+  'c_args': [dev_args, vcargs, fc_cflags, fc_libs],
+  'link_with': [mwpclib, mwpvlib],
+  'link_args': fc_largs,
   'build_by_default': false,
   'install': false,
 }

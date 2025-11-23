@@ -4,18 +4,3 @@ fdldeps = [deps,
            meson.get_compiler('vala').find_library('posix'),
            meson.get_compiler('vala').find_library('linux'),
 	  ]
-
-fdl_v_args = []
-if termcap.found()
-   th = meson.get_compiler('c').has_header('termcap.h',
-     args: ['-I/usr/local/include/ncurses'],
-     )
-   if th
-     if 'USE_TERMCAP' not in fc_v_args
-       fcdeps += termcap
-       fc_v_args += ['-D', 'USE_TERMCAP']
-       vcargs += ['-I/usr/local/include/ncurses']
-       fc_largs =  '-L/usr/local/lib/'
-     endif
-   endif
-endif

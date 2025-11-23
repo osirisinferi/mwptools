@@ -4,6 +4,11 @@ deps = []
 dopts = []
 xopts = []
 mwpv_args = []
+fc_v_args = []
+
+fc_libs=[]
+fc_largs=[]
+fc_cflags=[]
 
 deps += dependency('glib-2.0')
 
@@ -53,13 +58,32 @@ if speak
   xopts += 'USE_FLITE'
 endif
 
-lsearch = [ '/usr/local/lib' ]
-
-cursed = ['termcap', 'ncurses', 'curses']
+cursed = ['termcap', 'ncurses', 'ncursew', 'curses']
 foreach c : cursed
-  termcap = meson.get_compiler('c').find_library(c, required : false, dirs: lsearch)
-  if termcap.found()
-    break
+  r = run_command('pkg-config', '--cflags', c, check: false)
+  if r.returncode() == 0
+    fc_cflags = r.stdout().strip().split()
+    r = run_command('pkg-config', '--libs-only-l', c, check: false)
+    if r.returncode() == 0
+      fc_lstr = r.stdout().strip()
+      r = run_command('pkg-config', '--libs-only-L', c, check: false)
+      if r.returncode() == 0
+        fc_largs = r.stdout().strip().split()
+        if build_machine.system() == 'dragonfly'
+          r = run_command('pkg-config', '--libs-only-other', c, check: false)
+          if r.returncode() == 0
+            fc_other = r.stdout().strip() #.split()
+            q = fc_other.replace('-rpath ', '-L')
+            fc_largs += q
+          endif
+        endif
+        have_termcap = true
+        fc_v_args += ['-D', 'USE_TERMCAP']
+        fc_libs = fc_lstr.split()
+        message('termcap c: [' + ' '.join(fc_cflags) + '] L: [' + ' '.join(fc_largs) + '] l: [' + ' '.join(fc_libs) + ']')
+        break
+      endif
+    endif
   endif
 endforeach
 
