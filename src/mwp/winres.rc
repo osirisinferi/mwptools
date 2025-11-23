@@ -2,9 +2,9 @@
 
 1 VERSIONINFO
 <<<<<<< HEAD
-FILEVERSION 25,11,21,0
+FILEVERSION 25,11,23,0
 =======
-FILEVERSION 25,11,19,0
+FILEVERSION 25,11,23,0
 >>>>>>> fix_typos
 FILEOS 0x40004
 FILETYPE 1
@@ -15,12 +15,12 @@ FILETYPE 1
     {
       VALUE "CompanyName", "Stronnag MegaCorp"
       VALUE "FileDescription", "mwp"
-      VALUE "FileVersion", "25.11.21"
+      VALUE "FileVersion", "25.11.23"
       VALUE "InternalName", "mwp GCS and MissionPlanner"
       VALUE "LegalCopyright", "Copyright (c) 2014-2025 Jonathan Hudson"
       VALUE "OriginalFilename", "mwp.exe"
       VALUE "ProductName", "mwptools"
-      VALUE "ProductVersion", "25.11.21"
+      VALUE "ProductVersion", "25.11.23"
       VALUE "Comments", "Licence GPL3 or later"
     }
   }

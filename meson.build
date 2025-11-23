@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-project('mwptools', 'vala', 'c', version : '25.11.21', meson_version : '>= 1.5.0')
-=======
-project('mwptools', 'vala', 'c', version : '25.11.19', meson_version : '>= 1.4.0')
->>>>>>> fix_typos
+project('mwptools', 'vala', 'c', version : '25.11.23', meson_version : '>= 1.5.0')
 
 nogo = get_option('nogo')
 
