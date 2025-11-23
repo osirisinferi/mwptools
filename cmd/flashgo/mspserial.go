@@ -1,4 +1,4 @@
-//go:build linux || windows || freebsd || openbsd
+//go:build linux || windows || freebsd || openbsd || darwin
 
 package main
 

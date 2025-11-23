@@ -58,7 +58,6 @@ lsearch = [ '/usr/local/lib' ]
 cursed = ['termcap', 'ncurses', 'curses']
 foreach c : cursed
   termcap = meson.get_compiler('c').find_library(c, required : false, dirs: lsearch)
-  message(' ' + termcap.name() + ' ' + termcap.found().to_string())
   if termcap.found()
     break
   endif

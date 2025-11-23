@@ -16,7 +16,6 @@ if termcap.found()
        fc_v_args += ['-D', 'USE_TERMCAP']
        vcargs += ['-I/usr/local/include/ncurses']
        fc_largs =  '-L/usr/local/lib/'
-       message('fc-get TERMCAP')
      endif
    endif
 endif
