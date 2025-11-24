@@ -1144,6 +1144,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="First time">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#obsolescent-os" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obsolescent OS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -1893,6 +1910,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="First time">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#obsolescent-os" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obsolescent OS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -2146,6 +2180,12 @@
 <li>For FreeBSD (*BSD), for a system-wide install,  don't set <code>--prefix</code> as the default (<code>/usr/local</code>) is suitable</li>
 </ul>
 <p>Unless you need a multi-user setup, a local install is preferable, as you don't need <code>sudo</code> / <code>doas</code> to install, and you'll not risk messing up build permissions.</p>
+<h4 id="obsolescent-os">Obsolescent OS<a class="headerlink" href="#obsolescent-os" title="Permanent link">#</a></h4>
+<p>For older OS (e.g. Ubuntu 24.04 and derivatives), it is necessary to:</p>
+<ul>
+<li>Install a modern meson (e.g. with <code>pipx</code>)</li>
+<li>Add <code>-Dbroken-ubuntu=true</code> to the meson setup command.</li>
+</ul>
 <h3 id="easy-first-time-install-on-debian-and-derivatives">"Easy" first-time install on Debian and derivatives<a class="headerlink" href="#easy-first-time-install-on-debian-and-derivatives" title="Permanent link">#</a></h3>
 <ul>
 <li>Download the <a href="https://codeberg.org/stronnag/mwptools/src/branch/master/docs/deb-install.sh">first time build script</a></li>
