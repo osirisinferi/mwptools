@@ -29,9 +29,6 @@
 #include "rserial.h"
 
 #if !defined( WIN32 )
-#ifdef  __FreeBSD__
-# define __BSD_VISIBLE 1
-#endif
 #include <sys/ioctl.h>
 #include <sys/types.h>
 #include <sys/stat.h>
@@ -60,6 +57,10 @@
 
 #ifdef __APPLE__
 #include <IOKit/serial/ioss.h>
+#endif
+
+#if !defined( __linux__) && !defined(__APPLE__)
+# define __BSD_VISIBLE 1
 #endif
 
 static inline void timespec_diff(struct timespec *a, struct timespec *b,
@@ -166,17 +167,18 @@ int open_serial(const char *device, int baudrate) {
 #endif
   // cfmakeraw ...
     if (res == 0) {
-    tio.c_iflag &= ~(IGNBRK | BRKINT | PARMRK | ISTRIP | INLCR | IGNCR | ICRNL | IXON);
-    tio.c_oflag &= ~OPOST;
-    tio.c_lflag &= ~(ECHO | ECHONL | ICANON | ISIG | IEXTEN);
-    tio.c_cflag &= ~(CSIZE | PARENB);
-    tio.c_cflag |= CS8;
-    tio.c_cc[VTIME] = 1;
-    tio.c_cc[VMIN] = 1;
 #ifdef __linux__
-    ioctl(fd, TCSETS, &tio);
+      tio.c_iflag &= ~(IGNBRK | BRKINT | PARMRK | ISTRIP | INLCR | IGNCR | ICRNL | IXON);
+      tio.c_oflag &= ~OPOST;
+      tio.c_lflag &= ~(ECHO | ECHONL | ICANON | ISIG | IEXTEN);
+      tio.c_cflag &= ~(CSIZE | PARENB);
+      tio.c_cflag |= CS8;
+      tio.c_cc[VTIME] = 1;
+      tio.c_cc[VMIN] = 1;
+      ioctl(fd, TCSETS, &tio);
 #else
-    tcsetattr(fd,TCSANOW,&tio);
+      cfmakeraw (&tio);
+      tcsetattr(fd,TCSANOW,&tio);
 #endif
     }
     if(set_fd_speed(fd, baudrate) == -1) {
