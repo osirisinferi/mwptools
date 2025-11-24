@@ -524,7 +524,7 @@ public class MWSerial : Object {
 	private uint tag;
 	private ulong slcid;
 	private IOChannel io_chan;
-#if WINDOWS
+#if WINDOWS || DRAGONFLY
 	public DataInputStream? dis;
 	public DataOutputStream? dos;
 	public Cancellable can;
@@ -853,6 +853,15 @@ public class MWSerial : Object {
 			dos = new DataOutputStream (new Win32OutputStream((void *)((intptr)wrfd), false));
 		}
 #endif
+#if DRAGONFLY
+		if((commode & ComMode.TTY) != 0) {
+			can = new Cancellable();
+			if (!fwd) {
+				dis = new DataInputStream(new UnixInputStream(fd, true));
+			}
+			dos = new DataOutputStream(new UnixOutputStream(fd, true));
+		}
+#endif
 		if(!fwd) {
 			slcid = serial_lost.connect(() => {
 					clearup();
@@ -861,7 +870,7 @@ public class MWSerial : Object {
 		}
 	}
 
-#if WINDOWS
+#if WINDOWS || DRAGONFLY
 	public async bool sfetch() {
 		for(;;) {
 			try {
@@ -961,7 +970,7 @@ public class MWSerial : Object {
 	}
 
 	public void device_io() {
-#if !WINDOWS
+#if !WINDOWS && !DRAGONFLY
 		ufetch();
 #else
 		if((commode & ComMode.TTY) != 0) {
@@ -1353,7 +1362,7 @@ public class MWSerial : Object {
 		if(fwd) {
 			clearup();
 		} else if(available) {
-#if WINDOWS
+#if WINDOWS || DRAGONFLY
 			if((commode & ComMode.TTY) != 0) {
 				if (can != null) {
 					can.cancel();
@@ -1437,7 +1446,7 @@ public class MWSerial : Object {
 		available = false;
 		if (io_chan != null)
 			io_chan = null;
-#if WINDOWS
+#if WINDOWS || DRAGONFLY
 		dis = null;
 		dos = null;
 #endif
@@ -2078,7 +2087,7 @@ public class MWSerial : Object {
 				}
 #endif
 			} else if ((commode & ComMode.TTY) == ComMode.TTY) {
-#if !WINDOWS
+#if !WINDOWS && !DRAGONFLY
 				sz = MwpSerial.write(wrfd, buf, count);
 #else
 				dos.write_all (buf, out ssz, null);
