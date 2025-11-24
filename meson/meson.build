@@ -25,6 +25,10 @@ if host_machine.system() == 'freebsd'
   dopts += '--define=FREEBSD'
 endif
 
+if host_machine.system() == 'dragonfly'
+  dopts += '--define=DRAGONFLY'
+endif
+
 if host_machine.system() == 'darwin'
   dopts += '--define=DARWIN'
 endif
@@ -34,6 +38,8 @@ if host_machine.system() == 'windows'
 else
   dopts += '--define=UNIX'
 endif
+
+dopts += '--define=FORCE_UNIX_ASYNC'
 
 soupdep = dependency('libsoup-3.0')
 

@@ -524,7 +524,7 @@ public class MWSerial : Object {
 	private uint tag;
 	private ulong slcid;
 	private IOChannel io_chan;
-#if WINDOWS || DRAGONFLY
+#if WINDOWS || FORCE_UNIX_ASYNC
 	public DataInputStream? dis;
 	public DataOutputStream? dos;
 	public Cancellable can;
@@ -853,13 +853,14 @@ public class MWSerial : Object {
 			dos = new DataOutputStream (new Win32OutputStream((void *)((intptr)wrfd), false));
 		}
 #endif
-#if DRAGONFLY
+#if FORCE_UNIX_ASYNC
+		MWPLog.message("UNIX FORCE ASYNC\n");
 		if((commode & ComMode.TTY) != 0) {
 			can = new Cancellable();
 			if (!fwd) {
-				dis = new DataInputStream(new UnixInputStream(fd, true));
+				dis = new DataInputStream(new UnixInputStream(fd, false));
 			}
-			dos = new DataOutputStream(new UnixOutputStream(fd, true));
+			dos = new DataOutputStream(new UnixOutputStream(wrfd, false));
 		}
 #endif
 		if(!fwd) {
@@ -870,7 +871,7 @@ public class MWSerial : Object {
 		}
 	}
 
-#if WINDOWS || DRAGONFLY
+#if WINDOWS || FORCE_UNIX_ASYNC
 	public async bool sfetch() {
 		for(;;) {
 			try {
@@ -879,9 +880,13 @@ public class MWSerial : Object {
 					process_input(len);
 				} else {
 					var err = MwpSerial.get_error_number();
+#if WINDOWS
 					if (err != 0 && err != ERROR_TIMEOUT) {
 						return false;
 					}
+#else
+					MWPLog.message("read async l=%d e=%d\n", len, err);
+#endif
 				}
 			} catch (Error e) {
 				MWPLog.message("Read async: %s\n", e.message);
@@ -970,19 +975,21 @@ public class MWSerial : Object {
 	}
 
 	public void device_io() {
-#if !WINDOWS && !DRAGONFLY
+#if !WINDOWS && !FORCE_UNIX_ASYNC
 		ufetch();
 #else
 		if((commode & ComMode.TTY) != 0) {
 			sfetch.begin((obj, res) => {
 					var ok = sfetch.end(res);
 					if(!ok) {
+						int cc = 0;
 						try {
 							dos.close();
 							dis.close();
-							serial_lost();
 						} catch (Error e) {
-							MWPLog.message("SFetch close: %s\r\n", e.message);
+							MWPLog.message("SFetch close (%d): %s \r\n", cc, e.message);
+						} finally {
+							serial_lost();
 						}
 					}
 				});
@@ -1362,7 +1369,7 @@ public class MWSerial : Object {
 		if(fwd) {
 			clearup();
 		} else if(available) {
-#if WINDOWS || DRAGONFLY
+#if WINDOWS || FORCE_UNIX_ASYNC
 			if((commode & ComMode.TTY) != 0) {
 				if (can != null) {
 					can.cancel();
@@ -1446,7 +1453,7 @@ public class MWSerial : Object {
 		available = false;
 		if (io_chan != null)
 			io_chan = null;
-#if WINDOWS || DRAGONFLY
+#if WINDOWS || FORCE_UNIX_ASYNC
 		dis = null;
 		dos = null;
 #endif
@@ -2087,7 +2094,7 @@ public class MWSerial : Object {
 				}
 #endif
 			} else if ((commode & ComMode.TTY) == ComMode.TTY) {
-#if !WINDOWS && !DRAGONFLY
+#if !WINDOWS && !FORCE_UNIX_ASYNC
 				sz = MwpSerial.write(wrfd, buf, count);
 #else
 				dos.write_all (buf, out ssz, null);
