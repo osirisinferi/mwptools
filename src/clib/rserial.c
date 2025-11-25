@@ -105,7 +105,8 @@ static void cfmakeraw(struct termios *tio) {
   tio->c_cflag &= ~(CSIZE | PARENB);
   tio->c_cflag |= CS8;
 }
-
+#endif
+#if defined(__linux__) || defined( __sun) || defined(__OpenBSD__)
 static void cfmakesane(struct termios *tio) {
   tio->c_iflag &= ~IGNBRK;
   tio->c_iflag |=  BRKINT;
