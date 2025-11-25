@@ -39,7 +39,7 @@ else
   dopts += '--define=UNIX'
 endif
 
-dopts += '--define=FORCE_UNIX_ASYNC'
+#dopts += '--define=FORCE_UNIX_ASYNC'
 
 soupdep = dependency('libsoup-3.0')
 

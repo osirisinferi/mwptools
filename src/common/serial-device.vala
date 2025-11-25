@@ -2391,7 +2391,7 @@ public class MWSerial : Object {
 				MWPLog.message("\n");
 			stderr.printf("%02x ", buf[nc]);
 		}
-		stderr.printf("(%d) ",len);
+		stderr.printf("(%d) \n",len);
 	}
 
 	public void set_mode(Mode mode) {
