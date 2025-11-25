@@ -56,6 +56,13 @@ Set up the `meson` build system from the top level. Note that `_build` is a dire
 
 Unless you need a multi-user setup, a local install is preferable, as you don't need `sudo` / `doas` to install, and you'll not risk messing up build permissions.
 
+#### Obsolescent OS
+
+For older OS (e.g. Ubuntu 24.04 and derivatives), it is necessary to:
+
+* Install a modern meson (e.g. with `pipx`)
+* Add `-Dbroken-ubuntu=true` to the meson setup command.
+
 ### "Easy" first-time install on Debian and derivatives
 
 * Download the [first time build script](https://codeberg.org/stronnag/mwptools/src/branch/master/docs/deb-install.sh)
