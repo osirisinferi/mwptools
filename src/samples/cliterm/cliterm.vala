@@ -220,7 +220,14 @@ class ClITerm : Object {
         Posix.termios newtio = {0};
         Posix.tcgetattr (0, out oldtio);
         Posix.tcgetattr (0, out newtio);
-        Posix.cfmakeraw(ref newtio);
+		//        Posix.cfmakeraw(ref newtio);
+
+		newtio.c_iflag &= ~(Posix.IGNBRK | Posix.BRKINT | Posix.PARMRK | Posix.ISTRIP | Posix.INLCR | Posix.IGNCR | Posix.ICRNL | Posix.IXON);
+		newtio.c_oflag &= ~Posix.OPOST;
+		newtio.c_lflag &= ~(Posix.ECHO | Posix.ECHONL | Posix.ICANON | Posix.ISIG | Posix.IEXTEN);
+		newtio.c_cflag &= ~(Posix.CSIZE | Posix.PARENB);
+		newtio.c_cflag |= Posix.CS8;
+
         Posix.tcsetattr(0, Posix.TCSANOW, newtio);
         try {
             var io_read = new IOChannel.unix_new(0);

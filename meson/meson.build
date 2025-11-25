@@ -29,6 +29,10 @@ if host_machine.system() == 'dragonfly'
   dopts += '--define=DRAGONFLY'
 endif
 
+if host_machine.system() == 'illumos'
+  dopts += '--define=ILLUMOS'
+endif
+
 if host_machine.system() == 'darwin'
   dopts += '--define=DARWIN'
 endif

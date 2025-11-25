@@ -63,6 +63,30 @@
 # define __BSD_VISIBLE 1
 #endif
 
+void _cfmakeraw(struct termios *tio) {
+  tio->c_iflag &= ~(IGNBRK | BRKINT | PARMRK | ISTRIP | INLCR | IGNCR | ICRNL | IXON);
+  tio->c_oflag &= ~OPOST;
+  tio->c_lflag &= ~(ECHO | ECHONL | ICANON | ISIG | IEXTEN);
+  tio->c_cflag &= ~(CSIZE | PARENB);
+  tio->c_cflag |= CS8;
+}
+
+void _cfmakesane(struct termios *tio) {
+  tio->c_iflag &= ~IGNBRK;
+  tio->c_iflag |=  BRKINT;
+  tio->c_iflag |=  IGNPAR;
+  tio->c_iflag &= ~PARMRK;
+  tio->c_iflag &= ~ISTRIP;
+  tio->c_iflag &= ~(INLCR | IGNCR | ICRNL);
+  tio->c_cflag &= ~CSIZE;
+  tio->c_cflag |=  CS8;
+  tio->c_cflag |=  CREAD;
+  tio->c_lflag |=  ISIG;
+  tio->c_lflag &= ~ICANON;
+  tio->c_lflag &= ~(ECHO | ECHOE | ECHOK | ECHONL);
+  tio->c_lflag &= ~IEXTEN;
+}
+
 static inline void timespec_diff(struct timespec *a, struct timespec *b,
     struct timespec *result) {
     result->tv_sec  = a->tv_sec  - b->tv_sec;
@@ -96,33 +120,6 @@ int end_cpu_stats(double *cpu0, double* cpu1) {
   *cpu1 = *cpu0/ncpu;
   return 0;
 }
-
-#if defined(__linux__) || defined( __sun)
-static void cfmakeraw(struct termios *tio) {
-  tio->c_iflag &= ~(IGNBRK | BRKINT | PARMRK | ISTRIP | INLCR | IGNCR | ICRNL | IXON);
-  tio->c_oflag &= ~OPOST;
-  tio->c_lflag &= ~(ECHO | ECHONL | ICANON | ISIG | IEXTEN);
-  tio->c_cflag &= ~(CSIZE | PARENB);
-  tio->c_cflag |= CS8;
-}
-#endif
-#if defined(__linux__) || defined( __sun) || defined(__OpenBSD__)
-static void cfmakesane(struct termios *tio) {
-  tio->c_iflag &= ~IGNBRK;
-  tio->c_iflag |=  BRKINT;
-  tio->c_iflag |=  IGNPAR;
-  tio->c_iflag &= ~PARMRK;
-  tio->c_iflag &= ~ISTRIP;
-  tio->c_iflag &= ~(INLCR | IGNCR | ICRNL);
-  tio->c_cflag &= ~CSIZE;
-  tio->c_cflag |=  CS8;
-  tio->c_cflag |=  CREAD;
-  tio->c_lflag |=  ISIG;
-  tio->c_lflag &= ~ICANON;
-  tio->c_lflag &= ~(ECHO | ECHOE | ECHOK | ECHONL);
-  tio->c_lflag &= ~IEXTEN;
-}
-#endif
 
 void flush_serial(int fd) {
 #ifdef __linux__
@@ -193,7 +190,7 @@ int open_serial(const char *device, int baudrate) {
     res = tcgetattr(fd, &tio);
 #endif
     if (res == 0) {
-      cfmakeraw (&tio);
+      _cfmakeraw (&tio);
       tio.c_cc[VTIME] = 1;
       tio.c_cc[VMIN] = 1;
 #ifdef __linux__
@@ -235,7 +232,7 @@ void close_serial(int fd) {
 #else
   tcgetattr(fd, &tio);
 #endif
-  cfmakesane(&tio);
+   _cfmakesane(&tio);
 #ifdef __linux__
   ioctl(fd, TCSETS, &tio);
 #else
