@@ -54,6 +54,12 @@ Usage of mspmplex [options] device [:port]
 * Where possible serial services are auto-detected
 * The default port is 27072
 
+## Installing
+
+Requires that a `go` language is available. A GNU Makefile provides a native and some cross-compilation targets.
+
+The build environment supports DragonflyBSD, FreeBSD, Illumos, Linux, MacOS, NetBSD, OpenBSD and Windows on any `golang` supported hardware architecture.
+
 ## Caveats
 
 * Minimal error checking is implemented.

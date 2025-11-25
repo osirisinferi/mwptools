@@ -3,8 +3,6 @@ package main
 import (
 	"flag"
 	"fmt"
-	"go.bug.st/serial"
-	"go.bug.st/serial/enumerator"
 	"log"
 	"net"
 	"os"
@@ -31,27 +29,16 @@ var (
 	sername  string
 )
 
+type SerDev interface {
+	Read(buf []byte) (int, error)
+	Write(buf []byte) (int, error)
+	Close() error
+}
+
 var smap map[string]byte
 var rwm sync.RWMutex
 var conn *net.UDPConn
-var serdev serial.Port
-
-func enumerate_ports() string {
-	ports, err := enumerator.GetDetailedPortsList()
-	if err != nil {
-		log.Fatal(err)
-	}
-	for _, port := range ports {
-		if port.Name != "" {
-			if port.IsUSB {
-				if port.VID == "0483" && port.PID == "5740" {
-					return port.Name
-				}
-			}
-		}
-	}
-	return ""
-}
+var serdev SerDev
 
 func main() {
 	var err error
@@ -86,20 +73,18 @@ func main() {
 		udpnam = ":27072"
 	}
 
-	mode := &serial.Mode{
-		BaudRate: baudrate,
+	if verbose > 0 {
+		fmt.Printf("Waiting for serial\n")
 	}
-
-	fmt.Printf("Waiting for serial\n")
 	for {
 		portnam := ""
 		if devnam == "auto" {
-			portnam = enumerate_ports()
+			portnam = Enumerate_ports()
 		} else {
 			portnam = devnam
 		}
 		if portnam != "" {
-			serdev, err = serial.Open(portnam, mode)
+			serdev, err = NewMSPSerial(portnam, baudrate)
 			if verbose > 0 {
 				fmt.Printf("Open %s %+v\n", portnam, err)
 			}
@@ -168,7 +153,7 @@ func addr_for_id(id byte) string {
 	return uas
 }
 
-func read_serial(s serial.Port) {
+func read_serial(s SerDev) {
 	inp := make([]byte, 4096)
 	sc := SChan{}
 	sc.owner = 0xff
