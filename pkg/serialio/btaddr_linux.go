@@ -26,7 +26,7 @@ func str2ba(addr string) [6]byte {
 
 func check(err error) {
 	if err != nil {
-		log.Fatal(err)
+		log.Fatalf("BT error: %+v\n", err)
 	}
 }
 
