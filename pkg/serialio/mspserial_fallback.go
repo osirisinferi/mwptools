@@ -1,24 +1,22 @@
 //go:build netbsd || illumos || dragonfly
 
-package main
+package serialio
 
 import (
 	"github.com/tarm/serial"
 	"log"
 )
 
-type MSPSerial struct {
-	SerDev
+type SerDev interface {
+	Read(buf []byte) (int, error)
+	Write(buf []byte) (int, error)
+	Close() error
 }
 
-func NewMSPSerial(name string, baud int) (*MSPSerial, error) {
+func NewMSPSerial(name string, baud int) (SerDev, error) {
 	p, err := serial.OpenPort(&serial.Config{Name: name, Baud: baud})
 	if err != nil {
 		log.Fatal(err)
 	}
-	return &MSPSerial{p}, err
-}
-
-func (m *MSPSerial) MSPClose() {
-	m.SerDev.Close()
+	return p, err
 }

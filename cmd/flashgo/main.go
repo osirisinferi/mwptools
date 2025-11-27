@@ -12,6 +12,10 @@ import (
 	"time"
 )
 
+import (
+	"serialio"
+)
+
 type SChan struct {
 	len  uint16
 	cmd  uint16
@@ -75,6 +79,7 @@ func main() {
 	info := false
 	test := false
 	defios := ""
+	baud := 115200
 
 	echeck := false
 	fsize := uint32(0)
@@ -93,6 +98,7 @@ func main() {
 	flag.BoolVar(&xerase, "only-erase", false, "erase only and exit")
 	flag.BoolVar(&info, "info", false, "show flash info and exit")
 	flag.BoolVar(&test, "test", false, "download whole flash regardess of used state")
+	flag.IntVar(&baud, "baudrate", 115200, "baud rate")
 
 	flag.Parse()
 
@@ -104,18 +110,19 @@ func main() {
 
 	args := flag.Args()
 
-	var sp *MSPSerial
+	var sp MSPSerial
 	port := ""
 	c0 := make(chan SChan)
 
 	if len(args) > 0 {
 		port = args[0]
 	} else {
-		port = Enumerate_ports()
+		port = serialio.Enumerate_ports()
 	}
 	if port != "" {
 		fmt.Printf("Using %s\n", port)
-		sp = NewMSPSerial(port)
+		sd, _ := serialio.NewMSPSerial(port, baud)
+		sp = MSPSerial{sd}
 		st = time.Now()
 		sp.Init(c0)
 	} else {

@@ -60,6 +60,8 @@ Requires that a `go` language is available. A GNU Makefile provides a native and
 
 The build environment supports DragonflyBSD, FreeBSD, Illumos, Linux, MacOS, NetBSD, OpenBSD and Windows on any `golang` supported hardware architecture.
 
+If you have not built the mwptools package, it will be necessary to run `go mod tidy` in the top level package directory before building `mspmplex`.
+
 ## Caveats
 
 * Minimal error checking is implemented.

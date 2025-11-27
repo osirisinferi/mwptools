@@ -6,6 +6,10 @@ import (
 	"os"
 )
 
+import (
+	"serialio"
+)
+
 const (
 	msp_API_VERSION       = 1
 	msp_FC_VARIANT        = 2
@@ -37,14 +41,8 @@ const (
 	state_X_CHECKSUM
 )
 
-type SerDev interface {
-	Read(buf []byte) (int, error)
-	Write(buf []byte) (int, error)
-	Close() error
-}
-
 type MSPSerial struct {
-	SerDev
+	serialio.SerDev
 }
 
 func crc8_dvb_s2(crc byte, a byte) byte {

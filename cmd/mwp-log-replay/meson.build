@@ -1,3 +1,2 @@
 mlr_dir = meson.current_source_dir()
-mlr_files = files('mwp-log-replay.go', 'btaddr_linux.go','btaddr_other.go',
-                  'mspserial.go', 'mspserial_fallback.go')
+mlr_files = files('mwp-log-replay.go')

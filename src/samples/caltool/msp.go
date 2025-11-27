@@ -3,9 +3,12 @@ package main
 import (
 	"encoding/binary"
 	"fmt"
-	"go.bug.st/serial"
 	"log"
 	"os"
+)
+
+import (
+	"serialio"
 )
 
 const (
@@ -39,14 +42,8 @@ const (
 	state_X_CHECKSUM
 )
 
-type SerDev interface {
-	Read(buf []byte) (int, error)
-	Write(buf []byte) (int, error)
-	Close() error
-}
-
 type MSPSerial struct {
-	SerDev
+	serialio.SerDev
 }
 
 func crc8_dvb_s2(crc byte, a byte) byte {
@@ -251,16 +248,12 @@ func (p *MSPSerial) MSPCalMag() {
 	p.Write(rb)
 }
 
-func NewMSPSerial(name string) *MSPSerial {
-	mode := &serial.Mode{
-		BaudRate: 115200,
-	}
-
+func OpenPort(name string) *MSPSerial {
 	if name[2] == ':' && len(name) == 17 {
-		bt := NewBT(name)
+		bt := serialio.NewBT(name)
 		return &MSPSerial{bt}
 	} else {
-		p, err := serial.Open(name, mode)
+		p, err := serialio.NewMSPSerial(name, 115200)
 		if err != nil {
 			log.Fatal(err)
 		}

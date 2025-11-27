@@ -1,8 +1,7 @@
 prefix ?= $(HOME)/.local
 APP = mwp-log-replay
-GOFILES = btaddr_linux.go btaddr_other.go
 
-$(APP):  $(APP).go $(GOFILES)
+$(APP):  $(APP).go
 	go build -ldflags "-w -s"
 
 install: $(APP)

@@ -3,8 +3,6 @@ package main
 import (
 	"flag"
 	"fmt"
-	"go.bug.st/serial"
-	"go.bug.st/serial/enumerator"
 	"log"
 	"net"
 	"os"
@@ -12,6 +10,10 @@ import (
 	"strings"
 	"syscall"
 	"time"
+)
+
+import (
+	"serialio"
 )
 
 type SChan struct {
@@ -28,26 +30,8 @@ var (
 	baudrate int
 )
 
-func enumerate_ports() string {
-	ports, err := enumerator.GetDetailedPortsList()
-	if err != nil {
-		log.Fatal(err)
-	}
-	for _, port := range ports {
-		if port.Name != "" {
-			if port.IsUSB {
-				if port.VID == "0483" && port.PID == "5740" {
-					return port.Name
-				}
-			}
-		}
-	}
-	return ""
-}
-
-func read_Serial(s serial.Port, c0 chan SChan) {
+func read_Serial(s serialio.SerDev, c0 chan SChan) {
 	inp := make([]byte, 4096)
-
 	for {
 		n, err := s.Read(inp)
 		var sc SChan
@@ -107,10 +91,6 @@ func main() {
 		udpnam = ":17071"
 	}
 
-	mode := &serial.Mode{
-		BaudRate: baudrate,
-	}
-
 	Get_interface("vEthernet (WSL)")
 
 	uaddr, err := net.ResolveUDPAddr("udp", udpnam)
@@ -149,12 +129,12 @@ func main() {
 		for {
 			portnam := ""
 			if devnam == "auto" {
-				portnam = enumerate_ports()
+				portnam = serialio.Enumerate_ports()
 			} else {
 				portnam = devnam
 			}
 			if portnam != "" {
-				serdev, err := serial.Open(portnam, mode)
+				serdev, err := serialio.NewMSPSerial(portnam, baudrate)
 				if err == nil {
 					if verbose > 0 {
 						log.Printf("Opened %s\n", portnam)

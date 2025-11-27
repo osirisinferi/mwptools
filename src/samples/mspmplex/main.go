@@ -10,6 +10,10 @@ import (
 	"sync"
 )
 
+import (
+	"serialio"
+)
+
 type SChan struct {
 	len   uint16
 	count uint16
@@ -29,16 +33,10 @@ var (
 	sername  string
 )
 
-type SerDev interface {
-	Read(buf []byte) (int, error)
-	Write(buf []byte) (int, error)
-	Close() error
-}
-
 var smap map[string]byte
 var rwm sync.RWMutex
 var conn *net.UDPConn
-var serdev SerDev
+var serdev serialio.SerDev
 
 func main() {
 	var err error
@@ -79,12 +77,12 @@ func main() {
 	for {
 		portnam := ""
 		if devnam == "auto" {
-			portnam = Enumerate_ports()
+			portnam = serialio.Enumerate_ports()
 		} else {
 			portnam = devnam
 		}
 		if portnam != "" {
-			serdev, err = NewMSPSerial(portnam, baudrate)
+			serdev, err = serialio.NewMSPSerial(portnam, baudrate)
 			if verbose > 0 {
 				fmt.Printf("Open %s %+v\n", portnam, err)
 			}
@@ -153,7 +151,7 @@ func addr_for_id(id byte) string {
 	return uas
 }
 
-func read_serial(s SerDev) {
+func read_serial(s serialio.SerDev) {
 	inp := make([]byte, 4096)
 	sc := SChan{}
 	sc.owner = 0xff

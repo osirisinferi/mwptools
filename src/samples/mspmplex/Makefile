@@ -1,27 +1,24 @@
 EXE = mspmplex
 prefix ?= $$HOME/.local
-SRC=main.go mspparser.go get_interface_other.go go.sum mspparser.go mspserial_fallback.go ports_detail.go ports_simple.go
+SRC=main.go mspparser.go get_interface_other.go
 all: $(EXE)
 
-mspmplex: $(SRC) go.sum
+mspmplex: $(SRC)
 	go build -ldflags "-w -s" -o $@
 
-mspmplex.exe: $(SRC) go.sum
+mspmplex.exe: $(SRC)
 	GOOS=windows go build -ldflags "-w -s" -o $@
 
-linux:	$(SRC) go.sum
+linux:	$(SRC)
 	GOOS=linux go build -ldflags "-w -s" -o mspmplex.$@
 
-freebsd: $(SRC) go.sum
+freebsd: $(SRC)
 	GOOS=freebsd go build -ldflags "-w -s" -o mspmplex.$@
 
 windows: mspmplex.exe
 
-go.sum: go.mod
-	go mod tidy
-
 clean:
-	rm -f mspmplex mspmplex.exe mspmplex.linux mspmplex.freebsd go.sum
+	rm -f mspmplex mspmplex.exe mspmplex.linux mspmplex.freebsd
 
 install: $(EXE)
 	-install -d $(prefix)/bin

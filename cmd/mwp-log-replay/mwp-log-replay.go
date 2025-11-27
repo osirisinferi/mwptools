@@ -11,10 +11,13 @@ import (
 	"net"
 	"os"
 	"regexp"
-	"runtime"
 	"strconv"
 	"strings"
 	"time"
+)
+
+import (
+	"serialio"
 )
 
 type JSONu8Slice []uint8
@@ -35,12 +38,6 @@ var (
 	_verbose = flag.Bool("verbose", false, "show each read")
 	_ftype   = flag.Int("ftype", -1, "File type")
 )
-
-type SerDev interface {
-	Read(buf []byte) (int, error)
-	Write(buf []byte) (int, error)
-	Close() error
-}
 
 type header struct {
 	Offset float64
@@ -81,9 +78,6 @@ func check_device() (string, int) {
 		baud = *_baud
 	}
 	if name != "" {
-		if runtime.GOOS == "windows" && strings.HasPrefix(name, "COM") {
-			name = "\\\\.\\" + name
-		}
 		fmt.Fprintf(os.Stderr, "Using device %s\n", name)
 	}
 	return name, baud
@@ -217,7 +211,7 @@ func main() {
 
 	defer logf.fh.Close()
 
-	var sd SerDev
+	var sd serialio.SerDev
 
 	name, baud := check_device()
 	logf.noout = (name == "")
@@ -279,15 +273,9 @@ func main() {
 			}
 		} else {
 			if len(name) == 17 && name[2] == ':' && name[8] == ':' && name[14] == ':' {
-				sd = NewBT(name)
+				sd = serialio.NewBT(name)
 			} else {
-				var dname string
-				if strings.HasPrefix(name, "COM") {
-					dname = "\\\\.\\" + name
-				} else {
-					dname = name
-				}
-				sd, err = NewMSPSerial(dname, baud)
+				sd, err = serialio.NewMSPSerial(name, baud)
 				if err != nil {
 					sd, err = os.OpenFile(name, os.O_WRONLY|os.O_CREATE|os.O_APPEND, 0777)
 					if err != nil {

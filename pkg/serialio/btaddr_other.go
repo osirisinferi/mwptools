@@ -1,10 +1,10 @@
-// +build !linux
+//go:build !linux
 
-package main
+package serialio
 
 import (
-	"log"
 	"errors"
+	"log"
 )
 
 type BTConn struct {

@@ -10,6 +10,10 @@ import (
 	"time"
 )
 
+import (
+	"serialio"
+)
+
 type SChan struct {
 	len  uint16
 	cmd  uint16
@@ -28,12 +32,12 @@ func main() {
 	if len(os.Args) > 1 {
 		port = os.Args[1]
 	} else {
-		port = Enumerate_ports()
+		port = serialio.Enumerate_ports()
 	}
 	if port != "" {
 		st = time.Now()
 		fmt.Printf("Using %s\n", port)
-		sp = NewMSPSerial(port)
+		sp = OpenPort(port)
 		sp.Init(c0)
 	} else {
 		log.Fatalln("No serial device given or detected")

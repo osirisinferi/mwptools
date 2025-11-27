@@ -67,3 +67,5 @@ Building `ser2udp` requires a Go (golang) compiler. This is easily installed in 
 * Cross compile for Windows: `GOOS=windows go build -ldflags "-w -s"`
 
 For convenience, there is a Makefile that provides suitable targets.
+
+If you have not built the mwptools package, it will be necessary to run `go mod tidy` in the top level package directory before building `ser2udp`.

@@ -10,11 +10,14 @@ import (
 	"os"
 	"os/signal"
 	"regexp"
-	"runtime"
 	"strconv"
 	"strings"
 	"syscall"
 	"time"
+)
+
+import (
+	"serialio"
 )
 
 type JSONu8Slice []uint8
@@ -37,12 +40,6 @@ func (u JSONu8Slice) MarshalJSON() ([]byte, error) {
 	return []byte(result), nil
 }
 */
-
-type SerDev interface {
-	Read(buf []byte) (int, error)
-	Write(buf []byte) (int, error)
-	Close() error
-}
 
 var (
 	_baud   = flag.Int("b", 115200, "Baud rate")
@@ -84,9 +81,6 @@ func check_device() (string, int) {
 	}
 
 	if name != "" {
-		if runtime.GOOS == "windows" && strings.HasPrefix(name, "COM") {
-			name = "\\\\.\\" + name
-		}
 		log.Printf("Using device %s\n", name)
 	}
 	return name, baud
@@ -128,7 +122,7 @@ func main() {
 	    }
 	*/
 
-	var sd SerDev
+	var sd serialio.SerDev
 
 	r := regexp.MustCompile(`^(tcp.?|udp.?)://(__MWP_SERIAL_HOST|[\[\]:A-Za-z\-\.0-9]*):(\d+)`)
 	m := r.FindAllStringSubmatch(name, -1)
@@ -184,7 +178,7 @@ func main() {
 		}
 	} else {
 		if len(name) == 17 && name[2] == ':' && name[8] == ':' && name[14] == ':' {
-			sd = NewBT(name)
+			sd = serialio.NewBT(name)
 		} else {
 			var dname string
 			if strings.HasPrefix(name, "COM") {
@@ -192,7 +186,7 @@ func main() {
 			} else {
 				dname = name
 			}
-			sd, err = NewMSPSerial(dname, baud)
+			sd, err = serialio.NewMSPSerial(dname, baud)
 			if err != nil {
 				sd, err = os.OpenFile(name, os.O_WRONLY|os.O_CREATE|os.O_APPEND, 0777)
 				if err != nil {

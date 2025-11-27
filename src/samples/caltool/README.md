@@ -53,3 +53,5 @@ In order to perform MAG calibration:
 * `make`
 * `make install prefix=~/.local` (install in `~/.local/bin`)
 * or `sudo make install` (install in `/usr/local/bin`)
+
+If you have not built the mwptools package, it will be necessary to run `go mod tidy` in the top level package directory before building `caltool`.

@@ -1,6 +1,6 @@
-//go:build !freebsd && !darwin && !openbsd && !netbsd
+//go:build !freebsd && !darwin && !openbsd && !netbsd && !illumos && !dragonfly
 
-package main
+package serialio
 
 import (
 	"go.bug.st/serial/enumerator"

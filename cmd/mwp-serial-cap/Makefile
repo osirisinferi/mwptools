@@ -1,8 +1,8 @@
 prefix ?= $(HOME)/.local
 APP = mwp-serial-cap
-GOFILES = btaddr_linux.go  btaddr_other.go ti_simple.go
+GOFILES =
 
-$(APP):  $(APP).go $(GOFILES)
+$(APP):  $(APP).go ti_simple.go
 	go build -ldflags "-w -s"
 
 install: $(APP)
