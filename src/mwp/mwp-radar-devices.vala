@@ -198,26 +198,27 @@ namespace Radar {
 	}
 
 	public static AStatus set_astatus() {
-		astat = 0;
+		AStatus _astat = 0;
 		bool haveloc = GCS.get_location(out lat, out lon); // always wins
 		if (haveloc) {
-			astat = C_GCS|A_SOUND|A_TOAST|A_RED;
+			_astat = C_GCS|A_SOUND|A_TOAST|A_RED;
 		} else {
 			if (Mwp.msp.available && Mwp.msp.td.gps.fix > 1) {
-				astat = C_VEHICLE|A_SOUND|A_TOAST|A_RED;
+				_astat = C_VEHICLE|A_SOUND|A_TOAST|A_RED;
 				lat = Mwp.msp.td.gps.lat;
 				lon = Mwp.msp.td.gps.lon;
 			} else if(HomePoint.is_valid()) {
 				haveloc = HomePoint.get_location(out lat, out lon);
 				if (haveloc) {
-					astat = C_HOME|A_RED;
+					_astat = C_HOME|A_RED;
 				}
 			}
 		}
-		if (astat == 0) {
+		if (_astat == 0) {
 			MapUtils.get_centre_location(out lat, out lon);
-			astat = C_MAP;
+			_astat = C_MAP;
 		}
+		astat = _astat;
 		return astat;
 	}
 

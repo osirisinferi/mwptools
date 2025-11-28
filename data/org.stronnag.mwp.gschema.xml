@@ -248,6 +248,13 @@
       <description>Range rings colour as well know string or #RRGGBBAA</description>
     </key>
 
+
+    <key name="radar-range-colour" type="s">
+      <default>""</default>
+      <summary>Radar alert range rings colour</summary>
+      <description>Radar alert range ring colour as well know string or #RRGGBBAA. Requires radar alert range and altitude is set</description>
+    </key>
+
     <key name="rth-autoland" type="b">
       <default>false</default>
       <summary>Set land on RTH waypoints</summary>
