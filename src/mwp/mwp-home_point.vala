@@ -36,9 +36,10 @@ namespace HomePoint {
 	}
 
 	public void try_hide() {
-		/*if (MissionManager.mdx == -1)*/ {
-			if(hp != null)
-				hp.visible=false;
+		if(hp != null) {
+			hp.visible=false;
+			var res = MvCircle.check();
+			MvCircle.clear_or(res);
 		}
 	}
 
@@ -92,6 +93,10 @@ namespace HomePoint {
 	}
 
 	private void set_htt(double la, double lo) {
+		var res = MvCircle.check();
+		if(res == MvCircle.Source.HOME) {
+			MvCircle.draw(la, lo);
+		}
 		var htt = PosFormat.pos(la, lo, Mwp.conf.dms, true);
 		hp.set_tooltip_text("Home\n%s".printf(htt));
 	}

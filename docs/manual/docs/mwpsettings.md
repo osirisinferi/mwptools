@@ -82,6 +82,7 @@
 | radar-alert-min-speed | Speed above which ADS-B alerts may be generated | Target speed (metres/sec) above which ADS-B proximity alerts may be generated. Requires that 'radar-alert-altitude' and "radar-alert-range" are also set. | 10 |
 | radar-alert-range | Range below which ADS-B alerts may be generated | Target range (metres) below which ADS-B proximity alerts may be generated. Requires that 'radar-alert-altitude' is also set (non-zero). Setting to 0 disables. | 0 |
 | radar-list-max-altitude | Maximum altitude for targets to show in the radar list view | Maximum altitude (metres) to include targets in the radar list view. Targets higher than this value will show only in the map view. This is mainly for ADS-B receivers where there is no need for high altitude targets to be shown. Setting to 0 disables. Note that ADS-B altitudes are AMSL (or geoid). | 0 |
+| radar-range-colour | Radar alert range rings colour | Radar alert range ring colour as well know string or #RRGGBBAA. Requires radar alert range and altitude is set | "" |
 | rings-colour | Range rings colour | Range rings colour as well know string or #RRGGBBAA | "#ffffff20" |
 | rth-autoland | Set land on RTH waypoints | Automatically assert land on RTH waypoints | false |
 | say-bearing | Whether audio report includes bearing | Whether audio report includes bearing | true |

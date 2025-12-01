@@ -419,6 +419,10 @@ namespace Mwp {
 				double cse = (usemag || ((replayer & Player.MWP) == Player.MWP)) ? mhead : msp.td.gps.cog;
                 craft.set_lat_lon(msp.td.gps.lat, msp.td.gps.lon, cse, id);
             }
+			var res = MvCircle.check();
+			if(res == MvCircle.Source.VEHICLE) {
+				MvCircle.draw(msp.td.gps.lat, msp.td.gps.lon);
+			}
 			MBus.update_location();
 		}
         return pv;

@@ -73,12 +73,22 @@ namespace GCS {
                         if(s != null && s.contains("TPV")) {
                             var d = Gpsd.parse(s);
                             if ((d.mask & (Gpsd.Mask.TIME|Gpsd.Mask.LAT|Gpsd.Mask.LON)) != 0 && d.fix == 3) {
-                                icon.set_location(d.lat, d.lon);
+                                set_location(d.lat, d.lon);
                             }
                         }
                     });
 			}
-            MWPLog.message("Generated GCS icon\n");
+
+			icon.drag_motion.connect((dx,dy) => {
+					double lat = icon.get_latitude();
+					double lon = icon.get_longitude();
+					var res = MvCircle.check();
+					if(res == MvCircle.Source.GCS) {
+						MvCircle.draw(lat, lon);
+					}
+				});
+
+			MWPLog.message("Generated GCS icon\n");
             return icon;
         } catch (Error e) {
             MWPLog.message("Failed to generate GCS icon: %s\n", e.message);
@@ -87,25 +97,40 @@ namespace GCS {
     }
 
 	public void set_location(double lat, double lon) {
-            icon.set_location(lat, lon);
+		icon.set_location(lat, lon);
+		var res = MvCircle.check();
+		if(res == MvCircle.Source.GCS) {
+			MvCircle.draw(lat, lon);
+		}
 	}
 
 	public void default_location(double lat, double lon) {
             if(icon.latitude == 0 && icon.longitude == 0) {
-                icon.set_location(lat, lon);
+                set_location(lat, lon);
             }
 	}
 
 	public void set_visible(bool state) {
-            icon.visible = state;
+		icon.visible = state;
+		if(state) {
+			show();
+		} else {
+			hide();
+		}
 	}
 
 	public void show() {
-		icon.visible = true;
-        }
+		double lat = icon.latitude;
+		double lon = icon.longitude;
+		var res = MvCircle.check();
+		if(res == MvCircle.Source.GCS) {
+			MvCircle.draw(lat, lon);
+		}
+	}
 
 	public void hide() {
-		icon.visible = false;
+		var res = MvCircle.check();
+		MvCircle.clear_or(res);
 	}
 
 	public bool get_location(out double lat, out double lon) {

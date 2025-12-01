@@ -17,6 +17,52 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+
+namespace ColourParse {
+	string? parse_colour(string s) {
+		Gdk.RGBA col = Gdk.RGBA();
+		string rbg = s;
+		double falpha = 0.0;
+		if(s[0] == '#' && s.length == 9) {
+			rbg = s[0:7];
+			int a;
+			//			int.try_parse(s[7:9], out a, null, 16); // Cygwin alas
+			a = (int)MwpLibC.strtol (s[7:9], null, 16);
+			falpha = (double)(a/256.0);
+		} else {
+			var ss = s.split(";");
+			if(ss.length == 2) {
+				rbg = ss[0];
+				falpha=double.parse(ss[1]);
+			}
+		}
+
+		if(col.parse(rbg)) {
+			if(falpha != 0) {
+				col.alpha = (float)falpha;
+			}
+			return col.to_string();
+		} else {
+			return null;
+		}
+	}
+
+	private bool normalise_colour(string s, out string? col) {
+		bool ok = false;
+		var fcol = s.strip();
+		if (fcol.length > 0) {
+			col = parse_colour(fcol);
+			if( col != null) {
+				ok = true;
+			}
+		} else {
+			col = null;
+			ok = true;
+		}
+		return ok;
+	}
+}
+
 public class GeoZoneManager {
 
 	public enum GZType {
@@ -137,48 +183,6 @@ public class GeoZoneManager {
 		zc[GZType.Inclusive, GZAction.RTH     ] = {LCOL_GREEN, W_Thick, 0, FCOL_GREEN};
 	}
 
-		private string? parse_colour(string s) {
-		Gdk.RGBA col = Gdk.RGBA();
-		string rbg = s;
-		double falpha = 0.0;
-		if(s[0] == '#' && s.length == 9) {
-			rbg = s[0:7];
-			int a;
-			//			int.try_parse(s[7:9], out a, null, 16); // Cygwin alas
-			a = (int)MwpLibC.strtol (s[7:9], null, 16);
-			falpha = (double)(a/256.0);
-		} else {
-			var ss = s.split(";");
-			if(ss.length == 2) {
-				rbg = ss[0];
-				falpha=double.parse(ss[1]);
-			}
-		}
-
-		if(col.parse(rbg)) {
-			if(falpha != 0) {
-				col.alpha = (float)falpha;
-			}
-			return col.to_string();
-		} else {
-			return null;
-		}
-	}
-
-	private bool normalise_colour(string s, out string? col) {
-		bool ok = false;
-		var fcol = s.strip();
-		if (fcol.length > 0) {
-			col = parse_colour(fcol);
-			if( col != null) {
-				ok = true;
-			}
-		} else {
-			col = null;
-			ok = true;
-		}
-		return ok;
-	}
 
 	public void try_user_colours() {
 		var fn = MWPUtils.find_conf_file("zone_colours");
@@ -211,8 +215,8 @@ public class GeoZoneManager {
 												{
 													zc[i,j].lnwidth = lw;
 													zc[i,j].lndashed = dl;
-													if(normalise_colour(parts[2], out zc[i,j].lncolour)) {
-														ok = normalise_colour(parts[5], out zc[i,j].fillcolour);
+													if(ColourParse.normalise_colour(parts[2], out zc[i,j].lncolour)) {
+														ok = ColourParse.normalise_colour(parts[5], out zc[i,j].fillcolour);
 													}
 												}
 											}

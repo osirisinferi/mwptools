@@ -173,6 +173,7 @@ The following `dconf` setting affect the radar function:
 | `radar-alert-altitude` | Target altitude (metres) below which ADS-B proximity alerts may be generated. Requires that 'radar-alert-range' is also set (non-zero). Setting to 0 disables. Note that ADS-B altitudes are AMSL (or geoid) (default 0) |
 | `radar-alert-min-speed` | Target speed (metres/sec) above which ADS-B proximity alerts may be generated. Requires that 'radar-alert-altitude' and "radar-alert-range" are also set (default 10 m/s) |
 | `radar-alert-range` | Range below which ADS-B alerts may be generated. Requires that 'radar-alert-altitude' is also set (non-zero). Setting to 0 disables (default 0). |
+| `radar-range-colour` | If this defined, then it is taken as a colour for an alert range circle to be displayed on the map. Colours are defined using the same [rules as for geozone colours](mwp-geozones.md/#colour-defintion)
 | `radar-list-max-altitude` | Maximum altitude (metres) to include targets in the radar list view. Targets higher than this value will show only in the map view. This is mainly for ADS-B receivers where there is no need for high altitude targets to be shown. Setting to 0 disables. Note that ADS-B altitudes are AMSL (or geoid) (default 0). |
 | `ga-alt` | Units for GA Altiude, enumerated as 0=m, 1=ft, 2=FL |
 | `ga-range` | Units for GA Range, enumerated as 0=m, 1=km, 2=miles, 3=nautical miles |
@@ -201,6 +202,14 @@ The following table defines how the location is selected, and the range check al
 * **GCS**: The user has enabled the GCS location icon, either from the View -> GCS Location menu item or a local GPS (via `gpsd`).
 * **Home**: A home position is available, either from the vehicle GPS or a "fake" / "planned" home via Ctrl-Shift-H / creating a mission / loading a mission with stored home position.
 * **Connection**: The vehicle is connected to mwp and is supplying a valid GPS location.
+
+### Location Precedence
+
+* If the GCS Icon is enabled, it is used unconditionally
+* If the GCS Icon is not enabled, then:
+    * If the vehicle has a GPS fix, the vehicle location is used
+    * Otherwise, if the home position is known, the home location is used
+    * If none of the above are met, then no alerts are generated.
 
 ### Visualisation
 

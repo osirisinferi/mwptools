@@ -49,6 +49,7 @@ namespace Gis {
 	Gtk.Overlay overlay;
 	Shumate.MapLayer? base_layer;
 	Shumate.PathLayer hp_layer;
+	Shumate.PathLayer mc_layer;
 	Shumate.PathLayer mp_layer;
 	Shumate.MarkerLayer info_layer;
 	Shumate.MarkerLayer rm_layer;
@@ -278,7 +279,7 @@ namespace Gis {
 		Gis.info_layer = new Shumate.MarkerLayer(Gis.map.viewport); // radar markers
 		Gis.map.add_layer(Gis.info_layer);
 
-		Gis.hp_layer = new Shumate.PathLayer(Gis.map.viewport); // Mission marker
+		Gis.hp_layer = new Shumate.PathLayer(Gis.map.viewport); // Range circles
 		Gis.map.add_layer(Gis.hp_layer);
 		Gis.mp_layer = new Shumate.PathLayer(Gis.map.viewport); // Mission marker
 		Gis.map.add_layer(Gis.mp_layer);

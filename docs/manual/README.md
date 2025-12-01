@@ -38,11 +38,6 @@ gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.4 -dPDFSETTINGS=/ebook \
     -sOutputFile=../mwptools.pdf mwptools.pdf
 ```
 
-Push HTML docs to GitHub pages (maintainer, obsolete):
-
-`mkdocs gh-deploy --force`
-
-
 Push HTML to Codeberg:
 
 ``` shell

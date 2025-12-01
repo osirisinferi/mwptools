@@ -203,7 +203,7 @@ namespace Radar {
 		if (haveloc) {
 			_astat = C_GCS|A_SOUND|A_TOAST|A_RED;
 		} else {
-			if (Mwp.msp.available && Mwp.msp.td.gps.fix > 1) {
+			if ((Mwp.msp.available || Mwp.replayer != Mwp.Player.NONE) && Mwp.msp.td.gps.fix > 1) {
 				_astat = C_VEHICLE|A_SOUND|A_TOAST|A_RED;
 				lat = Mwp.msp.td.gps.lat;
 				lon = Mwp.msp.td.gps.lon;
