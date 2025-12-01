@@ -18,7 +18,7 @@ For Arch, the `PKGBLD` lists the required packages.
 
 For MacOS, use Homebrew to install required packages, having evinced the names from one of the Linux guides.
 
-For Windows (MSys2), see [#182](https://codeberg.org/stronnag/mwptools/issues/182) for dependencies and workarounds).
+For Windows (MSys2), see [#182](https://github.com/stronnag/mwptools/discussions/182) for dependencies and workarounds.
 
 For any other distribution / platform / OS, any of the above documents should give you an idea of the packages required, typically:
 
