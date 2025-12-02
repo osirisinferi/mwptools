@@ -38,8 +38,8 @@ The `radar-device` option is defined by the standard {{ mwp }} naming scheme:
 	* Optionally, modifier as above.
 * A UDP address, e.g. for simulation, recording replays or serial multiplexer (INAV, mavlink).
     * `udp://:30001` local UDP listener.
-* An online REST service providing the `readsb` JSON format. For now, mwp supports services that offer and end point of the form `https://host/v2/point/lat/lon/`. These are defined using the `adsbx://` pseudo URI, and require the host, range in nautical miles (NM) and the refresh interval (milliseconds). Some suppliers limit the maximum range to 250NM and minimum update rate of 1 second.
-    * `adsbx://api.adsb.one?range=40&interval=1000`
+* An online REST service providing the `readsb` JSON format. For now, mwp supports services that offer and end point of the form `https://host/v2/point/lat/lon/`. These are defined using the `adsbx://` pseudo URI, and require the host, range in nautical miles (NM) and the refresh interval (milliseconds). Some suppliers limit the maximum range to 250NM and minimum update rate of 1 second. Below there is a 1.2s (1200ms) interval.
+    * `adsbx://api.adsb.one?range=40&interval=1200`
   Please see [below](#adsbx-rest-providers) for the mwp implementation details.
 * A `readsb` protobuf source or `dump1090` JSON source over `http`/`https`, for example, using hosts `woozle` (protobuf) and `jagular` (JSON):
     * `http://woozle/readsb/data/aircraft.pb`
@@ -107,9 +107,9 @@ where
 `--radar-device` may be given on the command line, or more conveniently in `~/.config/mwp/cmdopts`, for example:
 
 ```
---radar-device adsbx://api.adsb.lol?range=40&interval=1000
+--radar-device adsbx://api.adsb.lol?range=40&interval=1200
 ## or
---radar-device adsbx://api.adsb.one?range=40&interval=1000
+--radar-device adsbx://api.adsb.one?range=40&interval=1200
 ```
 
 #### Expanded adsbx:// URI format
@@ -129,7 +129,7 @@ mwp therefore accepts additional `adsbx://` parameters:
 For example:
 
 ```
---radar-device adsbx://opendata.adsb.fi?range=40&interval=1000&format=api/v2/lat/{}/lon/{}/dist/{}
+--radar-device adsbx://opendata.adsb.fi?range=40&interval=1200&format=api/v2/lat/{}/lon/{}/dist/{}
 ```
 
 And for a site that required a user specific API token with an identifier `api-auth` which is set as a `https` header:
@@ -316,10 +316,10 @@ Devices are read from `~/.config/mwp/cmdopts` or provided via the `--radar-devic
 In the above image, mwp was invoked as `mwp --radar-device 35:53:17:04:14:BA` and `~/.config/mwp/cmdopts` contained the following definitions:
 
 ```
---radar-device adsbx://opendata.adsb.fi?range=40&interval=1000&format=api/v2/lat/{}/lon/{}/dist/{}
+--radar-device adsbx://opendata.adsb.fi?range=40&interval=1200&format=api/v2/lat/{}/lon/{}/dist/{}
 --radar-device http://jagular.daria.co.uk/dump1090/data/aircraft.json
-# --radar-device adsbx://api.adsb.lol?range=40&interval=1000
-# --radar-device adsbx://api.adsb.one?range=40&interval=1000
+# --radar-device adsbx://api.adsb.lol?range=40&interval=1200
+# --radar-device adsbx://api.adsb.one?range=40&interval=1200
 # --radar-device http://woozle/readsb/data/aircraft.pb
 # --radar-device jsa://woozle
 # --radar-device pba://woozle
