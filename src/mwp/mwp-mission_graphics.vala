@@ -460,7 +460,7 @@ namespace MsnTools {
 		}
 		Gis.mp_layer.remove_all();
 		Gis.mm_layer.remove_all();
-
+		Posring.hide();
 		jumplist={};
 	}
 

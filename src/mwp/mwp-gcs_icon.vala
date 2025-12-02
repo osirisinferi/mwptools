@@ -129,8 +129,7 @@ namespace GCS {
 	}
 
 	public void hide() {
-		var res = MvCircle.check();
-		MvCircle.clear_or(res);
+		MvCircle.clear_or();
 	}
 
 	public bool get_location(out double lat, out double lon) {

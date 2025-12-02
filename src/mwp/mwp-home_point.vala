@@ -38,8 +38,7 @@ namespace HomePoint {
 	public void try_hide() {
 		if(hp != null) {
 			hp.visible=false;
-			var res = MvCircle.check();
-			MvCircle.clear_or(res);
+			MvCircle.clear_or();
 		}
 	}
 
