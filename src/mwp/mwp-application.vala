@@ -245,7 +245,7 @@ namespace Mwp {
 # See https://stronnag.codeberg.page/mwptools//mwp-Configuration/ for more information
 # For example:
 #--mod-points 4
-#--radar-device adsbx://api.adsb.one?range=40&interval=1000
+#--radar-device adsbx://api.adsb.one?range=40&interval=1200
 #--rings 50,20
 #MWP_TIME_FMT="%F %T"
 
