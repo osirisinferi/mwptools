@@ -6,13 +6,15 @@
 #include <glib.h>
 #include <unistd.h>
 
+#include "mwppsfuncs.h"
+
 #ifdef __linux
 #include <fcntl.h>
 #include <dirent.h>
 #include <sys/types.h>
 #include <libgen.h>
 
-int* pid_from_name(const char* procname, int *array_length) {
+MWP_EXPORT int* pid_from_name(const char* procname, int *array_length) {
   DIR* dir;
   struct dirent* ent;
   char* endptr;
@@ -84,7 +86,7 @@ int* pid_from_name(const char* procname, int *array_length) {
 #include <strsafe.h>
 #include <io.h>
 
-int *pid_from_name(char *procname, int* array_length) {
+MWP_EXPORT int *pid_from_name(const char *procname, int* array_length) {
   HANDLE hSnapshot;
   PROCESSENTRY32 pe;
   int pid = -1;
@@ -122,7 +124,7 @@ int *pid_from_name(char *procname, int* array_length) {
 
 typedef struct kinfo_proc kinfo_proc;
 
-int * pid_from_name (char *procname, int* array_length) {
+MWP_EXPORT int * pid_from_name (const char *procname, int* array_length) {
   int nres = 0;
   int nalloc = 16;
   int err;
@@ -226,7 +228,7 @@ int * pid_from_name (char *procname, int* array_length) {
 }
 #else
 #include <stdio.h>
-int* pid_from_name(const char* procname, int *array_length) {
+MWP_EXPORT int* pid_from_name(const char* procname, int *array_length) {
   int nres = 0;
   int nalloc = 16;
   int *pids = NULL;

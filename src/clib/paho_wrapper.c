@@ -23,9 +23,9 @@
 
 static int rc_open;
 
-int paho_wrapper_last_error(void) { return rc_open; }
+MWP_EXPORT int paho_wrapper_last_error(void) { return rc_open; }
 
-MQTTClient paho_wrapper_setup(const char *host, const char *cafile) {
+MWP_EXPORT MQTTClient paho_wrapper_setup(const char *host, const char *cafile) {
   MQTTClient client = NULL;
   MQTTClient_connectOptions conn_opts = MQTTClient_connectOptions_initializer;
   MQTTClient_SSLOptions ssl_opts = MQTTClient_SSLOptions_initializer;
@@ -62,15 +62,15 @@ MQTTClient paho_wrapper_setup(const char *host, const char *cafile) {
   return NULL;
 }
 
-int paho_wrapper_subscribe(MQTTClient client, const char *topic) { return MQTTClient_subscribe(client, topic, QOS); }
+MWP_EXPORT int paho_wrapper_subscribe(MQTTClient client, const char *topic) { return MQTTClient_subscribe(client, topic, QOS); }
 
-int paho_wrapper_unsubscribe(MQTTClient client, const char *topic) { return MQTTClient_unsubscribe(client, topic); }
+MWP_EXPORT int paho_wrapper_unsubscribe(MQTTClient client, const char *topic) { return MQTTClient_unsubscribe(client, topic); }
 
-void paho_wrapper_disconnect(MQTTClient client) { MQTTClient_disconnect(client, 10000); }
+MWP_EXPORT void paho_wrapper_disconnect(MQTTClient client) { MQTTClient_disconnect(client, 10000); }
 
-void paho_wrapper_cleanup(MQTTClient client) { MQTTClient_destroy(&client); }
+MWP_EXPORT void paho_wrapper_cleanup(MQTTClient client) { MQTTClient_destroy(&client); }
 
-int paho_wrapper_poll_message(MQTTClient client, char **str) {
+MWP_EXPORT int paho_wrapper_poll_message(MQTTClient client, char **str) {
   *str = NULL;
   char *topic;
   int tlen;

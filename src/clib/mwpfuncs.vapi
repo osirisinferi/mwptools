@@ -82,7 +82,7 @@ namespace MwpMisc {
 	int end_cpu_stats(double *cpu0, double* cpu1);
 
     [CCode (cname="check_ports")]
-	char** check_ports();
+	string[] check_ports();
 
     [CCode (cname="check_insert_name")]
 	int check_insert_name(char *s);

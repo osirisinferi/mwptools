@@ -22,11 +22,13 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
-#ifdef _WIN64
+#include "mwpfuncs.h"
+
+#ifdef __WINNT__
 #include <windows.h>
 #include <string.h>
 
-char ** check_ports() {
+MWP_EXPORT char ** check_ports(int *nlen) {
   HKEY h;
   LSTATUS result;
   DWORD nvals = 0;
@@ -41,7 +43,7 @@ char ** check_ports() {
   if (result == ERROR_SUCCESS && nvals > 0) {
     devs = calloc(nvals+1, sizeof(char*));
     for(int i = 0; i < nvals; i++) {
-      char data[256];
+      unsigned char data[256];
       char name[1024];
       DWORD namelen = sizeof(name);
       DWORD datalen = sizeof(data);
@@ -54,10 +56,11 @@ char ** check_ports() {
       devs[i] = element;
     }
   }
+  *nlen = nvals;
   return devs;
 }
 
-int check_insert_name(char *s) {
+MWP_EXPORT int check_insert_name(char *s) {
   if(strstr(s, "USBSER") != NULL) {
     return 1;
   }
@@ -76,7 +79,7 @@ int check_insert_name(char *s) {
   return -1;
 }
 
-int check_delete_name(char *s) {
+MWP_EXPORT int check_delete_name(char *s) {
   int res = -1;
   if(strlen(s) > 3) {
     if(*s == 'C' && s[1] == 'O' && s[2] == 'M') {
@@ -92,7 +95,8 @@ int check_delete_name(char *s) {
 #if defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__) || defined(__sun) || defined(__DragonFly__)
 #include <sys/stat.h>
 #include <string.h>
-char ** check_ports() {
+
+MWP_EXPORT char ** check_ports(int *nlen) {
   char **devs = NULL;
   char name[32];
   char ids[32];
@@ -116,14 +120,15 @@ char ** check_ports() {
       devs[j] = element;
     }
   }
+  *nlen = n;
   return devs;
 }
 
-int check_insert_name(char *s) {
+MWP_EXPORTint check_insert_name(char *s) {
   return 1;
 }
 
-int check_delete_name(char *s) {
+MWP_EXPORT int check_delete_name(char *s) {
   return strncmp(s, "/dev/cuaU", sizeof("/dev/cuaU")-1);
 }
 #endif
@@ -133,7 +138,7 @@ int check_delete_name(char *s) {
 #include <strings.h>
 #include <dirent.h>
 
-char ** check_ports() {
+MWP_EXPORT char ** check_ports(int *nlen) {
    DIR* dir;
   struct dirent* ent;
   char **devs = NULL;
@@ -188,10 +193,11 @@ char ** check_ports() {
     }
     closedir(dir);
   }
+  *nlen = n;
   return devs;
 }
 
-int check_delete_name(char *s) {
+MWP_EXPORT int check_delete_name(char *s) {
   int res = strncasecmp(s, "/dev/cu.usb", sizeof("/dev/cu.usb")-1);
   if (res != 0) {
     res = strncmp(s, "/dev/cu.bluetooth", sizeof("/dev/cu.bluetooth")-1);
@@ -199,7 +205,7 @@ int check_delete_name(char *s) {
   return res;
 }
 
-int check_insert_name(char *s) {
+MWP_EXPORT int check_insert_name(char *s) {
   return 1;
 }
 #endif
@@ -209,7 +215,7 @@ int check_insert_name(char *s) {
 #include <string.h>
 #include <dirent.h>
 
-char ** check_ports() {
+MWP_EXPORT char ** check_ports(int *nlen) {
    DIR* dir;
   struct dirent* ent;
   char* endptr;
@@ -261,14 +267,15 @@ char ** check_ports() {
     }
     closedir(dir);
   }
+  *nlen = n;
   return devs;
 }
 
-int check_delete_name(char *s) {
+MWP_EXPORT int check_delete_name(char *s) {
   return 0;
 }
 
-int check_insert_name(char *s) {
+MWP_EXPORT int check_insert_name(char *s) {
   return 1;
 }
 #endif

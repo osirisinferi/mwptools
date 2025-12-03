@@ -1,31 +1,33 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-extern int connect_bt_device (const char *dev, int* lasterr);
+#include "mwpexport.h"
 
-extern void speech_set_api(char a);
-extern unsigned char get_speech_api_mask();
-extern int speech_init(const char *voice);
-extern void speech_say(const char *text);
-extern void speech_close(void);
+extern MWP_EXPORT int connect_bt_device (const char *dev, int* lasterr);
+
+extern MWP_EXPORT void speech_set_api(char a);
+extern MWP_EXPORT unsigned char get_speech_api_mask();
+extern MWP_EXPORT int speech_init(const char *voice);
+extern MWP_EXPORT void speech_say(const char *text);
+extern MWP_EXPORT void speech_close(void);
 
 #ifndef __WIN64
-extern __attribute__((weak)) const char *__progname;
+extern MWP_EXPORT __attribute__((weak)) const char *__progname;
 #endif
-extern const char * get_build();
-extern const char * get_id();
-extern const char * get_build_host();
-extern const char * get_build_compiler();
+extern MWP_EXPORT const char * get_build();
+extern MWP_EXPORT const char * get_id();
+extern MWP_EXPORT const char * get_build_host();
+extern MWP_EXPORT const char * get_build_compiler();
 
-extern void start_cpu_stats();
-extern int end_cpu_stats(double *cpu0, double* cpu1);
+extern MWP_EXPORT void start_cpu_stats();
+extern MWP_EXPORT int end_cpu_stats(double *cpu0, double* cpu1);
 
-extern char** check_ports();
-extern int check_insert_name(char *s);
-extern int check_delete_name(char *s);
+extern MWP_EXPORT char** check_ports(int *nlen);
+extern MWP_EXPORT int check_insert_name(char *s);
+extern MWP_EXPORT int check_delete_name(char *s);
 
-extern int set_v6_dual_stack(int fd);
-extern int set_bin_mode(int m);
+extern MWP_EXPORT int set_v6_dual_stack(int fd);
+extern MWP_EXPORT int set_bin_mode(int m);
 
 #define MWP_MISC_MWP_MAX_WP 60
 

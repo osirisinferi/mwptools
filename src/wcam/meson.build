@@ -17,13 +17,11 @@ dopts += ['--pkg', 'wcam']
 
 wcamlibargs = {
   'sources': 'wcam.cpp',
-  'include_directories':  wcam_inc_dir,
+  'include_directories':  [wcam_inc_dir, common_inc_dir],
   'dependencies': wcamldeps,
   'c_args':  clib_cargs,
   'install': true,
-  'install_dir': get_option('prefix') / 'lib',
+  'install_dir': ['bin', ],
 }
 
 wcamclib = static_library('wcamlib', kwargs: wcamlibargs)
-
-

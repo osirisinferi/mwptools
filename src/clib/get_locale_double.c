@@ -18,5 +18,6 @@
  */
 
 #include <glib.h>
+#include "mwpfuncs.h"
 
-double get_locale_double(const char *str) { return g_strtod(str, NULL); }
+MWP_EXPORT double get_locale_double(const char *str) { return g_strtod(str, NULL); }

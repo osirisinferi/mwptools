@@ -27,9 +27,6 @@ public enum ProcessLaunch {
 	WINSPECIAL= 10
 }
 
-extern int  parse_wstatus(int stst, int* wsts);
-extern int[] pid_from_name(string name);
-
 public class ProcessLauncher : Object {
 	public signal void complete();
 	private int ipipe;
@@ -41,7 +38,7 @@ public class ProcessLauncher : Object {
 
 	public bool get_status(out int? sts) {
 		int _sts = -1;
-		var res = parse_wstatus(wait_status, &_sts);
+		var res = PSFunc.parse_wstatus(wait_status, out _sts);
 		sts = _sts;
 		return (bool) res;
 	}
@@ -133,6 +130,6 @@ public class ProcessLauncher : Object {
 	}
 
 	public static int[] find_pid_from_name(string name) {
-		return (int[])pid_from_name(name);
+		return (int[])PSFunc.pid_from_name(name);
 	}
 }

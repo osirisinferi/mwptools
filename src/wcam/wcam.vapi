@@ -6,6 +6,6 @@ public struct CamDev {
 
 [CCode (cheader_filename = "wcam.h")]
 namespace WinCam {
-	[CCode (cname="get_cameras")]
-	public CamDev[] get_cameras(out int res);
+  [CCode (cname="get_cameras")]
+  public CamDev[] get_cameras(out int res);
 }

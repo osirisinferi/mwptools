@@ -8,9 +8,9 @@ if force_s
   dynalib = false
 endif
 
-if build_machine.system() == 'windows'
-  dynalib = false
-endif
+#if build_machine.system() == 'windows'
+#  dynalib = false
+#endif
 
 show_deprecated = get_option('deprecations')
 if show_deprecated  == false

@@ -10,6 +10,8 @@
 #include <strsafe.h>
 #include <io.h>
 
+#include "mwppsfuncs.h"
+
 typedef enum  {
   PROCESS_LAUNCH_NONE = 0,
   PROCESS_LAUNCH_STDIN = 1,
@@ -27,7 +29,7 @@ static HANDLE get_nul_handle(void) {
   return CreateFile(_T("NUL"), GENERIC_ALL, 0, &secattr, OPEN_EXISTING, 0, NULL);
 }
 
-HANDLE create_win_process(char *cmd, int flags, int *sinp,  int *sout, int *eout, DWORD *pid) {
+MWP_EXPORT HANDLE create_win_process(char *cmd, int flags, int *sinp,  int *sout, int *eout, DWORD *pid) {
      PROCESS_INFORMATION piProcInfo;
      STARTUPINFO siStartInfo;
      bool bSuccess;
@@ -116,7 +118,7 @@ HANDLE create_win_process(char *cmd, int flags, int *sinp,  int *sout, int *eout
      return piProcInfo.hProcess;
 }
 
-BOOL waitproc(HANDLE h, int *sts) {
+MWP_EXPORT BOOL waitproc(HANDLE h, int *sts) {
   BOOL rv = false;
   if(h != NULL) {
     WaitForSingleObject(h, INFINITE);
@@ -138,7 +140,7 @@ int proc_get_pid(HANDLE h) {
      return GetProcessId(h);
 }
 
-void proc_kill (DWORD pid) {
+MWP_EXPORT void proc_kill (DWORD pid) {
      HANDLE h = OpenProcess(PROCESS_TERMINATE, false, pid);
      if (h != NULL) {
 	  TerminateProcess(h, 1);

@@ -17,13 +17,12 @@ vcommon = files( 'serial-device.vala',
 		'mavcmd.vala',
 		'devman.vala',
                 'track_data.vala',
-                'pid_from_name.c',
                )
 
 if build_machine.system() == 'windows'
-  vcommon += files('winspawn.vala', 'winproc.c', 'win_suspend_resume.c')
+  vcommon += files('winspawn.vala', 'winproc.c', 'win_suspend_resume.c', 'pid_from_name.c')
 else
-  vcommon += files('posixspawn.vala', 'posix_psmisc.c')
+  vcommon += files('posixspawn.vala', 'posix_psmisc.c', 'pid_from_name.c')
 endif
 
 clicommon = ''
@@ -34,12 +33,9 @@ ublxgcommon = ''
 
 ublxccommon = ''
 
-apcommon = files('xmlio.vala',
-                 'autoland.vala'
-                )
+apcommon = files('xmlio.vala', 'autoland.vala')
 
 common_inc_dir += include_directories('.')
-
 
 dev_args = []
 cli_args = []
@@ -62,6 +58,8 @@ if host_machine.system() != 'windows'
 else
   deps += dependency('gio-windows-2.0')
 endif
+
+dopts += ['--pkg', 'mwppsfuncs']
 
 if host_machine.system() == 'sunos'
   deps += meson.get_compiler('c').find_library('socket')
@@ -90,11 +88,12 @@ libargs = {
 
 if dynalib
   libargs += {  'version': '3.0.0', 'soversion': '3', }
-  if host_machine.system() != 'windows'
-    libargs += { 'install_rpath': '$ORIGIN/../lib', }
-  endif
+  libargs += { 'install_rpath': '$ORIGIN/../lib', }
   mwpvlib = both_libraries('mwpvlib', kwargs: libargs)
 else
   libargs += { 'install_dir': get_option('prefix') / 'lib'  }
   mwpvlib = static_library('mwpvlib', kwargs: libargs)
 endif
+
+install_data('mwppsfuncs.h', install_dir: get_option('prefix') / 'include')
+install_data('mwppsfuncs.vapi', install_dir: get_option('prefix') / 'share/vala/vapi')

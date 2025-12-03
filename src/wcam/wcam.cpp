@@ -1,15 +1,12 @@
 //  g++ -o wcam.exe wcam.cpp -lole32 -loleaut32 -lstrmiids
 
+
 #include <windows.h>
 #include <dshow.h>
 #include <cstring>
 #include <string.h>
 #include <locale.h>
-
-extern "C" typedef struct {
-  char *dspname;
-  char *devname;
-} cam_dev_t;
+#include "wcam.h"
 
 HRESULT EnumerateDevices(REFGUID category, IEnumMoniker **ppEnum) {
     HRESULT hr;
@@ -68,15 +65,15 @@ cam_dev_t * DisplayDeviceInformation(IEnumMoniker *pEnum, int *res, int *nlen) {
       VariantClear(&var);
       hr = pPropBag->Read(L"DevicePath", &var, 0);
       if (SUCCEEDED(hr)) {
-	dname = to_utf8(var.bstrVal);
-	VariantClear(&var);
-	if(ni == nalloc) {
-	  nalloc += 16;
-	  pcams = (cam_dev_t *)realloc(pcams, (nalloc*sizeof(cam_dev_t)));
-	}
-	pcams[ni].dspname = fname;
-	pcams[ni].devname = dname;
-	ni++;
+  dname = to_utf8(var.bstrVal);
+  VariantClear(&var);
+  if(ni == nalloc) {
+    nalloc += 16;
+    pcams = (cam_dev_t *)realloc(pcams, (nalloc*sizeof(cam_dev_t)));
+  }
+  pcams[ni].dspname = fname;
+  pcams[ni].devname = dname;
+  ni++;
       }
     }
     pPropBag->Release();
@@ -88,35 +85,34 @@ cam_dev_t * DisplayDeviceInformation(IEnumMoniker *pEnum, int *res, int *nlen) {
   return pcams;
 }
 
-extern "C"  cam_dev_t * get_cameras(int *res, int *nlen);
-cam_dev_t * get_cameras(int *res, int*nlen) {
+extern "C" {
+  MWP_EXPORT cam_dev_t * get_cameras(int *res, int*nlen) {
     HRESULT hr = CoInitializeEx(NULL, COINIT_MULTITHREADED);
     *nlen = 0;
     cam_dev_t * pcams = NULL;
     if (SUCCEEDED(hr)) {
-        IEnumMoniker *pEnum;
-	hr = EnumerateDevices(CLSID_VideoInputDeviceCategory, &pEnum);
-        if (SUCCEEDED(hr)) {
-	  pcams = DisplayDeviceInformation(pEnum, res, nlen);
-	  pEnum->Release();
-        }
-        CoUninitialize();
+      IEnumMoniker *pEnum;
+      hr = EnumerateDevices(CLSID_VideoInputDeviceCategory, &pEnum);
+      if (SUCCEEDED(hr)) {
+	pcams = DisplayDeviceInformation(pEnum, res, nlen);
+	pEnum->Release();
+      }
+      CoUninitialize();
     } else {
       *res = hr;
     }
     return pcams;
-}
+  }
 
-extern "C" void cam_dev_destroy(cam_dev_t *c);
-void cam_dev_destroy(cam_dev_t *c) {
-  if (c != NULL) {
-    free(c->dspname);
-    free(c->devname);
+  MWP_EXPORT void cam_dev_destroy(cam_dev_t *c) {
+    if (c != NULL) {
+      free(c->dspname);
+      free(c->devname);
+    }
+  }
+
+  MWP_EXPORT void cam_dev_copy(cam_dev_t *s, cam_dev_t *d) {
+    d->dspname = strdup(s->dspname);
+    d->devname = strdup(s->devname);
   }
 }
-
- extern "C" void cam_dev_copy(cam_dev_t *s, cam_dev_t *d);
- void cam_dev_copy(cam_dev_t *s, cam_dev_t *d) {
-  d->dspname = strdup(s->dspname);
-  d->devname = strdup(s->devname);
- }

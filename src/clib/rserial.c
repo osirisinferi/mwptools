@@ -63,7 +63,7 @@
 # define __BSD_VISIBLE 1
 #endif
 
-void _cfmakeraw(struct termios *tio) {
+MWP_EXPORT void _cfmakeraw(struct termios *tio) {
   tio->c_iflag &= ~(IGNBRK | BRKINT | PARMRK | ISTRIP | INLCR | IGNCR | ICRNL | IXON);
   tio->c_oflag &= ~OPOST;
   tio->c_lflag &= ~(ECHO | ECHONL | ICANON | ISIG | IEXTEN);
@@ -71,7 +71,7 @@ void _cfmakeraw(struct termios *tio) {
   tio->c_cflag |= CS8;
 }
 
-void _cfmakesane(struct termios *tio) {
+MWP_EXPORT void _cfmakesane(struct termios *tio) {
   tio->c_iflag &= ~IGNBRK;
   tio->c_iflag |=  BRKINT;
   tio->c_iflag |=  IGNPAR;
@@ -100,12 +100,12 @@ static inline void timespec_diff(struct timespec *a, struct timespec *b,
 static clock_t clk0;
 static struct timespec tp0;
 
-void start_cpu_stats() {
+MWP_EXPORT void start_cpu_stats() {
   clock_gettime(CLOCK_MONOTONIC, &tp0);
   clk0 = clock();
 }
 
-int end_cpu_stats(double *cpu0, double* cpu1) {
+MWP_EXPORT int end_cpu_stats(double *cpu0, double* cpu1) {
   clock_t clk1 = clock();
   struct timespec tp1;
   clock_gettime(CLOCK_MONOTONIC, &tp1);
@@ -121,7 +121,7 @@ int end_cpu_stats(double *cpu0, double* cpu1) {
   return 0;
 }
 
-void flush_serial(int fd) {
+MWP_EXPORT void flush_serial(int fd) {
 #ifdef __linux__
   ioctl(fd, TCFLSH, TCIOFLUSH);
 #else
@@ -148,7 +148,7 @@ static int rate_to_constant(int baudrate) {
 }
 #endif
 
-int set_fd_speed(int fd, int rate) {
+MWP_EXPORT int set_fd_speed(int fd, int rate) {
   int res = 0;
 #ifdef __linux__
   struct termios2 t;
@@ -178,7 +178,7 @@ int set_fd_speed(int fd, int rate) {
   return res;
 }
 
-int open_serial(const char *device, int baudrate) {
+MWP_EXPORT int open_serial(const char *device, int baudrate) {
   int fd;
   fd = open(device, O_RDWR|O_NOCTTY);
   if(fd != -1) {
@@ -224,7 +224,7 @@ static void set_timeout(int fd, int tenths, int number) {
 #endif
 }
 */
-void close_serial(int fd) {
+MWP_EXPORT void close_serial(int fd) {
   flush_serial(fd);
   struct termios tio = {0};
 #ifdef __linux__
@@ -241,11 +241,11 @@ void close_serial(int fd) {
   close(fd);
 }
 
-int fionread(int fd, int *nb) {
+MWP_EXPORT int fionread(int fd, int *nb) {
   return ioctl(fd, FIONREAD, nb);
 }
 
-ssize_t read_serial(int fd, uint8_t*buffer, size_t buflen) {
+MWP_EXPORT ssize_t read_serial(int fd, uint8_t*buffer, size_t buflen) {
   int nb = buflen;
   if(fionread(fd, &nb) == 0) {
     if (nb > buflen) {
@@ -255,16 +255,16 @@ ssize_t read_serial(int fd, uint8_t*buffer, size_t buflen) {
   return read(fd, buffer, nb);
 }
 
-ssize_t write_serial(int fd, uint8_t*buffer, size_t buflen) {
+MWP_EXPORT ssize_t write_serial(int fd, uint8_t*buffer, size_t buflen) {
   return write(fd, buffer, buflen);
 }
 
-int cf_pipe(int *fds) {
+MWP_EXPORT int cf_pipe(int *fds) {
   gboolean res = g_unix_open_pipe (fds, O_CLOEXEC|O_NONBLOCK, NULL);
   return (res == TRUE) ? 0 : -1;
 }
 
-char *get_error_text(int errnum, char *buf, size_t buflen) {
+MWP_EXPORT char *get_error_text(int errnum, char *buf, size_t buflen) {
   if(errnum != 0) {
     *buf = 0;
     strerror_r(errnum, buf, buflen);
@@ -274,7 +274,7 @@ char *get_error_text(int errnum, char *buf, size_t buflen) {
   return buf;
 }
 
-int get_error_number() {
+MWP_EXPORT int get_error_number() {
   return errno;
 }
 
@@ -290,11 +290,11 @@ static void show_error(DWORD errval) {
   free(msg);
 }
 
-void flush_serial(int hfd) {
+MWP_EXPORT  void flush_serial(int hfd) {
   PurgeComm((HANDLE)((intptr_t)hfd), PURGE_RXABORT|PURGE_TXABORT|PURGE_RXCLEAR|PURGE_TXCLEAR);
 }
 
-int set_fd_speed(int hfd, int baudrate) {
+MWP_EXPORT int set_fd_speed(int hfd, int baudrate) {
      DCB dcb = {0};
      BOOL res = FALSE;
 
@@ -310,7 +310,7 @@ int set_fd_speed(int hfd, int baudrate) {
      return -1;
 }
 
-void set_timeout(int hfd, uint32_t readint, uint32_t readmult, uint32_t readconst) {
+MWP_EXPORT void set_timeout(int hfd, uint32_t readint, uint32_t readmult, uint32_t readconst) {
   COMMTIMEOUTS ctout = {0};
   ctout.WriteTotalTimeoutMultiplier = 0;
   ctout.WriteTotalTimeoutConstant = 0;
@@ -320,7 +320,7 @@ void set_timeout(int hfd, uint32_t readint, uint32_t readmult, uint32_t readcons
   SetCommTimeouts((HANDLE)((intptr_t)hfd), &ctout);
 }
 
-int open_serial(const char *device, int baudrate) {
+MWP_EXPORT int open_serial(const char *device, int baudrate) {
   char * dname;
 
   if(strncmp(device, "COM", 3) == 0) {
@@ -349,10 +349,11 @@ int open_serial(const char *device, int baudrate) {
   return (intptr_t)hfd;
 }
 
-void close_serial(int hfd) {
+MWP_EXPORT void close_serial(int hfd) {
   CloseHandle((HANDLE)((intptr_t)hfd));
 }
-ssize_t read_serial(int hfd, uint8_t*buffer, size_t buflen) {
+
+MWP_EXPORT ssize_t read_serial(int hfd, uint8_t*buffer, size_t buflen) {
      DWORD nb= 0;
      OVERLAPPED ovl={0};
      ovl.hEvent =   CreateEvent(NULL, true, false, NULL);
@@ -426,7 +427,7 @@ ssize_t write_serial(int fd, uint8_t*buffer, size_t buflen) {
 }
 */
 
-ssize_t write_serial(int hfd, uint8_t*buffer, size_t buflen) {
+MWP_EXPORT ssize_t write_serial(int hfd, uint8_t*buffer, size_t buflen) {
      DWORD nb= 0;
      OVERLAPPED ovl={0};
      ovl.hEvent = CreateEvent(NULL, true, false, NULL);
@@ -442,22 +443,21 @@ ssize_t write_serial(int hfd, uint8_t*buffer, size_t buflen) {
      return (ssize_t)nb;
 }
 
-
-int set_bin_mode(int m) {
+MWP_EXPORT int set_bin_mode(int m) {
   return m|_O_BINARY;
 }
 
-int fionread(int fd, int *nb) {
+MWP_EXPORT int fionread(int fd, int *nb) {
   return -1;
 }
 
-int cf_pipe(int *fds) { _pipe(fds, 1024, _O_BINARY); return 0; }
+MWP_EXPORT int cf_pipe(int *fds) { _pipe(fds, 1024, _O_BINARY); return 0; }
 
-int get_error_number() {
+MWP_EXPORT int get_error_number() {
   return (int)GetLastError();
 }
 
-char *get_error_text(int lerr, char *pbuf, size_t bufSize) {
+MWP_EXPORT char *get_error_text(int lerr, char *pbuf, size_t bufSize) {
   *pbuf = 0;
   if (lerr != ERROR_SUCCESS) {
     char* msg = g_win32_error_message (lerr);
@@ -469,10 +469,10 @@ char *get_error_text(int lerr, char *pbuf, size_t bufSize) {
   return (pbuf);
 }
 
-void start_cpu_stats() {
+MWP_EXPORT void start_cpu_stats() {
 }
 
-int end_cpu_stats(double *cpu0, double* cpu1) {
+MWP_EXPORT int end_cpu_stats(double *cpu0, double* cpu1) {
   *cpu0=-1.0;
   *cpu1=-1.0;
   return -1;

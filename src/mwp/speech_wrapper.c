@@ -31,11 +31,11 @@
 #define API_FLITE 3
 
 
-//#ifdef __APPLE__
-//#define mwp_log_message printf
-//#else
+#ifdef __WINNT__
+#define mwp_log_message printf
+#else
 extern void __attribute__((weak)) mwp_log_message(const gchar *format, ...);
-//#endif
+#endif
 
 #if defined(USE_ESPEAK) || defined(USE_SPEECHD) || defined(USE_FLITE)
 static GModule *handle;

@@ -21,6 +21,8 @@
 #include <glib.h>
 #include <gmodule.h>
 
+#include "mwpfuncs.h"
+
 // Don't require installation, the runtime must be present
 // #include <GL/gl.h>
 #define GL_VENDOR 0x1F00
@@ -28,7 +30,7 @@
 
 typedef char *(*glfunc_t)(int);
 
-void get_glinfo(char **vendp, char **rendp) {
+MWP_EXPORT void get_glinfo(char **vendp, char **rendp) {
   GModule *handle = NULL;
   gchar *modname = NULL;
   glfunc_t glfunc;

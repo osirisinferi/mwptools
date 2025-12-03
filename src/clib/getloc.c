@@ -19,10 +19,11 @@
 
 #include <stdlib.h>
 #include <string.h>
+#include "getloc.h"
 
 #ifdef WIN64
 #include <windows.h>
-char * get_user_locale() {
+MWP_EXPORT char * get_user_locale() {
   char *lname;
   wchar_t  name[LOCALE_NAME_MAX_LENGTH];
   int nl = GetUserDefaultLocaleName(name, LOCALE_NAME_MAX_LENGTH);
@@ -37,7 +38,7 @@ char * get_user_locale() {
   return lname;
 }
 #else
-char * get_user_locale() {
+MWP_EXPORT char * get_user_locale() {
   char *s;
   s = getenv("LANG");
   if (s == NULL) {

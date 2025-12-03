@@ -20,8 +20,9 @@
 #include <stdio.h>
 #include <sys/wait.h>
 #include <unistd.h>
+#include "mwppsfuncs.h"
 
-int  parse_wstatus(int sts, int *wsts) {
+MWP_EXPORT int  parse_wstatus(int sts, int *wsts) {
   int _wsts = 0;
   int res = WIFEXITED(sts);
   if (res == 1) {

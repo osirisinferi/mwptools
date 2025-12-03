@@ -18,6 +18,7 @@
  */
 
 #include <errno.h>
+#include "mwpfuncs.h"
 
 #if defined(__linux__) || defined(__FreeBSD__)
 
@@ -88,7 +89,7 @@ static int connect_socket(int s, struct sockaddr *addr, size_t slen, int *status
   return res;
 }
 
-int connect_bt_device(char *btaddr, int *lasterr) {
+MWP_EXPORT int connect_bt_device(const char *btaddr, int *lasterr) {
   int fd = -1;
 #ifdef __FreeBSD__
 #define RFPROTO_NAME BLUETOOTH_PROTO_RFCOMM
@@ -133,7 +134,7 @@ int connect_bt_device(char *btaddr, int *lasterr) {
   return fd;
 }
 #else
-int connect_bt_device(char *btaddr, int *lasterr) {
+MWP_EXPORT int connect_bt_device(const char *btaddr, int *lasterr) {
   *lasterr = EINVAL;
   return -1;
 }

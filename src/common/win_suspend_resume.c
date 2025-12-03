@@ -19,6 +19,7 @@
 
 #include <windows.h>
 #include <stdbool.h>
+#include "mwppsfuncs.h"
 
 #define STATUS_INSUFFICIENT_RESOURCES 0xC000009A
 
@@ -75,7 +76,7 @@ BOOLEAN WINAPI _SuspendProcess(HANDLE ProcessHandle) {
   return (NT_SUCCESS(NtSuspendProcess(ProcessHandle))) ? TRUE : FALSE;
 }
 
-void winsuspend(DWORD pid) {
+MWP_EXPORT void winsuspend(DWORD pid) {
   //BOOLEAN res = FALSE;
   HANDLE h = OpenProcess(PROCESS_SUSPEND_RESUME, false, pid);
   if (h != NULL) {
@@ -103,7 +104,7 @@ BOOLEAN WINAPI _ResumeProcess(HANDLE ProcessHandle) {
         ? TRUE : FALSE;
 }
 
-void winresume(DWORD pid) {
+MWP_EXPORT void winresume(DWORD pid) {
   //  BOOLEAN res = FALSE;
   HANDLE h = OpenProcess(PROCESS_SUSPEND_RESUME, false, pid);
   if (h != NULL) {
