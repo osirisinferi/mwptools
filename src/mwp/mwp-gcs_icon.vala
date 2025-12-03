@@ -43,7 +43,21 @@ namespace GCS {
 					var doc = SVGReader.parse_svg(xml);
 					float xalign = 0;
 					float yalign = 0;
-					var aflags = SVGReader.get_mwp_alignment(doc, out xalign, out yalign);
+					SVGReader.MwpAlign aflags = 0;
+					string? afenv=null;
+					afenv = Environment.get_variable("MWP_GCS_XALIGN");
+					if (afenv != null) {
+						aflags |= SVGReader.MwpAlign.X;
+						xalign = int.parse(afenv);
+					}
+					afenv = Environment.get_variable("MWP_GCS_YALIGN");
+					if (afenv != null) {
+						aflags |= SVGReader.MwpAlign.Y;
+						yalign = int.parse(afenv);
+					}
+					if (aflags == 0) {
+						aflags = SVGReader.get_mwp_alignment(doc, out xalign, out yalign);
+					}
 					if((SVGReader.MwpAlign.X in aflags) || (SVGReader.MwpAlign.Y in aflags)) {
 						ulong active_id = 0;
 						active_id = icon.map.connect(() => {

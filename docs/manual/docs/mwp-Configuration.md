@@ -287,7 +287,7 @@ dconf load /org/stronnag/mwp  </tmp/mwp-dconf.txt
 
 {{ mwp }} installs a number of icon files in `$prefix/share/mwp/pixmaps`. The user can override these by creating an eponymous file in the user configuration directory, `~/.config/mwp/pixmaps/`. Such user configurations are never over-written on upgrade.
 
-For example, to replace a {{ mwp }} specific icon; i.e. replace the GCS Location icon (`$prefix/share/mwp/pixmaps/gcs.svg`) with a user defined file `~/.config/mwp/pixmaps/gcs.svg`.
+For example, to replace a {{ mwp }} specific icon; i.e. replace the GCS Location icon (`$prefix/share/mwp/pixmaps/gcs.svg`) with a user defined file (or symbolic link) `~/.config/mwp/pixmaps/gcs.svg`.
 
 All loadable icon / symbol files **must be SVG**.
 
@@ -297,9 +297,9 @@ All icons are drawn as their "natural" size (from the `svg` element), and then m
 
 SVG files for ADSB reported aircraft will be recoloured according to altitude where the path has an `id` attribute of `mwpbg` (fill) or `mwpfg` (stroke). See `src/samples/adsb-extra/gradient/README.md` for details.
 
-Where mwp is built against `libshumate 1.5` (i.e. supporting symbol alignment), and where [user defined override icons](https://stronnag.codeberg.page/mwptools/mwp-Configuration/#settings-precedence-and-user-updates) are used, it is possible to set the location of the "hot spot" in a SVG icon.
+Where mwp is built against `libshumate 1.5` (i.e. supporting symbol alignment) or later, and where [user defined override icons](https://stronnag.codeberg.page/mwptools/mwp-Configuration/#settings-precedence-and-user-updates) are used, it is possible to set the location of the "hot spot" in a SVG icon.
 
-Hot spot location uses the GTK `xalign` and `yalign` parameters. There are floating point numbers in the range (0.0 - 1.0) defining a coordinate system where (0,0) is top left and (1,1) is bottom right. These values are set using special tags (`mwp:xalign` and `mwp:yalign`) in the icon's `svg` element:
+Hot spot location uses the GTK `x-align` and `y-align` parameters. There are floating point numbers in the range (0.0 - 1.0) defining a coordinate system where (0,0) is top left and (1,1) is bottom right. These values are set using special tags (`mwp:xalign` and `mwp:yalign`) in the icon's `svg` element:
 
 Given the header:
 
@@ -318,6 +318,10 @@ The GCS icon (co-incident with the home icon) has its hot spot at the bottom of 
 
 Note also that for mwp to load SVG icons, `librsvg` requires that the `svg` element contains `width` and `height` attributes.
 
+Alternately, the hotspot alignment values may be set with environment variables `MWP_GCS_XALIGN` and `MWP_GCS_YALIGN` with values in the range 0.0 - 1.0. (0.5 is default so not explicitly needed). This overrides any embedded SVG attributes.
+
+Note that scaling an SVG with `rsvg-convert` will lose any `mwp:` attributes, so the EnvVars are convenient for testing sizing. For production, one can use `mwp`'s `fixup-svg` tool (see `src/samples/adsb-extra`) to add the required SVG attributes.
+
 ## Environment variables
 
 {{ mwp }} recognises, _inter alia_, the following application specific environment variables
@@ -327,6 +331,8 @@ Note also that for mwp to load SVG icons, `librsvg` requires that the `svg` elem
 | `CFG_UGLY_XML` | Generate ugly multi-mission XML, so as not to confuse the (older?) inav configurator |
 | `MWP_ARGS` | Extra command line arguments |
 | `MWP_BLACK_TILE` | Specify a black tile to be used by the Black Tiles map proxy |
+| `MWP_GCS_XALIGN` | GCS Icon hotspot X-alignment |
+| `MWP_GCS_YALIGN` | GCS Icon hotspot Y-alignment |
 | `MWP_LOG_DIR` | Location of console logs ($HOME if undefined) |
 | `MWP_PRINT_RAW` | If defined, output hex bytes from serial I/O |
 | `MWP_STATS_LOG` | Time (seconds, >0) to automatically log "serial" statistics |
