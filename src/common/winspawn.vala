@@ -27,7 +27,7 @@ public enum ProcessLaunch {
 	WINSPECIAL= 10
 }
 
-extern void *create_win_process(char *cmd, int flags, int *ipipe, int *spipe, int *epipe, int32 *pid);
+extern void *create_win_process(char *cmd, int flags, int *ipipe, int *spipe, int *epipe, uint32 *pid);
 extern bool waitproc(void *h, int* sts);
 extern void proc_kill (int32 pid);
 extern void winsuspend (int32 pid);

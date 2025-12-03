@@ -30,20 +30,23 @@ foreach x : xopts
   clib_cargs += '-D'+x
 endforeach
 
+libdir='lib'
+if  dynalib and host_machine.system() == 'windows'
+    libdir='bin'
+endif
+
 libargs = {
   'sources': clsrcs,
   'include_directories':  common_inc_dir,
   'dependencies': clib_dep,
   'c_args':  clib_cargs,
   'install': true,
-  'install_dir': get_option('prefix') / 'lib',
+  'install_dir': libdir,
 }
-
 
 if dynalib
   libargs += {  'version': '3.0.0', 'soversion': '3', }
   mwpclib = both_libraries('mwpclib', kwargs: libargs)
-#  mwpclib = shared_library('mwpclib', kwargs: libargs)
 else
   mwpclib = static_library('mwpclib', kwargs: libargs)
 endif

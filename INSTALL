@@ -39,7 +39,6 @@ Old Ubuntu (e.g. 24.04)
 ~~~~~~~~~~~~~~~~~~~~~~~
 
 * Install meson with pipx
-* Add `-Dbroken-ubuntu=true` to the meson setup command.
 
 
 No GO(lang)

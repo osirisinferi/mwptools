@@ -67,6 +67,11 @@ if host_machine.system() == 'sunos'
   deps += meson.get_compiler('c').find_library('socket')
 endif
 
+libdir='lib'
+if  dynalib and host_machine.system() == 'windows'
+    libdir='bin'
+endif
+
 libargs = {
   'sources': vcommon,
   'include_directories':  common_inc_dir,
@@ -80,15 +85,13 @@ libargs = {
   'c_args': [dev_args, vcargs],
   'link_with': mwpclib,
   'install': true,
+  'install_dir': [libdir, 'include', 'share/vala/vapi' ],
 }
 
 if dynalib
   libargs += {  'version': '3.0.0', 'soversion': '3', }
-  libargs += { 'install_rpath': '$ORIGIN/../lib', }
-  if get_option('broken-ubuntu')
-    libargs += { 'install_dir': get_option('prefix') / 'lib'  }
-  else
-    libargs += { 'install_dir': [get_option('prefix') / 'lib', true, true] }
+  if host_machine.system() != 'windows'
+    libargs += { 'install_rpath': '$ORIGIN/../lib', }
   endif
   mwpvlib = both_libraries('mwpvlib', kwargs: libargs)
 else
