@@ -367,7 +367,8 @@ namespace Mwp {
 						}
 						ls_state = Msp.ltm_mode(ltmflags);
 						MWPLog.message("New LTM Mode %s (%d %d) %d %ds %f %f %x %x\n",
-									   ls_state, ltmflags, last_ltmf, armed, duration,
+									   ls_state, ltmflags, last_ltmf, armed,
+                                       (int)duration, // 32bit NetBSD
 									   xlat, xlon, xws, want_special);
 						Mwp.window.fmode.set_label(ls_state);
 						Logger.mode_flags();

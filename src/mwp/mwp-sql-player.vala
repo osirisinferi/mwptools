@@ -882,7 +882,8 @@ public class SQLPlayer : Object {
 			}
 			ls_state = Msp.ltm_mode(ltmflags);
 			MWPLog.message("New LTM Mode %s (%d %d) %d %ds %f %f %x %x\n",
-						   ls_state, ltmflags, Mwp.last_ltmf, Mwp.armed, Mwp.duration,
+						   ls_state, ltmflags, Mwp.last_ltmf, Mwp.armed,
+                           (int)Mwp.duration, // 32bit NetBSD
 						   t.lat, t.lon, xws, Mwp.want_special);
 			Mwp.window.fmode.set_label(ls_state);
 			Mwp.last_ltmf = ltmflags;
