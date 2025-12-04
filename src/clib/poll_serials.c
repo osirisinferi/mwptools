@@ -124,7 +124,7 @@ MWP_EXPORT char ** check_ports(int *nlen) {
   return devs;
 }
 
-MWP_EXPORTint check_insert_name(char *s) {
+MWP_EXPORT int check_insert_name(char *s) {
   return 1;
 }
 
