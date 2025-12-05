@@ -48,8 +48,6 @@ namespace MvCircle {
 				m.longitude = nlon;
 				i++;
 			}
-		} else {
-			MWPLog.message("FIXME: update null moving circle");
 		}
 	}
 
@@ -69,10 +67,9 @@ namespace MvCircle {
 			}
 			Gis.mc_layer.set_closed(true);
 		} else {
-			MWPLog.message("FIXME: generate null moving circle");
+			MWPLog.message("ERROR: generate null moving circle (see setting)\n");
 		}
 	}
-
 
 	void clear_or() {
 		var nres = check();
