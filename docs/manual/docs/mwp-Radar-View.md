@@ -243,7 +243,10 @@ $ gsettings set org.stronnag.mwp radar-range-colour 'rgb(94%,97%,100%)'
 $ gsettings set org.stronnag.mwp radar-range-colour 'rgb(240,247,255)'
 ```
 
-Using either the  `gsettings` tool or mwp's `mwpset` application (standalone or from the `Edit` menu.). Note that setting / changing the range colour requires restarting {{mwp}} to take effect.
+Using either the  `gsettings` tool or mwp's `mwpset` application (standalone or from the `Edit` menu).
+
+* Setting / changing the range colour requires restarting {{mwp}} to take effect.
+* If an invalid colour is specified, then <span style="color:#ff6eb4"><tt>hotpink1</tt></span> will be used.
 
 ## Usage
 
