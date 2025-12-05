@@ -118,12 +118,15 @@ public class BProxy : Soup.Server {
 			if(Posix.stat(fn, out st) == 0) {
 				base_png = new uint8[st.st_size];
 				int fd = Posix.open (fn, Posix.O_RDONLY);
-				nb = Posix.read(fd, base_png, (int)st.st_size);
-				Posix.close(fd);
+				if (fd > 0) {
+					nb = Posix.read(fd, base_png, (int)st.st_size);
+					Posix.close(fd);
+				}
 			}
 		}
-		if (nb == 0 || base_png == null)
+		if (nb <= 0 || base_png == null) {
 			base_png = black_png;
+		}
         this.add_handler (null, default_handler);
     }
 
