@@ -98,7 +98,7 @@ namespace MvCircle {
 	void init() {
 		var rcstr = ColourParse.parse_colour(Mwp.conf.rrcolour);
 		if(rcstr == null) {
-			rcstr = "hotpink1";
+			rcstr = "hotpink";
 		}
 		if (rcstr != null) {
 			var rcol = Gdk.RGBA();
