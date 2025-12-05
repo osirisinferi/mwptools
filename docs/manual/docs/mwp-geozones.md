@@ -174,7 +174,7 @@ The user may specify their own colours by creating a _pipe separated_ file, `$HO
 
 Colours may be defined as:
 
-* A "standard" name (taken from the [X11 "rgb.txt"](https://en.wikipedia.org/wiki/X11_color_names) file) ; or
+* A "standard" name (taken from the [X11 "rgb.txt"](https://en.wikipedia.org/wiki/X11_color_names) file / CSS names)  ; or
 * A hexadecimal value in the form `#rrggbb` or `#rrggbbaa` ; or
 * A RGB colour in the form `rgb(r,g,b)`); or `rgba(r,g,b,a)`
 
@@ -182,7 +182,7 @@ Where `r`, `g`, `b` and `a` are respectively the red, green, blue and alpha colo
 
 If the alpha component is not specified then it is set to be fully opaque.
 
-For "standard X11 names", an opacity may be defined by appending a floating point value in the range 0 to 1.0 to the name, separated by a semi-colon, for example `steelblue;0.8`
+For "standard" names, an opacity may be defined by appending a floating point value in the range 0 to 1.0 to the name, separated by a semi-colon, for example `steelblue;0.8`
 
 ### Example: default settings as `zone_colours` file
 
