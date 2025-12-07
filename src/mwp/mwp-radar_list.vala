@@ -216,7 +216,8 @@ namespace Radar {
 			var f0 = new Gtk.SignalListItemFactory();
 			var c0 = new Gtk.ColumnViewColumn("*", f0);
 			var expression = new Gtk.PropertyExpression(typeof(RadarPlot), null, "source");
-			c0.set_sorter(new Gtk.NumericSorter(expression));
+			var srcsorter = new Gtk.NumericSorter(expression);
+			c0.set_sorter(srcsorter);
 
 			f0.setup.connect((f,o) => {
 					Gtk.ListItem list_item = (Gtk.ListItem)o;
@@ -230,6 +231,8 @@ namespace Radar {
 					label.label = ((RadarSource)r.source).source_id();
 					r.notify["source"].connect((s,p) => {
 							label.label =  ((RadarSource) ((RadarPlot)s).source)    .source_id();
+							srcsorter.changed(Gtk.SorterChange.DIFFERENT);
+
 						});
 					r.notify["alert"].connect((s,p) => {label_alert((RadarPlot)s, label);});
 				});
@@ -239,7 +242,8 @@ namespace Radar {
 			c0 = new Gtk.ColumnViewColumn("Name", f0);
 			c0.expand = true;
 			expression = new Gtk.PropertyExpression(typeof(RadarPlot), null, "name");
-			c0.set_sorter(new Gtk.StringSorter(expression));
+			var namesorter = new Gtk.StringSorter(expression);
+			c0.set_sorter(namesorter);
 
 			f0.setup.connect((f,o) => {
 					Gtk.ListItem list_item = (Gtk.ListItem)o;
@@ -252,7 +256,10 @@ namespace Radar {
 					RadarPlot r = list_item.get_item() as RadarPlot;
 					var label = list_item.get_child() as Gtk.Label;
 					r.bind_property("name", label, "label", BindingFlags.SYNC_CREATE);
-					r.notify["alert"].connect((s,p) => {label_alert((RadarPlot)s, label);});
+					r.notify["alert"].connect((s,p) => {
+							label_alert((RadarPlot)s, label);
+							namesorter.changed(Gtk.SorterChange.DIFFERENT);
+						});
 				});
 			cv.append_column(c0);
 
@@ -359,7 +366,8 @@ namespace Radar {
 			f0 = new Gtk.SignalListItemFactory();
 			c0 = new Gtk.ColumnViewColumn("Status", f0);
 			expression = new Gtk.PropertyExpression(typeof(RadarPlot), null, "state");
-			c0.set_sorter(new Gtk.NumericSorter(expression));
+			var statesorter = new Gtk.NumericSorter(expression);
+			c0.set_sorter(statesorter);
 			f0.setup.connect((f,o) => {
 					Gtk.ListItem list_item = (Gtk.ListItem)o;
 					var label=new Gtk.Label("");
@@ -373,9 +381,11 @@ namespace Radar {
 					label.label = format_status(r);
 					r.notify["state"].connect((s,p) => {
 							label.label = format_status((RadarPlot)s);
+							statesorter.changed(Gtk.SorterChange.DIFFERENT);
 						});
 					r.notify["lq"].connect((s,p) => {
 							label.label = format_status((RadarPlot)s);
+							statesorter.changed(Gtk.SorterChange.DIFFERENT);
 						});
 					r.notify["alert"].connect((s,p) => {label_alert((RadarPlot)s, label);});
 				});
@@ -400,6 +410,7 @@ namespace Radar {
 					label.label = format_last(r);
 					r.notify["dt"].connect((s,p) => {
 							label.label = format_last((RadarPlot)s);
+							dtsorter.changed(Gtk.SorterChange.DIFFERENT);
 						});
 					r.notify["alert"].connect((s,p) => {label_alert((RadarPlot)s, label);});
 				});
@@ -409,7 +420,8 @@ namespace Radar {
 			c0 = new Gtk.ColumnViewColumn("Range", f0);
 			c0.expand = true;
 			expression = new Gtk.PropertyExpression(typeof(RadarPlot), null, "range");
-			c0.set_sorter(new Gtk.NumericSorter(expression));
+			var rngsorter = new Gtk.NumericSorter(expression);
+			c0.set_sorter(rngsorter);
 
 			f0.setup.connect((f,o) => {
 					Gtk.ListItem list_item = (Gtk.ListItem)o;
@@ -423,6 +435,7 @@ namespace Radar {
 					label.label = format_range(r);
 					r.notify["range"].connect((s,p) => {
 							label.label = format_range((RadarPlot)s);
+							rngsorter.changed(Gtk.SorterChange.DIFFERENT);
 						});
 					r.notify["alert"].connect((s,p) => {label_alert((RadarPlot)s, label);});
 				});
@@ -452,7 +465,8 @@ namespace Radar {
 			c0 = new Gtk.ColumnViewColumn("Cat", f0);
 			c0.expand = true;
 			expression = new Gtk.PropertyExpression(typeof(RadarPlot), null, "etype");
-			c0.set_sorter(new Gtk.NumericSorter(expression));
+			var etypesorter = new Gtk.NumericSorter(expression);
+			c0.set_sorter(etypesorter);
 			f0.setup.connect((f,o) => {
 					Gtk.ListItem list_item = (Gtk.ListItem)o;
 					var label=new Gtk.Label("");
@@ -465,6 +479,7 @@ namespace Radar {
 					label.label = format_cat(r);
 					r.notify["etype"].connect((s,p) => {
 							label.label = format_cat((RadarPlot)s);
+							etypesorter.changed(Gtk.SorterChange.DIFFERENT);
 						});
 					r.notify["alert"].connect((s,p) => {label_alert((RadarPlot)s, label);});
 				});
