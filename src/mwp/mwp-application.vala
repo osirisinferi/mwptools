@@ -232,8 +232,12 @@ namespace Mwp {
         var confdir = GLib.Path.build_filename(Environment.get_user_config_dir(),"mwp");
         try {
             var dir = File.new_for_path(confdir);
-            dir.make_directory_with_parents ();
-        } catch {};
+			if (!dir.query_exists ()) {
+				dir.make_directory_with_parents();
+			}
+        } catch {
+			MWPLog.message("Oh dear, failed to create %s\n", confdir);
+		}
 		var fn = MWPUtils.find_conf_file("cmdopts");
 		if(fn != null) {
 			read_cmd_file(fn, ref sb);
