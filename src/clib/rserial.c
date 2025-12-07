@@ -328,7 +328,7 @@ MWP_EXPORT int open_serial(const char *device, int baudrate) {
     strcpy(dname, "\\\\.\\");
     strcat(dname, device);
   } else {
-    dname = device;
+    dname = (char*)device;
   }
 
   HANDLE hfd = CreateFile(dname,
