@@ -157,6 +157,23 @@ namespace Radar {
 	}
 
 	public class RadarView : Adw.Window {
+		enum RCols {
+			TYPE = 0,
+			NAME,
+			LAT,
+			LON,
+			ALT,
+			CSE,
+			SPEED,
+			STATUS,
+			LAST,
+			RANGE,
+			BRG,
+			CAT,
+			NCOLS
+		}
+
+
 		internal bool vis;
 		private int64 last_sec;
 		Gtk.Label label;
@@ -164,6 +181,8 @@ namespace Radar {
 
 		Gtk.ColumnView cv;
 		Gtk.NoSelection lsel;
+		Gtk.ColumnViewColumn [] cvc;
+
 
 		bool vhidden;
 
@@ -213,11 +232,13 @@ namespace Radar {
 			cv.show_column_separators = true;
 			cv.show_row_separators = true;
 
+			cvc = new Gtk.ColumnViewColumn [RCols.NCOLS];
+
 			var f0 = new Gtk.SignalListItemFactory();
-			var c0 = new Gtk.ColumnViewColumn("*", f0);
+			cvc[RCols.TYPE] = new Gtk.ColumnViewColumn("*", f0);
 			var expression = new Gtk.PropertyExpression(typeof(RadarPlot), null, "source");
 			var srcsorter = new Gtk.NumericSorter(expression);
-			c0.set_sorter(srcsorter);
+			cvc[RCols.TYPE].set_sorter(srcsorter);
 
 			f0.setup.connect((f,o) => {
 					Gtk.ListItem list_item = (Gtk.ListItem)o;
@@ -231,19 +252,20 @@ namespace Radar {
 					label.label = ((RadarSource)r.source).source_id();
 					r.notify["source"].connect((s,p) => {
 							label.label =  ((RadarSource) ((RadarPlot)s).source)    .source_id();
-							srcsorter.changed(Gtk.SorterChange.DIFFERENT);
-
+							if(((Gtk.ColumnViewSorter)cv.sorter).get_primary_sort_column() == cvc[RCols.TYPE]) {
+								srcsorter.changed(Gtk.SorterChange.DIFFERENT);
+							}
 						});
 					r.notify["alert"].connect((s,p) => {label_alert((RadarPlot)s, label);});
 				});
-			cv.append_column(c0);
+			cv.append_column(cvc[RCols.TYPE]);
 
 			f0 = new Gtk.SignalListItemFactory();
-			c0 = new Gtk.ColumnViewColumn("Name", f0);
-			c0.expand = true;
+			cvc[RCols.NAME] = new Gtk.ColumnViewColumn("Name", f0);
+			cvc[RCols.NAME].expand = true;
 			expression = new Gtk.PropertyExpression(typeof(RadarPlot), null, "name");
 			var namesorter = new Gtk.StringSorter(expression);
-			c0.set_sorter(namesorter);
+			cvc[RCols.NAME].set_sorter(namesorter);
 
 			f0.setup.connect((f,o) => {
 					Gtk.ListItem list_item = (Gtk.ListItem)o;
@@ -258,14 +280,16 @@ namespace Radar {
 					r.bind_property("name", label, "label", BindingFlags.SYNC_CREATE);
 					r.notify["alert"].connect((s,p) => {
 							label_alert((RadarPlot)s, label);
-							namesorter.changed(Gtk.SorterChange.DIFFERENT);
+							if( ((Gtk.ColumnViewSorter)cv.sorter).get_primary_sort_column() == cvc[RCols.NAME]) {
+								namesorter.changed(Gtk.SorterChange.DIFFERENT);
+							}
 						});
 				});
-			cv.append_column(c0);
+			cv.append_column(cvc[RCols.NAME]);
 
 			f0 = new Gtk.SignalListItemFactory();
-			c0 = new Gtk.ColumnViewColumn("Latitude", f0);
-			c0.expand = true;
+			cvc[RCols.LAT] = new Gtk.ColumnViewColumn("Latitude", f0);
+			cvc[RCols.LAT].expand = true;
 			f0.setup.connect((f,o) => {
 					Gtk.ListItem list_item = (Gtk.ListItem)o;
 					var label=new Gtk.Label("");
@@ -281,11 +305,11 @@ namespace Radar {
 						});
 					r.notify["alert"].connect((s,p) => {label_alert((RadarPlot)s, label);});
 				});
-			cv.append_column(c0);
+			cv.append_column(cvc[RCols.LAT]);
 
 			f0 = new Gtk.SignalListItemFactory();
-			c0 = new Gtk.ColumnViewColumn("Longitude", f0);
-			c0.expand = true;
+			cvc[RCols.LON] = new Gtk.ColumnViewColumn("Longitude", f0);
+			cvc[RCols.LON].expand = true;
 			f0.setup.connect((f,o) => {
 					Gtk.ListItem list_item = (Gtk.ListItem)o;
 					var label=new Gtk.Label("");
@@ -301,11 +325,11 @@ namespace Radar {
 						});
 					r.notify["alert"].connect((s,p) => {label_alert((RadarPlot)s, label);});
 				});
-			cv.append_column(c0);
+			cv.append_column(cvc[RCols.LON]);
 
 			f0 = new Gtk.SignalListItemFactory();
-			c0 = new Gtk.ColumnViewColumn("Altitude", f0);
-			c0.expand = true;
+			cvc[RCols.ALT] = new Gtk.ColumnViewColumn("Altitude", f0);
+			cvc[RCols.ALT].expand = true;
 			f0.setup.connect((f,o) => {
 					Gtk.ListItem list_item = (Gtk.ListItem)o;
 					var label=new Gtk.Label("");
@@ -321,11 +345,11 @@ namespace Radar {
 						});
 					r.notify["alert"].connect((s,p) => {label_alert((RadarPlot)s, label);});
 				});
-			cv.append_column(c0);
+			cv.append_column(cvc[RCols.ALT]);
 
 			f0 = new Gtk.SignalListItemFactory();
-			c0 = new Gtk.ColumnViewColumn("Course", f0);
-			c0.expand = true;
+			cvc[RCols.CSE] = new Gtk.ColumnViewColumn("Course", f0);
+			cvc[RCols.CSE].expand = true;
 			f0.setup.connect((f,o) => {
 					Gtk.ListItem list_item = (Gtk.ListItem)o;
 					var label=new Gtk.Label("");
@@ -341,11 +365,11 @@ namespace Radar {
 						});
 					r.notify["alert"].connect((s,p) => {label_alert((RadarPlot)s, label);});
 				});
-			cv.append_column(c0);
+			cv.append_column(cvc[RCols.CSE]);
 
 			f0 = new Gtk.SignalListItemFactory();
-			c0 = new Gtk.ColumnViewColumn("Speed", f0);
-			c0.expand = true;
+			cvc[RCols.SPEED] = new Gtk.ColumnViewColumn("Speed", f0);
+			cvc[RCols.SPEED].expand = true;
 			f0.setup.connect((f,o) => {
 					Gtk.ListItem list_item = (Gtk.ListItem)o;
 					var label=new Gtk.Label("");
@@ -361,13 +385,13 @@ namespace Radar {
 						});
 					r.notify["alert"].connect((s,p) => {label_alert((RadarPlot)s, label);});
 				});
-			cv.append_column(c0);
+			cv.append_column(cvc[RCols.SPEED]);
 
 			f0 = new Gtk.SignalListItemFactory();
-			c0 = new Gtk.ColumnViewColumn("Status", f0);
+			cvc[RCols.STATUS] = new Gtk.ColumnViewColumn("Status", f0);
 			expression = new Gtk.PropertyExpression(typeof(RadarPlot), null, "state");
 			var statesorter = new Gtk.NumericSorter(expression);
-			c0.set_sorter(statesorter);
+			cvc[RCols.STATUS].set_sorter(statesorter);
 			f0.setup.connect((f,o) => {
 					Gtk.ListItem list_item = (Gtk.ListItem)o;
 					var label=new Gtk.Label("");
@@ -381,23 +405,27 @@ namespace Radar {
 					label.label = format_status(r);
 					r.notify["state"].connect((s,p) => {
 							label.label = format_status((RadarPlot)s);
-							statesorter.changed(Gtk.SorterChange.DIFFERENT);
+							if( ((Gtk.ColumnViewSorter)cv.sorter).get_primary_sort_column() == cvc[RCols.STATUS]) {
+								statesorter.changed(Gtk.SorterChange.DIFFERENT);
+							}
 						});
 					r.notify["lq"].connect((s,p) => {
 							label.label = format_status((RadarPlot)s);
-							statesorter.changed(Gtk.SorterChange.DIFFERENT);
+							if( ((Gtk.ColumnViewSorter)cv.sorter).get_primary_sort_column() == cvc[RCols.STATUS]) {
+								statesorter.changed(Gtk.SorterChange.DIFFERENT);
+							}
 						});
 					r.notify["alert"].connect((s,p) => {label_alert((RadarPlot)s, label);});
 				});
-			cv.append_column(c0);
+			cv.append_column(cvc[RCols.STATUS]);
 
 			f0 = new Gtk.SignalListItemFactory();
-			c0 = new Gtk.ColumnViewColumn("Last", f0);
-			c0.expand = true;
+			cvc[RCols.LAST] = new Gtk.ColumnViewColumn("Last", f0);
+			cvc[RCols.LAST].expand = true;
 			var dtsorter = new Gtk.CustomSorter((a,b) => {
 					return (int)((RadarPlot)a).dt.difference(((RadarPlot)b).dt);
 				});
-			c0.set_sorter(dtsorter);
+			cvc[RCols.LAST].set_sorter(dtsorter);
 			f0.setup.connect((f,o) => {
 					Gtk.ListItem list_item = (Gtk.ListItem)o;
 					var label=new Gtk.Label("");
@@ -410,24 +438,27 @@ namespace Radar {
 					label.label = format_last(r);
 					r.notify["dt"].connect((s,p) => {
 							label.label = format_last((RadarPlot)s);
-							dtsorter.changed(Gtk.SorterChange.DIFFERENT);
+							if( ((Gtk.ColumnViewSorter)cv.sorter).get_primary_sort_column() == cvc[RCols.LAST]) {
+								dtsorter.changed(Gtk.SorterChange.DIFFERENT);
+							}
 						});
 					r.notify["alert"].connect((s,p) => {label_alert((RadarPlot)s, label);});
 				});
-			cv.append_column(c0);
+			cv.append_column(cvc[RCols.LAST]);
 
 			f0 = new Gtk.SignalListItemFactory();
-			c0 = new Gtk.ColumnViewColumn("Range", f0);
-			c0.expand = true;
+			cvc[RCols.RANGE] = new Gtk.ColumnViewColumn("Range", f0);
+			cvc[RCols.RANGE].expand = true;
 			expression = new Gtk.PropertyExpression(typeof(RadarPlot), null, "range");
 			var rngsorter = new Gtk.NumericSorter(expression);
-			c0.set_sorter(rngsorter);
+			cvc[RCols.RANGE].set_sorter(rngsorter);
 
 			f0.setup.connect((f,o) => {
 					Gtk.ListItem list_item = (Gtk.ListItem)o;
 					var label=new Gtk.Label("");
 					list_item.set_child(label);
 				});
+
 			f0.bind.connect((f,o) => {
 					Gtk.ListItem list_item =  (Gtk.ListItem)o;
 					RadarPlot r = list_item.get_item() as RadarPlot;
@@ -435,15 +466,17 @@ namespace Radar {
 					label.label = format_range(r);
 					r.notify["range"].connect((s,p) => {
 							label.label = format_range((RadarPlot)s);
-							rngsorter.changed(Gtk.SorterChange.DIFFERENT);
+							if(((Gtk.ColumnViewSorter)cv.sorter).get_primary_sort_column() == cvc[RCols.RANGE]) {
+								rngsorter.changed(Gtk.SorterChange.DIFFERENT);
+							}
 						});
 					r.notify["alert"].connect((s,p) => {label_alert((RadarPlot)s, label);});
 				});
-			cv.append_column(c0);
+			cv.append_column(cvc[RCols.RANGE]);
 
 			f0 = new Gtk.SignalListItemFactory();
-			c0 = new Gtk.ColumnViewColumn("Bearing", f0);
-			c0.expand = true;
+			cvc[RCols.BRG] = new Gtk.ColumnViewColumn("Bearing", f0);
+			cvc[RCols.BRG].expand = true;
 			f0.setup.connect((f,o) => {
 					Gtk.ListItem list_item = (Gtk.ListItem)o;
 					var label=new Gtk.Label("");
@@ -459,14 +492,14 @@ namespace Radar {
 						});
 					r.notify["alert"].connect((s,p) => {label_alert((RadarPlot)s, label);});
 				});
-			cv.append_column(c0);
+			cv.append_column(cvc[RCols.BRG]);
 
 			f0 = new Gtk.SignalListItemFactory();
-			c0 = new Gtk.ColumnViewColumn("Cat", f0);
-			c0.expand = true;
+			cvc[RCols.CAT] = new Gtk.ColumnViewColumn("Cat", f0);
+			cvc[RCols.CAT].expand = true;
 			expression = new Gtk.PropertyExpression(typeof(RadarPlot), null, "etype");
 			var etypesorter = new Gtk.NumericSorter(expression);
-			c0.set_sorter(etypesorter);
+			cvc[RCols.CAT].set_sorter(etypesorter);
 			f0.setup.connect((f,o) => {
 					Gtk.ListItem list_item = (Gtk.ListItem)o;
 					var label=new Gtk.Label("");
@@ -479,11 +512,13 @@ namespace Radar {
 					label.label = format_cat(r);
 					r.notify["etype"].connect((s,p) => {
 							label.label = format_cat((RadarPlot)s);
-							etypesorter.changed(Gtk.SorterChange.DIFFERENT);
+							if( ((Gtk.ColumnViewSorter)cv.sorter).get_primary_sort_column() == cvc[RCols.CAT]) {
+								etypesorter.changed(Gtk.SorterChange.DIFFERENT);
+							}
 						});
 					r.notify["alert"].connect((s,p) => {label_alert((RadarPlot)s, label);});
 				});
-			cv.append_column(c0);
+			cv.append_column(cvc[RCols.CAT]);
 
 			var clm = cv.get_columns();
 			//               * Nm  La  Lo  Al  Cse Spd Sts Lst Rng Brg Cat
