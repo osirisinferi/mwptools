@@ -221,6 +221,19 @@ namespace Frsky {
 			}
 			break;
 
+		case SportDev.FrID.AIR_SPEED_ID:
+			if(ser.is_main) {
+				r = (double)val;
+				r *= 0.51444444; // knots to m/s
+				uint32 aspd = (uint32)(r+0.5);
+				ser.td.aspeed.has_aspeed = true;
+				if (aspd != ser.td.aspeed.speed) {
+					ser.td.aspeed.speed = aspd;
+					Mwp.panelbox.update(Panel.View.WIND, 1);
+				}
+			}
+			break;
+
 		case SportDev.FrID.T2_ID: // GPS info
 		case SportDev.FrID.GNSS:
 			uint8 ifix = 0;

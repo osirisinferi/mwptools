@@ -428,6 +428,14 @@ namespace Mwp {
 					if (vres != 0) {
 						Mwp.panelbox.update(Panel.View.VOLTS, vres);
 					}
+
+					if(sf.airspeed !=0) {
+						ser.td.aspeed.has_aspeed = true;
+						if (sf.airspeed != ser.td.aspeed.speed) {
+							ser.td.aspeed.speed = sf.airspeed;
+							Mwp.panelbox.update(Panel.View.WIND, 1);
+						}
+					}
 				}
 				if(rssiup) {
 					if(ser.is_main) {

@@ -25,6 +25,7 @@ namespace CRSF {
 	const uint8 VARIO_ID = 0x07;
 	const uint8 BARO_ID = 0x09;
 	const uint8 BAT_ID = 0x08;
+	const uint8 AIRSPEED_ID = 0x0A;
 	const uint8 ATTI_ID = 0x1E;
 	const uint8 FM_ID = 0x21;
 	const uint8 DEV_ID = 0x29;
@@ -268,6 +269,17 @@ namespace CRSF {
 			if(ser.is_main) {
 				ptr= SEDE.deserialise_u16(ptr, out val16);  // Voltage ( mV * 100 )
 				d.vario = (int)__builtin_bswap16(val16);
+			}
+			break;
+		case CRSF.AIRSPEED_ID:
+			if(ser.is_main) {
+				SEDE.deserialise_u32(ptr, out val32); // hectometre/hr ffs!
+				uint32 aspd = ((uint32)__builtin_bswap32(val32) + 18)/36;
+				ser.td.aspeed.has_aspeed = true;
+				if (aspd != ser.td.aspeed.speed) {
+					ser.td.aspeed.speed = aspd;
+					Mwp.panelbox.update(Panel.View.WIND, 1);
+				}
 			}
 			break;
 		case CRSF.BARO_ID:
