@@ -44,7 +44,15 @@ The following items are provided.
 
 ### Wind Estimator (new / Gtk4)
 
+View depends on telemetry mode (log replay v. live telemetry feed).
+
+#### Wind Estimator
+
 ![dockwind](images/panel-vas.avif){: width="25%" }
+
+#### Airspeed
+
+![dockwind](images/mwp-airspeed.avif){: width="25%" }
 
 ## Side Bar Configuration
 
@@ -109,6 +117,6 @@ The available panel widgets are named as:
 | `flight` | "Flight View" Position / Velocity / Satellites etc, |
 | `volts` | Battery information |
 | `vario` | Vario indicator |
-|  `wind` | Wind Estimator (BBL replay only) |
+| `wind` | Wind Estimator (BBL replay only) and Airspeed (LTM / S-Port / MSP2 / CRSF) |
 
 No other legacy widgets have been migrated.
