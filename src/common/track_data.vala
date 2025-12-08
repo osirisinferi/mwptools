@@ -28,6 +28,8 @@ public enum TrackDataSet {
 	RSSI,
 	STATE,
 	WIND,
+	AIRSPEED,
+	ALL=0xffff
 }
 
 public struct GPSData {
@@ -139,6 +141,21 @@ public struct WindData {
 	}
 }
 
+public struct AirSpeed {
+	public bool has_aspeed;
+	public uint32 speed;   // m/s
+	public void annul() {
+		has_aspeed = false;
+		speed = 0;
+	}
+
+	public string to_string() {
+		var sb = new StringBuilder("AirSpeed: ");
+		sb.append_printf("ok: %s, speed: %u", this.has_aspeed.to_string(), this.speed);
+		return sb.str;
+	}
+}
+
 public struct  PowerData {
 	public float volts ; 	// volts
 	public int mah;			// mah
@@ -215,6 +232,7 @@ public struct TrackData {
 	public AttiData atti;
 	public StateData state;
 	public WindData wind;
+	public AirSpeed aspeed;
 	public Object r; // Telemetry private "raw" data
 
 	public void annul_all() {
@@ -229,11 +247,11 @@ public struct TrackData {
 		wind.annul();
 	}
 
-	public void to_log(TrackDataSet ts = 0xff) {
+	public void to_log(TrackDataSet ts = TrackDataSet.ALL) {
 		MWPLog.message(to_string(ts));
 	}
 
-	public string to_string(TrackDataSet ts = 0xff) {
+	public string to_string(TrackDataSet ts = TrackDataSet.ALL) {
 		var sb = new StringBuilder("Telem Data\n");
 		if (TrackDataSet.GPS in ts) {
 			sb.append("  ");
@@ -271,9 +289,18 @@ public struct TrackData {
 			sb.append_c('\n');
 		}
 		if (TrackDataSet.WIND in ts) {
-			sb.append("  ");
-			sb.append(wind.to_string());
-			sb.append_c('\n');
+			if (wind.has_wind) {
+				sb.append("  ");
+				sb.append(wind.to_string());
+				sb.append_c('\n');
+			}
+		}
+		if (TrackDataSet.AIRSPEED in ts) {
+			if (aspeed.has_aspeed) {
+				sb.append("  ");
+				sb.append(aspeed.to_string());
+				sb.append_c('\n');
+			}
 		}
 		if (TrackDataSet.POWER in ts) {
 			sb.append("  ");

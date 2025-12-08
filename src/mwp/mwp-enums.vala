@@ -52,6 +52,7 @@ namespace Mwp {
         hasTZ =       0x010704,
         hasRCDATA =   0x010800,
         hasV2STATUS = 0x010801,
+        hasAIRSPEED = 0x020000,
         hasJUMP =     0x020500,
         hasPOI =      0x020600,
         hasPHTIME =   0x020500,

@@ -141,6 +141,8 @@ namespace Msp {
         COMMON_SET_RADAR_POS = 0x100B,
         INAV_STATUS = 0x2000,
         ANALOG2 = 0x2002,
+
+		AIR_SPEED = 0x2009,
         INAV_MIXER = 0x2010,
 
         BLACKBOX_CONFIGv2 = 0x201A,

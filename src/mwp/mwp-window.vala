@@ -896,7 +896,7 @@ namespace Mwp {
 
 		private void do_trackdump() {
 			if(msp != null) {
-				msp.td.to_log(0xff);
+				msp.td.to_log(TrackDataSet.ALL);
 			}
 		}
 

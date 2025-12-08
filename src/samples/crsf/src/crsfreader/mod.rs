@@ -14,6 +14,7 @@ const ATTITODEG: f32 = 57.29578 / 10000.0;
 const GPS_ID: u8 = 0x02;
 const VARIO_ID: u8 = 0x07;
 const BAT_ID: u8 = 0x08;
+const AIRSPEED_ID: u8 = 0x0A;
 const LINKSTATS_ID: u8 = 0x14;
 const ATTI_ID: u8 = 0x1E;
 const FM_ID: u8 = 0x21;
@@ -174,7 +175,16 @@ impl CRSFReader {
 		    "VARIO decode error".to_string()
 		}
             }
-            BAT_ID => {
+            AIRSPEED_ID => {
+		if self.payload.len() == 2 {
+                    let aspeed = u16::from_be_bytes(self.payload[0..2].try_into().unwrap());
+		    let asp: f32 = aspeed as f32 / 36.0;
+                    format!("Airspeed {} m/s", asp)
+		} else {
+		    "AIRSPEED decode error".to_string()
+		}
+            }
+	    BAT_ID => {
 		if  self.payload.len() > 6 {
                     let mut v16 = u16::from_be_bytes(self.payload[0..2].try_into().unwrap());
                     let mut volts: f32 = 0.0;

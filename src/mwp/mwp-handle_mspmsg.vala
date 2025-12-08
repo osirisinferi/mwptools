@@ -268,6 +268,10 @@ namespace Mwp {
 					run_queue();
 				}
 				break;
+			case Msp.Cmds.AIR_SPEED:
+				clear_poller_item(Msp.Cmds.AIR_SPEED);
+				break;
+
 			default:
 				queue_cmd(msp_get_status,null,0);
 				run_queue();
@@ -1139,6 +1143,17 @@ namespace Mwp {
 			if(rssiup) {
 				ser.td.rssi.rssi = an.rssi;
 				Mwp.panelbox.update(Panel.View.RSSI, RSSI.Update.RSSI);
+			}
+			break;
+
+		case Msp.Cmds.AIR_SPEED:
+			uint32 asp;
+			ser.td.aspeed.has_aspeed = true;
+			SEDE.deserialise_u32(raw, out asp);
+			asp = (asp+50)/100;
+			if (asp != ser.td.aspeed.speed) {
+				ser.td.aspeed.speed = asp;
+				Mwp.panelbox.update(Panel.View.WIND, 1);
 			}
 			break;
 

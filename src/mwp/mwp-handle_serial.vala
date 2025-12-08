@@ -830,6 +830,11 @@ namespace Mwp {
         } else
             missing |= Msp.Sensors.BARO;
 
+        if(((sensor & Msp.Sensors.PITOT) == Msp.Sensors.PITOT) ) {
+			requests +=  Msp.Cmds.AIR_SPEED;
+			reqsize += 13;
+		}
+
 		if((vi.fc_vers >= FCVERS.hasAdsbList) && conf.msp2_adsb != 0) {
 			if((conf.msp2_adsb == 1) || // "on"
 			   (conf.msp2_adsb == 2 && have_mavlink && !msp.is_weak())) {
@@ -838,7 +843,7 @@ namespace Mwp {
 			}
 		}
 
-        if(missing != 0) {
+		if(missing != 0) {
 			string []nsensor={};
 			if((missing & Msp.Sensors.GPS) != 0)
 				nsensor += "GPS";

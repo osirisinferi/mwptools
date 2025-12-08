@@ -33,6 +33,13 @@ namespace WindEstimate {
 		private unowned Gtk.Label wdirnl;
 		[GtkChild]
 		private unowned Gtk.Label wspdl;
+		[GtkChild]
+		private unowned Gtk.Label lvas;
+		[GtkChild]
+		private unowned Gtk.Label lwdirn;
+		[GtkChild]
+		private unowned Gtk.Label lwspd;
+
 		private Gtk.Picture ico;
 		private Gdk.Pixbuf pix;
 
@@ -56,36 +63,54 @@ namespace WindEstimate {
 			 update(Update.ANY);
 		}
 
+		private void set_mode(bool iswind) {
+			ico.visible = iswind;
+			wspdl.visible = iswind;
+			lwspd.visible = iswind;
+			lwdirn.visible = iswind;
+			wdirnl.visible = iswind;
+			if (iswind) {
+				lvas.label = "<span size=\"150%\">VAS</span>";
+			} else {
+				lvas.label = "<span size=\"150%\">AirSpeed</span>";
+			}
+		}
+
 		public void update(Update what) {
-
 			TrackData t = Mwp.msp.td;
+			if(t.aspeed.has_aspeed && !t.wind.has_wind) {
+				set_mode(false);
+				var su = Units.speed_units();
+				vasl.label = "<span size='250%%'>%3u</span><span size='x-small'>%s</span>".printf(t.aspeed.speed, su);
+			} else {
+				set_mode(true);
+				double w_x = (double)t.wind.w_x;
+				double w_y = (double)t.wind.w_y;
+				var w_dirn = Math.atan2(w_y, w_x) * (180.0 / Math.PI);
+				if (w_dirn < 0) {
+					w_dirn += 360;
+				}
+				var ndir = (int) ((w_dirn + 22.5) % 360) / 45;
+				var w_ms = Math.sqrt(w_x*w_x + w_y*w_y) / 100.0;
+				var w_angle = (w_dirn + 180) % 360;
+				var w_diff = t.gps.cog - w_angle;
+				if (w_diff < 0) {
+					w_diff += 360;
+				}
+				var vas = t.gps.gspeed - w_ms * Math.cos(w_diff*Math.PI/180.0);
+				if((Mwp.DebugFlags.ADHOC in Mwp.debug_flags)) {
+					MWPLog.message(":DBG: Vas %.1f (%.1fm/s %.0f°)\n", vas, w_ms, w_dirn);
+				}
 
-			double w_x = (double)t.wind.w_x;
-			double w_y = (double)t.wind.w_y;
-			var w_dirn = Math.atan2(w_y, w_x) * (180.0 / Math.PI);
-			if (w_dirn < 0) {
-				w_dirn += 360;
-			}
-			var ndir = (int) ((w_dirn + 22.5) % 360) / 45;
-			var w_ms = Math.sqrt(w_x*w_x + w_y*w_y) / 100.0;
-			var w_angle = (w_dirn + 180) % 360;
-			var w_diff = t.gps.cog - w_angle;
-			if (w_diff < 0) {
-				w_diff += 360;
-			}
-			var vas = t.gps.gspeed - w_ms * Math.cos(w_diff*Math.PI/180.0);
-			if((Mwp.DebugFlags.ADHOC in Mwp.debug_flags)) {
-				MWPLog.message(":DBG: Vas %.1f (%.1fm/s %.0f°)\n", vas, w_ms, w_dirn);
-			}
+				var sp = Units.speed(vas);
+				var su = Units.speed_units();
 
-			var sp = Units.speed(vas);
-			var su = Units.speed_units();
-
-			vasl.label = "<span size='150%%'>%5.1f</span><span size='x-small'>%s</span>".printf(sp, su);
-			wdirnl.label = "<span size='150%%'> %03d°%s</span>".printf((int)w_dirn, dirs[ndir]);
-			sp = Units.speed(w_ms);
-			wspdl.label = "<span size='150%%'>%5.1f</span><span size='x-small'>%s</span>".printf(sp, su);
-			rotate(w_dirn);
+				vasl.label = "<span size='150%%'>%5.1f</span><span size='x-small'>%s</span>".printf(sp, su);
+				wdirnl.label = "<span size='150%%'> %03d°%s</span>".printf((int)w_dirn, dirs[ndir]);
+				sp = Units.speed(w_ms);
+				wspdl.label = "<span size='150%%'>%5.1f</span><span size='x-small'>%s</span>".printf(sp, su);
+				rotate(w_dirn);
+			}
 		}
 
 		public void rotate(double deg) {
