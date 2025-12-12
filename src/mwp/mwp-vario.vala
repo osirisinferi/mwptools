@@ -24,7 +24,7 @@ namespace Vario {
 	}
 
 	public class View : Gtk.Box {
-		private Gtk.Image vimage;
+		private Gtk.Picture vimage;
 		private Gtk.Label vlabel;
 		private Gdk.Texture up;
 		private Gdk.Texture down;
@@ -51,9 +51,7 @@ namespace Vario {
 			} catch (Error e) {
 				MWPLog.message("** Texture %s %s\n", fn, e.message);
 			}
-			vimage = new Gtk.Image();
-			vimage.hexpand = true;
-			vimage.vexpand = true;
+			vimage = new Gtk.Picture();
 
 			vlabel  = new Gtk.Label("Vario");
 			vlabel.hexpand = true;
@@ -80,7 +78,9 @@ namespace Vario {
 				t = none;
 			}
 			if (t != lastt) {
-				vimage.set_from_paintable(t);
+				vimage.set_paintable(t);
+				vimage.hexpand = true;
+				vimage.vexpand = true;
 				lastt = t;
 			}
 			/*

@@ -48,6 +48,7 @@ namespace Mwp  {
 		Mwp.panelbox.update(Panel.View.RSSI, 0xff);
 		Mwp.panelbox.update(Panel.View.VOLTS, 0xff);
 		Mwp.panelbox.update(Panel.View.VARIO, 0xff);
+		Mwp.panelbox.update(Panel.View.WIND, 0xff);
 	}
 }
 

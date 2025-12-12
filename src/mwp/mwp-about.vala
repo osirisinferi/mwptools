@@ -18,7 +18,7 @@
  */
 
 namespace About {
-	const string CODE_NAME="Hop-tu-Naa is now past";
+	const string CODE_NAME="Kegeesh Ommidjagh";
 	public void show_about () {
 		string[] developers = { "Jonathan Hudson" };
 		var release_notes = "<p>For release info, please see : https://codeberg.org/stronnag/mwptools/releases</p>";

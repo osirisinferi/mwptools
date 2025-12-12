@@ -79,6 +79,7 @@ public class SQLSlider : Gtk.Window {
 		voffset = 0;
 		cursig = 0;
 		Mwp.craft.remove_all();
+		Mwp.clear_sidebar(Mwp.msp);
 		sp = new SQLPlayer();
 		sp.opendb(fn);
 

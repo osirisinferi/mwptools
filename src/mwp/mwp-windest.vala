@@ -42,6 +42,8 @@ namespace WindEstimate {
 
 		private Gtk.Picture ico;
 		private Gdk.Pixbuf pix;
+		private bool astate;
+
 
 		public View() {
 			 try {
@@ -52,6 +54,7 @@ namespace WindEstimate {
 				 error(e.message);
 			 }
 
+			 astate = false;
 			 ico.can_shrink = false;
 			 ico.content_fit = Gtk.ContentFit.COVER;
 			 ico.hexpand = true;
@@ -78,12 +81,14 @@ namespace WindEstimate {
 
 		public void update(Update what) {
 			TrackData t = Mwp.msp.td;
-			if(t.aspeed.has_aspeed && !t.wind.has_wind) {
-				set_mode(false);
+			if (t.aspeed.has_aspeed != astate) {
+				astate = t.aspeed.has_aspeed;
+				set_mode(!astate);
+			}
+			if(t.aspeed.has_aspeed) {
 				var su = Units.speed_units();
 				vasl.label = "<span size='250%%'>%3u</span><span size='x-small'>%s</span>".printf(t.aspeed.speed, su);
 			} else {
-				set_mode(true);
 				double w_x = (double)t.wind.w_x;
 				double w_y = (double)t.wind.w_y;
 				var w_dirn = Math.atan2(w_y, w_x) * (180.0 / Math.PI);
