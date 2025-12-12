@@ -714,12 +714,23 @@ public class SQLPlayer : Object {
 				Mwp.panelbox.update(Panel.View.DIRN, Direction.Update.YAW);
 			}
 		}
-		if(upd == DrawMode.FORCE || ((fvh || fvg) && ((int16)t.windx != Mwp.msp.td.wind.w_x || (int16)t.windy != Mwp.msp.td.wind.w_y))) {
-			Mwp.msp.td.wind.has_wind = true;
-			Mwp.msp.td.wind.w_x = (int16)t.windx;
-			Mwp.msp.td.wind.w_y = (int16)t.windy;
-			if (upd != DrawMode.OFF) {
-				Mwp.panelbox.update(Panel.View.WIND, WindEstimate.Update.ANY);
+
+		if(t.airspeed > 0) {
+			if(upd == DrawMode.FORCE || t.airspeed != Mwp.msp.td.aspeed.speed) {
+				Mwp.msp.td.aspeed.has_aspeed = true;
+				Mwp.msp.td.aspeed.speed = t.airspeed;
+				if (upd != DrawMode.OFF) {
+					Mwp.panelbox.update(Panel.View.WIND, WindEstimate.Update.ANY);
+				}
+			}
+		} else {
+			if(upd == DrawMode.FORCE || ((fvh || fvg) && ((int16)t.windx != Mwp.msp.td.wind.w_x || (int16)t.windy != Mwp.msp.td.wind.w_y))) {
+				Mwp.msp.td.wind.has_wind = true;
+				Mwp.msp.td.wind.w_x = (int16)t.windx;
+				Mwp.msp.td.wind.w_y = (int16)t.windy;
+				if (upd != DrawMode.OFF) {
+					Mwp.panelbox.update(Panel.View.WIND, WindEstimate.Update.ANY);
+				}
 			}
 		}
 

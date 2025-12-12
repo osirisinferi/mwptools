@@ -67,6 +67,7 @@ namespace SQL {
 		int windz;
 		int energy;
 		double whacc;
+		uint32 airspeed;
 	}
 
 	public class Db {
@@ -74,8 +75,12 @@ namespace SQL {
 
 		const string bbquery = "SELECT min(lat),min(lon),max(lat),max(lon) FROM logs WHERE id = $1;";
 		const string mtquery = "SELECT * from meta WHERE id = $1;";
-		const string flquery = "SELECT id,idx,stamp,lat,lon,alt,galt,spd,amps,volts,hlat,hlon,vrange,cse,cog,bearing,roll,pitch,hdop,ail,ele,rud,thr,fix,numsat,fmode,rssi,status,activewp,navmode,hwfail,windx,windy,windz,energy,whacc from logs WHERE id = $1 and idx=$2;";
-		const string logquery = "SELECT id,idx,stamp,lat,lon,alt,galt,spd,amps,volts,hlat,hlon,vrange,cse,cog,bearing,roll,pitch,hdop,ail,ele,rud,thr,fix,numsat,fmode,rssi,status,activewp,navmode,hwfail,windx,windy,windz,energy,whacc from logs WHERE id = $1;";
+		const string flquery =  "SELECT * from logs WHERE id = $1 and idx=$2;";
+		const string logquery = "SELECT * from logs WHERE id = $1;";
+
+
+		// id,idx,stamp,lat,lon,alt,galt,spd,amps,volts,hlat,hlon,vrange,cse,cog,bearing,roll,pitch,hdop,ail,ele,rud,thr,fix,numsat,fmode,rssi,status,activewp,navmode,hwfail,windx,windy,windz,energy,whacc
+		// id,idx,stamp,lat,lon,alt,galt,spd,amps,volts,hlat,hlon,vrange,cse,cog,bearing,roll,pitch,hdop,ail,ele,rud,thr,fix,numsat,fmode,rssi,status,activewp,navmode,hwfail,windx,windy,windz,energy,whacc
 
 		~Db() {
 			MWPLog.message("Closing SQLite db\n");
@@ -216,6 +221,126 @@ namespace SQL {
 			return nr;
 		}
 
+		private void parse_log_entry (ref TrackEntry t, ref Sqlite.Statement stmt) {
+			var ns = stmt.column_count();
+			for (int i = 0; i < ns; i++) {
+				switch (stmt.column_name(i)) {
+				case "id":
+					t.id = stmt.column_int(i);
+					break;
+				case "idx":
+					t.idx = stmt.column_int(i);
+					break;
+				case "stamp":
+					t.stamp = stmt.column_int64(i);
+					break;
+				case "lat":
+					t.lat = stmt.column_double(i);
+					break;
+				case "lon":
+					t.lon = stmt.column_double(i);
+					break;
+				case "alt":
+					t.alt = stmt.column_int(i);
+					break;
+				case "galt":
+					t.galt = stmt.column_int(i);
+					break;
+				case "spd":
+					t.spd =  stmt.column_double(i);
+					break;
+				case "amps":
+					t.amps = stmt.column_double(i);
+					break;
+				case "volts":
+					t.volts = stmt.column_double(i);
+					break;
+				case "hlat":
+					t.hlat = stmt.column_double(i);
+					break;
+				case "hlon":
+					t.hlon = stmt.column_double(i);
+					break;
+				case "vrange":
+					t.vrange =  stmt.column_double(i);
+					break;
+				case "cse":
+					t.cse = stmt.column_int(i);
+					break;
+				case "cog":
+					t.cog = stmt.column_int(i);
+					break;
+				case "bearing":
+					t.bearing = stmt.column_int(i);
+					break;
+				case "roll":
+					t.roll = stmt.column_int(i);
+					break;
+				case "pitch":
+					t.pitch = stmt.column_int(i);
+					break;
+				case "hdop":
+					t.hdop = stmt.column_int(i);
+					break;
+				case "ail":
+					t.ail = stmt.column_int(i);
+					break;
+				case "ele":
+					t.ele = stmt.column_int(i);
+					break;
+				case "rud":
+					t.rud = stmt.column_int(i);
+					break;
+				case "thr":
+					t.thr = stmt.column_int(i);
+					break;
+				case "fix":
+					t.fix = stmt.column_int(i);
+					break;
+				case "numsat":
+					t.numsat = stmt.column_int(i);
+					break;
+				case "fmode":
+					t.fmode = stmt.column_int(i);
+					break;
+				case "rssi":
+					t.rssi  = stmt.column_int(i);
+					break;
+				case "status":
+					t.status = stmt.column_int(i);
+					break;
+				case "activewp":
+					t.activewp = stmt.column_int(i);
+					break;
+				case "navmode":
+					t.navmode = stmt.column_int(i);
+					break;
+				case "hwfail":
+					t.hwfail = stmt.column_int(i);
+					break;
+				case "windx":
+					t.windx = stmt.column_int(i);
+					break;
+				case "windy":
+					t.windy = stmt.column_int(i);
+					break;
+				case "windz":
+					t.windz = stmt.column_int(i);
+					break;
+				case "energy":
+					t.energy = stmt.column_int(i);
+					break;
+				case "whAcc":
+					t.whacc = stmt.column_double(i);
+					break;
+				case "airspeed":
+					t.airspeed = stmt.column_int(i);
+					t.airspeed = (t.airspeed +50)/100;
+					break;
+				}
+			}
+		}
+
 		public int get_log(int idx, ref TrackEntry[] tks) {
 			Sqlite.Statement logstmt;
 			int n = 0;
@@ -223,48 +348,12 @@ namespace SQL {
 			if (rc == Sqlite.OK) {
 				logstmt.bind_int (1, idx);
 				while (logstmt.step () == Sqlite.ROW) {
-					tks[n].id = logstmt.column_int(0);
-					tks[n].idx = logstmt.column_int(1);
-					tks[n].stamp = logstmt.column_int64(2);
-					tks[n].lat = logstmt.column_double(3);
-					tks[n].lon = logstmt.column_double(4);
-					tks[n].alt = logstmt.column_int(5);
-					tks[n].galt = logstmt.column_int(6);
-					tks[n].spd =  logstmt.column_double(7);
-					tks[n].amps = logstmt.column_double(8);
-					tks[n].volts = logstmt.column_double(9);
-					tks[n].hlat = logstmt.column_double(10);
-					tks[n].hlon = logstmt.column_double(11);
-					tks[n].vrange =  logstmt.column_double(12);
-					tks[n].cse = logstmt.column_int(13);
-					tks[n].cog = logstmt.column_int(14);
-					tks[n].bearing = logstmt.column_int(15);
-					tks[n].roll = logstmt.column_int(16);
-					tks[n].pitch = logstmt.column_int(17);
-					tks[n].hdop = logstmt.column_int(18);
-					tks[n].ail = logstmt.column_int(19);
-					tks[n].ele = logstmt.column_int(20);
-					tks[n].rud = logstmt.column_int(21);
-					tks[n].thr = logstmt.column_int(22);
-					tks[n].fix = logstmt.column_int(23);
-					tks[n].numsat = logstmt.column_int(24);
-					tks[n].fmode = logstmt.column_int(25);
-					tks[n].rssi  = logstmt.column_int(26);
-					tks[n].status = logstmt.column_int(27);
-					tks[n].activewp = logstmt.column_int(28);
-					tks[n].navmode = logstmt.column_int(29);
-					tks[n].hwfail = logstmt.column_int(30);
-					tks[n].windx = logstmt.column_int(31);
-					tks[n].windy = logstmt.column_int(32);
-					tks[n].windz = logstmt.column_int(33);
-					tks[n].energy = logstmt.column_int(34);
-					tks[n].whacc = logstmt.column_double(35);
+					parse_log_entry(ref tks[n], ref logstmt);
 					n++;
 				}
 			}
 			return n;
 		}
-
 
 		public bool get_log_entry(int idx, int nidx, out TrackEntry t) {
 			t = {};
@@ -275,43 +364,8 @@ namespace SQL {
 				flstmt.bind_int (1, idx);
 				flstmt.bind_int (2, nidx);
 				while (flstmt.step () == Sqlite.ROW) {
+					parse_log_entry(ref t, ref flstmt);
 					n++;
-					t.id = flstmt.column_int(0);
-					t.idx = flstmt.column_int(1);
-					t.stamp = flstmt.column_int64(2);
-					t.lat = flstmt.column_double(3);
-					t.lon = flstmt.column_double(4);
-					t.alt = flstmt.column_int(5);
-					t.galt = flstmt.column_int(6);
-					t.spd =  flstmt.column_double(7);
-					t.amps = flstmt.column_double(8);
-					t.volts = flstmt.column_double(9);
-					t.hlat = flstmt.column_double(10);
-					t.hlon = flstmt.column_double(11);
-					t.vrange =  flstmt.column_double(12);
-					t.cse = flstmt.column_int(13);
-					t.cog = flstmt.column_int(14);
-					t.bearing = flstmt.column_int(15);
-					t.roll = flstmt.column_int(16);
-					t.pitch = flstmt.column_int(17);
-					t.hdop = flstmt.column_int(18);
-					t.ail = flstmt.column_int(19);
-					t.ele = flstmt.column_int(20);
-					t.rud = flstmt.column_int(21);
-					t.thr = flstmt.column_int(22);
-					t.fix = flstmt.column_int(23);
-					t.numsat = flstmt.column_int(24);
-					t.fmode = flstmt.column_int(25);
-					t.rssi  = flstmt.column_int(26);
-					t.status = flstmt.column_int(27);
-					t.activewp = flstmt.column_int(28);
-					t.navmode = flstmt.column_int(29);
-					t.hwfail = flstmt.column_int(30);
-					t.windx = flstmt.column_int(31);
-					t.windy = flstmt.column_int(32);
-					t.windz = flstmt.column_int(33);
-					t.energy = flstmt.column_int(34);
-					t.whacc = flstmt.column_double(35);
 				}
 			}
 			return (n==1);
