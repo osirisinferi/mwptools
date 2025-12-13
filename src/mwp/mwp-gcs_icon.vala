@@ -93,12 +93,14 @@ namespace GCS {
                     });
 			}
 
-			icon.drag_motion.connect((dx,dy) => {
-					double lat = icon.get_latitude();
-					double lon = icon.get_longitude();
-					var res = MvCircle.check();
-					if(res == MvCircle.Source.GCS) {
-						MvCircle.draw(lat, lon);
+			icon.drag_motion.connect((dx,dy,t) => {
+					if (!(t && Mwp.conf.touch_drag_disconnected)) {
+						check_rangec();
+					}
+				});
+			icon.drag_end.connect((t) => {
+					if ((t && Mwp.conf.touch_drag_disconnected)) {
+						check_rangec();
 					}
 				});
 
@@ -110,12 +112,18 @@ namespace GCS {
         }
     }
 
-	public void set_location(double lat, double lon) {
-		icon.set_location(lat, lon);
+	private void check_rangec() {
+		double lat = icon.latitude;
+		double lon = icon.longitude;
 		var res = MvCircle.check();
 		if(res == MvCircle.Source.GCS) {
 			MvCircle.draw(lat, lon);
 		}
+	}
+
+	public void set_location(double lat, double lon) {
+		icon.set_location(lat, lon);
+		check_rangec();
 	}
 
 	public void default_location(double lat, double lon) {
@@ -134,12 +142,7 @@ namespace GCS {
 	}
 
 	public void show() {
-		double lat = icon.latitude;
-		double lon = icon.longitude;
-		var res = MvCircle.check();
-		if(res == MvCircle.Source.GCS) {
-			MvCircle.draw(lat, lon);
-		}
+		check_rangec();
 	}
 
 	public void hide() {

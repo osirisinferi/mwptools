@@ -82,20 +82,37 @@ namespace HomePoint {
 			hp.set_draggable(true);
 
 			Gis.hm_layer.add_marker(hp);
-			hp.drag_motion.connect((la, lo) => {
-					set_htt(la, lo);
+			hp.drag_motion.connect((la, lo, t) => {
+					if (!(t && Mwp.conf.touch_drag_disconnected)) {
+						set_htt();
+						check_rangec();
+					}
 				});
+
+			hp.drag_end.connect((t) => {
+					if ((t && Mwp.conf.touch_drag_disconnected)) {
+						set_htt();
+						check_rangec();
+					}
+				});
+
 		}
 		hp.visible=true;
 		hp.set_location (lat, lon);
-		set_htt(lat, lon);
+		check_rangec();
+		set_htt();
 	}
 
-	private void set_htt(double la, double lo) {
+	private void check_rangec() {
 		var res = MvCircle.check();
 		if(res == MvCircle.Source.HOME) {
-			MvCircle.draw(la, lo);
+			MvCircle.draw(hp.latitude, hp.longitude);
 		}
+	}
+
+	private void set_htt() {
+		double la = hp.latitude;
+		double lo = hp.longitude;
 		var htt = PosFormat.pos(la, lo, Mwp.conf.dms, true);
 		hp.set_tooltip_text("Home\n%s".printf(htt));
 	}
