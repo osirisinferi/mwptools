@@ -382,6 +382,10 @@ namespace Logger {
 			builder.add_int_value(Mwp.msp.td.gps.nsats);
 			builder.set_member_name ("hdop");
 			builder.add_double_value(Mwp.msp.td.gps.hdop);
+			if(Mwp.msp.td.aspeed.has_aspeed) {
+				builder.set_member_name ("airspeed");
+				builder.add_double_value(Mwp.msp.td.aspeed.speed);
+			}
 			builder.end_object ();
 			Json.Node root = builder.get_root ();
 			gen.set_root (root);
