@@ -85,7 +85,7 @@ namespace FlightBox {
 				set_heading(Mwp.msp.td.atti.yaw);
             }
 
-			if(Update.ALT in what) {
+			if(Update.ALT|Update.AGL in what) {
 				Logger.altitude();
 			}
 			if(Update.RANGE|Update.BEARING in what) {
