@@ -143,15 +143,15 @@ public struct WindData {
 
 public struct AirSpeed {
 	public bool has_aspeed;
-	public uint32 speed;   // m/s
+	public float speed;   // m/s
 	public void annul() {
 		has_aspeed = false;
-		speed = 0;
+		speed = 0.0f;
 	}
 
 	public string to_string() {
 		var sb = new StringBuilder("AirSpeed: ");
-		sb.append_printf("ok: %s, speed: %u", this.has_aspeed.to_string(), this.speed);
+		sb.append_printf("ok: %s, speed: %.1fm/s", this.has_aspeed.to_string(), this.speed);
 		return sb.str;
 	}
 }

@@ -44,7 +44,7 @@ The following items are provided.
 
 ### Wind Estimator (new / Gtk4)
 
-View depends on telemetry mode (log replay v. live telemetry feed).
+View depends on telemetry mode (log replay v. live telemetry feed) and data availability.
 
 #### Wind Estimator
 

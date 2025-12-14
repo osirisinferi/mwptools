@@ -67,7 +67,7 @@ namespace SQL {
 		int windz;
 		int energy;
 		double whacc;
-		uint32 airspeed;
+		float airspeed;
 	}
 
 	public class Db {
@@ -334,8 +334,7 @@ namespace SQL {
 					t.whacc = stmt.column_double(i);
 					break;
 				case "airspeed":
-					t.airspeed = stmt.column_int(i);
-					t.airspeed = (t.airspeed +50)/100;
+					t.airspeed = (float)stmt.column_double(i);
 					break;
 				}
 			}

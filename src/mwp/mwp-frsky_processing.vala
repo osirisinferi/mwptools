@@ -225,9 +225,9 @@ namespace Frsky {
 			if(ser.is_main) {
 				r = (double)val;
 				r *= 0.51444444; // knots to m/s
-				uint32 aspd = (uint32)(r+0.5);
+				float aspd = (float)r;
 				ser.td.aspeed.has_aspeed = true;
-				if (aspd != ser.td.aspeed.speed) {
+				if (Math.fabs(aspd  - ser.td.aspeed.speed) > 1.0) {
 					ser.td.aspeed.speed = aspd;
 					Mwp.panelbox.update(Panel.View.WIND, 1);
 				}

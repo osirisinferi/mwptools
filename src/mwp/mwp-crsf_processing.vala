@@ -274,9 +274,9 @@ namespace CRSF {
 		case CRSF.AIRSPEED_ID:
 			if(ser.is_main) {
 				SEDE.deserialise_u32(ptr, out val32); // hectometre/hr ffs!
-				uint32 aspd = ((uint32)__builtin_bswap32(val32) + 18)/36;
+				float aspd = ((uint32)__builtin_bswap32(val32))/36.0f;
 				ser.td.aspeed.has_aspeed = true;
-				if (aspd != ser.td.aspeed.speed) {
+				if (Math.fabs(aspd - ser.td.aspeed.speed) > 1.0) {
 					ser.td.aspeed.speed = aspd;
 					Mwp.panelbox.update(Panel.View.WIND, 1);
 				}

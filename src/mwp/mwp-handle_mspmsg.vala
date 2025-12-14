@@ -1150,9 +1150,9 @@ namespace Mwp {
 			uint32 asp;
 			ser.td.aspeed.has_aspeed = true;
 			SEDE.deserialise_u32(raw, out asp);
-			asp = (asp+50)/100;
-			if (asp != ser.td.aspeed.speed) {
-				ser.td.aspeed.speed = asp;
+			float fasp = asp/100.0f;
+			if (Math.fabs(fasp -ser.td.aspeed.speed) > 1.0) {
+				ser.td.aspeed.speed = fasp;
 				Mwp.panelbox.update(Panel.View.WIND, 1);
 			}
 			break;

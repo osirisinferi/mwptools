@@ -716,7 +716,7 @@ public class SQLPlayer : Object {
 		}
 
 		if(t.airspeed > 0) {
-			if(upd == DrawMode.FORCE || t.airspeed != Mwp.msp.td.aspeed.speed) {
+			if(upd == DrawMode.FORCE || (Math.fabs(t.airspeed - Mwp.msp.td.aspeed.speed) > 0.1)) {
 				Mwp.msp.td.aspeed.has_aspeed = true;
 				Mwp.msp.td.aspeed.speed = t.airspeed;
 				if (upd != DrawMode.OFF) {

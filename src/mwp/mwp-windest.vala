@@ -87,7 +87,9 @@ namespace WindEstimate {
 			}
 			if(t.aspeed.has_aspeed) {
 				var su = Units.speed_units();
-				vasl.label = "<span size='250%%'>%3u</span><span size='x-small'>%s</span>".printf(t.aspeed.speed, su);
+				var sp = Units.speed(t.aspeed.speed);
+
+				vasl.label = "<span size='250%%'>%4.0f</span><span size='x-small'>%s</span>".printf(sp, su);
 			} else {
 				double w_x = (double)t.wind.w_x;
 				double w_y = (double)t.wind.w_y;
@@ -110,10 +112,10 @@ namespace WindEstimate {
 				var sp = Units.speed(vas);
 				var su = Units.speed_units();
 
-				vasl.label = "<span size='150%%'>%5.1f</span><span size='x-small'>%s</span>".printf(sp, su);
+				vasl.label = "<span size='150%%'>%4.0f</span><span size='x-small'>%s</span>".printf(sp, su);
 				wdirnl.label = "<span size='150%%'> %03d°%s</span>".printf((int)w_dirn, dirs[ndir]);
 				sp = Units.speed(w_ms);
-				wspdl.label = "<span size='150%%'>%5.1f</span><span size='x-small'>%s</span>".printf(sp, su);
+				wspdl.label = "<span size='150%%'>%4.0f</span><span size='x-small'>%s</span>".printf(sp, su);
 				rotate(w_dirn);
 			}
 		}

@@ -431,8 +431,9 @@ namespace Mwp {
 
 					if(sf.airspeed !=0) {
 						ser.td.aspeed.has_aspeed = true;
-						if (sf.airspeed != ser.td.aspeed.speed) {
-							ser.td.aspeed.speed = sf.airspeed;
+						float fasp = (float)sf.airspeed;
+						if (Math.fabs(fasp - ser.td.aspeed.speed) > 1.0) {
+							ser.td.aspeed.speed = fasp;
 							Mwp.panelbox.update(Panel.View.WIND, 1);
 						}
 					}
