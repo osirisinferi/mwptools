@@ -300,6 +300,13 @@ namespace Mwp {
 				ser.td.gps.gspeed = m.groundspeed;
 				ser.td.atti.yaw = mhead;
 				ser.td.alt.alt = (m.alt * 100);
+				if (m.airspeed > 0) {
+					ser.td.aspeed.has_aspeed = true;
+					if (Math.fabs(m.airspeed - ser.td.aspeed.speed) > 1.0) {
+						ser.td.aspeed.speed = m.airspeed;
+						Mwp.panelbox.update(Panel.View.WIND, 1);
+					}
+				}
 				//(int16)(m.climb*10)}; // FIXME vario
 			}
 			break;
