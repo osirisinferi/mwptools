@@ -148,6 +148,7 @@ namespace Mwpset {
 						return true;
 					}
 				});
+			search_bar.search_mode_enabled = true;
 		}
 
 		private async bool checker() {
