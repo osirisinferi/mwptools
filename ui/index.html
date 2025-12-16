@@ -2049,19 +2049,7 @@
 </tr>
 <tr>
 <td>Interactive Flightlog player</td>
-<td>Replays a <a href="https://codeberg.org/stronnag/flightlog2kml">flightlog2kml</a> supported log format in an interactive player</td>
-</tr>
-<tr>
-<td>Legacy replayers &gt; Replay blackbox log</td>
-<td>Replays a Blackbox log file</td>
-</tr>
-<tr>
-<td>Legacy replayers &gt; Replay OTX et al</td>
-<td>Replays an OpenTX / EdgeTX CSV log file. (Also BulletGCSS and Ardupilot logs where available)</td>
-</tr>
-<tr>
-<td>Replay mwp log</td>
-<td>Replay a mwp (JSON) log file</td>
+<td>Replays a <a href="https://codeberg.org/stronnag/flightlog2kml">flightlog2kml</a> supported log (Blackbox, ETX/OTX, <a href="https://codeberg.org/stronnag/mwptools">mwp</a> JSON, BulletGCSS and Aurduplot <code>bin</code> (inter-alia) format in an interactive player</td>
 </tr>
 <tr>
 <td>Replay mwp RAW log</td>
@@ -2178,12 +2166,12 @@
 <td>Displays FC GPS status (rate, packets, errors, timeouts, HDOP/EPV/EPH)</td>
 </tr>
 <tr>
-<td>Radar View</td>
-<td>Displays the <a href="../mwp-Radar-View/">Radar (inav radar / ADS-B) view</a></td>
+<td>ADSB/Radar Vehicle List</td>
+<td>Displays the <a href="../mwp-Radar-View/">ADSB / Radar (inav radar etc.) tote</a></td>
 </tr>
 <tr>
-<td>Radar Devices</td>
-<td>Configure the <a href="../mwp-Radar-View/">Radar (inav radar / ADS-B) devices</a></td>
+<td>ADSB/Radar Sources</td>
+<td>Display / Edit / Configure <a href="../mwp-Radar-View/">ADSB / Radar (inav radar etc.) sources</a></td>
 </tr>
 <tr>
 <td>Telemetry Tracker</td>
@@ -2231,7 +2219,7 @@
 </tbody>
 </table>
 <h2 id="map-and-mission-settings-2">Map and Mission Settings (2)<a class="headerlink" href="#map-and-mission-settings-2" title="Permanent link">#</a></h2>
-<p>A number of different map products are available. <a href="https://codeberg.org/stronnag/mwptools">mwp</a> offers the mapping library (<code>libshumate</code>) defaults, MapBox, Esri Clarity, Esri World Imagery. (deprecated Bing Map), and <a href="../mwp-Configuration/#additional-map-sources-sourcesjson">user defined options</a>, for example <a href="../Black-Ops/">anonymous maps</a>.</p>
+<p>A number of different map products are available. <a href="https://codeberg.org/stronnag/mwptools">mwp</a> offers the mapping library (<code>libshumate</code>) defaults, MapBox, Esri Clarity, Esri World Imagery, (deprecated) Bing Maps, and <a href="../mwp-Configuration/#additional-map-sources-sourcesjson">user defined options</a>, for example <a href="../Black-Ops/">anonymous maps</a>.</p>
 <p>These map products have different maximum zoom levels, (typically between 18-20), and in at least one case, are not globally consistent (Esi World Imagery has imagery tiles at zoom 19 in populated areas but returns a "no data" tile at zoom 19 in less populated areas). mwp cannot 'fix' this.</p>
 <p>Note that Bing Maps is deprecated by Microsoft, and MapBox will only be offered if the user has supplied a MapBox API key. The Bing option will be removed some time after the service is ended (though cached data should still work).</p>
 <p>The zoom level may be selected from the control here, or by zooming the map with the mouse wheel.</p>
