@@ -37,10 +37,7 @@ The following tables summarise the available menu options. Where usage is not ob
 | Upload Mission to FC > Upload All Missions   | [Uploads all mission segments](inav-4.0-multi-missions.md#upload-download-menu-options) to the flight controller                                                              |
 | Restore Mission from EEPROM                  | Restores the EEPROM stored mission from the flight controller                                                                                                                 |
 | Save Mission to EEPROM                       | Saves the current mission segment(s) to the flight controller. The current active mission segment (in a multi-mission) is set as the active mission in the FC                 |
-| Interactive Flightlog player                 | Replays a [flightlog2kml](https://codeberg.org/stronnag/flightlog2kml) supported log format in an interactive player                                                                  |
-| Legacy replayers > Replay blackbox log       | Replays a Blackbox log file                                                                                                                                                   |
-| Legacy replayers > Replay OTX et al          | Replays an OpenTX / EdgeTX CSV log file. (Also BulletGCSS and Ardupilot logs where available)                                                                                 |
-| Replay mwp log                               | Replay a mwp (JSON) log file                                                                                                                                                  |
+| Interactive Flightlog player                 | Replays a [flightlog2kml](https://codeberg.org/stronnag/flightlog2kml) supported log (Blackbox, ETX/OTX, {{mwp}} JSON, BulletGCSS and Aurduplot `bin` (inter-alia) format in an interactive player                                                                  |
 | Replay mwp RAW log                           | Replay a mwp raw (binary) log file                                                                                                                                            |
 | Stop Replay                                  | Stops a running replay                                                                                                                                                        |
 | Static Overlay > Load                        | Loads a static KML format overlay file                                                                                                                                        |
@@ -74,8 +71,8 @@ The following tables summarise the available menu options. Where usage is not ob
 | Centre on position ... | Shows the ["Centre on Position" selector and "favourite places" editor"](misc-ui-elements.md#favourite-places) |
 | Measure Distance | Invokes the distance measurement tool |
 | GPS Statistics | Displays FC GPS status (rate, packets, errors, timeouts, HDOP/EPV/EPH) |
-| Radar View | Displays the [Radar (inav radar / ADS-B) view](mwp-Radar-View.md) |
-| Radar Devices| Configure the [Radar (inav radar / ADS-B) devices](mwp-Radar-View.md) |
+| ADSB/Radar Vehicle List | Displays the [ADSB / Radar (inav radar etc.) tote](mwp-Radar-View.md) |
+| ADSB/Radar Sources | Display / Edit / Configure [ADSB / Radar (inav radar etc.) sources](mwp-Radar-View.md) |
 | Telemetry Tracker | Displays the [Telemetry Tracker UI](mwp-telemetry-tracker.md) |
 | Flight Statistics | Display the flight statistic dialogue (also automatic on disarm) |
 | Video Stream | Opens the (live) video stream window |
@@ -92,7 +89,7 @@ The following tables summarise the available menu options. Where usage is not ob
 
 ## Map and Mission Settings (2)
 
-A number of different map products are available. {{ mwp }} offers the mapping library (`libshumate`) defaults, MapBox, Esri Clarity, Esri World Imagery. (deprecated Bing Map), and [user defined options](mwp-Configuration.md/#additional-map-sources-sourcesjson), for example [anonymous maps](Black-Ops.md).
+A number of different map products are available. {{ mwp }} offers the mapping library (`libshumate`) defaults, MapBox, Esri Clarity, Esri World Imagery, (deprecated) Bing Maps, and [user defined options](mwp-Configuration.md/#additional-map-sources-sourcesjson), for example [anonymous maps](Black-Ops.md).
 
 These map products have different maximum zoom levels, (typically between 18-20), and in at least one case, are not globally consistent (Esi World Imagery has imagery tiles at zoom 19 in populated areas but returns a "no data" tile at zoom 19 in less populated areas). mwp cannot 'fix' this.
 
