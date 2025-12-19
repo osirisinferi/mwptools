@@ -65,7 +65,9 @@ namespace Mwp {
 		MWPLog.message("Gtk: %d.%d.%d (build) / %u.%u.%u (runtime)\n", Gtk.MAJOR_VERSION, Gtk.MINOR_VERSION,Gtk.MICRO_VERSION, Gtk.get_major_version(), Gtk.get_minor_version(), Gtk.get_micro_version());
 		MWPLog.message("Adw: %d.%d.%d (build) / %u.%u.%u (runtime)\n", Adw.MAJOR_VERSION, Adw.MINOR_VERSION,Adw.MICRO_VERSION, Adw.get_major_version(), Adw.get_minor_version(), Adw.get_micro_version());
 		MWPLog.message("GLib: %d.%d.%d (build) / %u.%u.%u (runtime)\n", GLib.Version.MAJOR, GLib.Version.MINOR,GLib.Version.MICRO, GLib.Version.major, GLib.Version.minor, GLib.Version.micro);
-
+		uint gmaj, gmin, gmic, gnan;
+		Gst.version(out gmaj, out gmin, out gmic, out gnan);
+		MWPLog.message("GStreamer: %d.%d.%d.%d (build) / %u.%u.%u.%u (runtime)\n", Gst.VERSION_MAJOR,  Gst.VERSION_MINOR, Gst.VERSION_MICRO, Gst.VERSION_NANO, gmaj, gmin, gmic, gnan);
 		Type type = typeof(Shumate.Marker);
 		ObjectClass ocl = (ObjectClass)type.class_ref();
 		unowned ParamSpec? spec = ocl.find_property ("x-hotspot");

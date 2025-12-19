@@ -7,7 +7,7 @@
 
 ## Status
 
-Somewhat experimental, however most things work.
+Most things work.
 
 ## Building
 
@@ -37,6 +37,15 @@ Optional, but recommended:
 pacman -S --needed unzip mingw-w64-ucrt-x86_64-ruby
 ```
 * Note that the packages are (mainly) prefixed `mingw-w64-ucrt-` (vice standard Arch Linux).
+
+It is also recommended to install the following optional GStreamer packages:
+
+* `mingw-w64-ucrt-x86_64-gst-plugins-bad`
+* `mingw-w64-ucrt-x86_64-gst-plugins-bad-libs`
+* `mingw-w64-ucrt-x86_64-gst-plugins-base`
+* `mingw-w64-ucrt-x86_64-gst-plugins-good`
+* `mingw-w64-ucrt-x86_64-gst-plugins-rs`
+* `mingw-w64-ucrt-x86_64-gst-plugins-ugly`
 
 Then follow the documented build instructions using `meson` and `ninja`.
 
@@ -68,12 +77,17 @@ After you've done this once, subsequently, after the repo has been updated, you 
 
 ### Windows Installer
 
-A Windows Installer may be provided.
+A Windows Installer is provided.
 
-Run the installer. Select the option to install a desktop icon if you wish. Options are provided for a System or Portable (user local) installation.
+* It is necessary to have installed Gstreamer (LGPL2 see [https://gstreamer.freedesktop.org](https://gstreamer.freedesktop.org)).
+* Please install the official  [GStreamer MSys2 MSI provided by the GStreamer Project](https://gstreamer.freedesktop.org/data/pkg/windows/1.26.9/mingw/gstreamer-1.0-mingw-x86_64-1.26.9.msi).
+* A system wide install, using the default install path is recommended.
+* The user can tune the GStreamer installation to their requirements; however, it is recommended that the **Complete** install option is used).
+* If GStreamer is not detected by the mwp installer, the mwp installer will abort.
+* Installing GStreamer is a one-off operation. If it becomes necessary to install a newer GStreamer, this will be noted in the relevant release note.
 
-* If you select a portable (user local) installation, the "DejaVu Mono" fonts cannot be installed, resulting in an ugly side panel.
-* The portable (user local) installation may be removed by deleting the installation directory.
+Run the installer. Select the option to install a desktop icon if you wish.
+
 * The installer may not set the "Start In" directory correctly.
 
 #### Binary Components and Open Source Licences
@@ -86,7 +100,6 @@ The following  binary components are from the [Msys2](https://www.msys2.org/) Pr
 * Gtk and dependencies: LGPL2 see [https://gitlab.gnome.org/GNOME/gtk](https://gitlab.gnome.org/GNOME/gtk)
 * DejuVu Fonts: Bitsream Licence and other see [https://dejavu-fonts.github.io/License.html](https://dejavu-fonts.github.io/License.html)
 * miniunzip: Zlib see  [https://www.winimage.com/zLibDll/minizip.html](https://www.winimage.com/zLibDll/minizip.html)
-* Gstreamer : LGPL2 see [https://gstreamer.freedesktop.org](https://gstreamer.freedesktop.org)
 
 Also included (replay tools):
 
