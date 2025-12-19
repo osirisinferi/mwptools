@@ -21,6 +21,10 @@ using Gtk;
 
 public delegate void ActionFunc ();
 
+#if WINDOWS
+extern unowned char *_pgmptr;
+#endif
+
 namespace Mwp {
 	MWPSettings conf;
 	MwpCombox dev_combox;
@@ -1052,6 +1056,13 @@ namespace Mwp {
 			}
 #if WINDOWS
         MwpMenu.set_menu_state(Mwp.window, "terminal", false);
+		var edir = Path.get_dirname((string)_pgmptr);
+		string gstpath = Path.build_path (Path.DIR_SEPARATOR_S, edir, "libgstplay-1.0-0.dll");
+		bool tmp = FileUtils.test (gstpath, FileTest.IS_REGULAR);
+		if(!tmp) {
+			MwpMenu.set_menu_state(Mwp.window, "vstream", false);
+			MWPLog.message("GStreamer appears to be unavailable\n");
+		}
 #endif
 		}
 
