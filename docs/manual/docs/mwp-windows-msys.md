@@ -79,16 +79,14 @@ After you've done this once, subsequently, after the repo has been updated, you 
 
 A Windows Installer is provided.
 
-* It is necessary to have installed Gstreamer (LGPL2 see [https://gstreamer.freedesktop.org](https://gstreamer.freedesktop.org)).
-* Please install the official  [GStreamer MSys2 MSI provided by the GStreamer Project](https://gstreamer.freedesktop.org/data/pkg/windows/1.26.9/mingw/gstreamer-1.0-mingw-x86_64-1.26.9.msi).
-* A system wide install, using the default install path is recommended.
-* The user can tune the GStreamer installation to their requirements; however, it is recommended that the **Complete** install option is used).
-* If GStreamer is not detected by the mwp installer, the mwp installer will abort.
-* Installing GStreamer is a one-off operation. If it becomes necessary to install a newer GStreamer, this will be noted in the relevant release note.
+* The Windows installer is split into two parts:
+  * `mwptools` : mwptools and GTK infrastructure
+  * `mwptool-gstreamer` : GStreamer files optionally required by `mwptools`.
 
-Run the installer. Select the option to install a desktop icon if you wish.
-
-* The installer may not set the "Start In" directory correctly.
+* Both parts by default install to `C:\Program Files\mwptools`. It is mandatory to install both to the same directory, otherwise bad things may happen.
+* The installers may be run in any order.
+* It is anticipated that the `mwptools-gstreamer` installer will be updated somewhat less frequently.
+* Uninstalling either installer will uninstall both.
 
 #### Binary Components and Open Source Licences
 
@@ -100,6 +98,7 @@ The following  binary components are from the [Msys2](https://www.msys2.org/) Pr
 * Gtk and dependencies: LGPL2 see [https://gitlab.gnome.org/GNOME/gtk](https://gitlab.gnome.org/GNOME/gtk)
 * DejuVu Fonts: Bitsream Licence and other see [https://dejavu-fonts.github.io/License.html](https://dejavu-fonts.github.io/License.html)
 * miniunzip: Zlib see  [https://www.winimage.com/zLibDll/minizip.html](https://www.winimage.com/zLibDll/minizip.html)
+* Gstreamer : LGPL2 see https://gstreamer.freedesktop.org
 
 Also included (replay tools):
 
@@ -143,7 +142,7 @@ The above external applications will need to be on the `PATH` available to the i
 * Bluetooth in general may be unreliable, in some part due to the difficulty in consistently enumerating BT devices.
 * BLE is not available
 * Terrain Analysis and Line of Sight Analysis is only available "off-line"
-* In the event that mwp should crash, it may leave behind some spawned applications, for example one of more of `fl2ltm`, `blackbox_decode`, `espeak`, `voice`, `bproxy`, `gmproxy`, `gdbus`. In particular, mwp may not restart if a `gdbus` orphaned remains. In such cases, the user is advised to clean up using the Windows Task Manager.
+* In the event that mwp should crash, it may leave behind some spawned applications, for example one of more of `fl2ltm`, `blackbox_decode`, `espeak`, `voice`, `bproxy`, `gmproxy`, `gdbus`. In particular, mwp may not restart if a `gdbus` orphan remains. In such cases, the user is advised to clean up using the Windows Task Manager.
 
 ## Data Locations
 
