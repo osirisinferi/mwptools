@@ -21,10 +21,6 @@ using Gtk;
 
 public delegate void ActionFunc ();
 
-#if WINDOWS
-extern unowned char *_pgmptr;
-#endif
-
 namespace Mwp {
 	MWPSettings conf;
 	MwpCombox dev_combox;
