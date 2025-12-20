@@ -1056,7 +1056,7 @@ namespace Mwp {
 			if(gststs != 0) {
 				if(gststs == -1 || gststs < GST_CANARY_REQ) {
 					MwpMenu.set_menu_state(Mwp.window, "vstream", false);
-					MWPLog.message("GStreamer appears to be unavailable\n");
+					MWPLog.message("GStreamer appears to be unavailable [a=%d/w=%d]\n", gststs, GST_CANARY_REQ);
 				}
 			}
 #endif

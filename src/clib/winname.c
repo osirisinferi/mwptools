@@ -19,7 +19,7 @@ MWP_EXPORT int get_gst_canary(void) {
 	  char *sname = malloc(MY_MAX_PATH);
 	  if(sname != NULL) {
 	    strcpy(sname, dir);
-	    strcat(sname,"\\..\\share\\doc\\canary");
+	    strcat(sname,"\\..\\share\\doc\\mwp-gstreamer\\canary");
 	    FILE *fp = fopen(sname, "r");
 	    if (fp != NULL) {
 	      char buf[16];
