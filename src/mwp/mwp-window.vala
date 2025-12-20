@@ -1058,7 +1058,7 @@ namespace Mwp {
 			MwpMenu.set_menu_state(Mwp.window, "terminal", false);
 			int gststs = MwpGst.get_canary();
 			if(gststs != 0) {
-				if(gstst == -1 || gststs < GST_CANARY_REQ) {
+				if(gststs == -1 || gststs < GST_CANARY_REQ) {
 					MwpMenu.set_menu_state(Mwp.window, "vstream", false);
 					MWPLog.message("GStreamer appears to be unavailable\n");
 				}
