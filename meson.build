@@ -304,3 +304,5 @@ else
       gtk_update_icon_cache: true
     )
 endif
+
+install_data( ['LICENCE' ], install_dir: get_option('datadir') / 'doc/mwp')
