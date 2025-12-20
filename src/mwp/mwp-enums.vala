@@ -18,7 +18,10 @@
  */
 
 namespace Mwp {
-    const string[] failnames = {"WPNO","ACT","LAT","LON","ALT","P1","P2","P3","FLAG"};
+#if WINDOWS
+	const int GST_CANARY_REQ = 251220;
+#endif
+	const string[] failnames = {"WPNO","ACT","LAT","LON","ALT","P1","P2","P3","FLAG"};
 	const uint32 ADSB_DISTNDEF = (uint32)0xffffffff;
 
 	/* There is a single timer that monitors message state

@@ -119,6 +119,8 @@ namespace MwpSerial {
     int fionread(int fd, int *nb);
 }
 
+#if WINDOWS
+
 [CCode (cheader_filename = "winidle.h")]
 namespace WinIdle {
 	[CCode (cname="inhibit")]
@@ -137,9 +139,15 @@ namespace WinFix {
 	int set_bin_mode(int m);
 }
 
-#if WINDOWS
 [CCode (cheader_filename = "winerror.h")]
 public const int ERROR_TIMEOUT;
+
+[CCode (cheader_filename = "winname.h")]
+namespace MwpGst {
+	[CCode (cname="get_gst_canary")]
+	int get_canary();
+}
+
 #endif
 
 
