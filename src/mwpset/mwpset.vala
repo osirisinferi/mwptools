@@ -78,7 +78,7 @@ namespace Mwpset {
 
 		public Window() {
 			regex = null;
-			title = schm;
+			title = "mwpset [%s]".printf(schm);
 			add_action_entries (ACTION_ENTRIES, this);
 			x = new XReader(schm);
 			x.parse_schema();

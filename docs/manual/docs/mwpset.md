@@ -56,7 +56,7 @@ In a few cases, mwp caches settings on startup. Changes to these settings will n
 
 ### Search Bar
 
-++ctrl+f++ (Control-F) toggles the display of the search bar, providing an incremental, case insensitive regular expression search filter. The search uses the "summary" and "description" fields of the settings.
+++ctrl+f++ (Control-F) toggles the display of the search bar, providing an incremental, case insensitive regular expression search filter. The search uses the "summary" and "description" fields of the settings. Since 25.12.14, the search bar is enabled by default.
 
 ![mwset-search](images/set-search.avif)
 
