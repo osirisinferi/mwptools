@@ -45,9 +45,10 @@ public class XReader : Object {
 		public string max;
 		public Variant value;
 		public bool is_changed;
-
+		public bool is_colour;
 		public KeyEntry() {
 			is_changed = false;
+			is_colour = false;
 		}
 	}
 
@@ -194,6 +195,9 @@ public class XReader : Object {
 										case "summary":
 											var ks = knode->get_content();
 											k.summary = clean_string(ks);
+											if(k.summary.contains(" colour")) {
+												k.is_colour = true;
+											}
 											break;
 										case "description":
 											var kd = knode->get_content();

@@ -126,15 +126,31 @@ namespace Mwpset {
 				dd.selected = i;
 				setgrid.attach (dd, 1, VROW);
 			} else {
-				var o = new Gtk.Entry();
 				var rs = XReader.format_variant(k);
-				o.buffer.set_text(rs.data);
-				setgrid.attach (o, 1, VROW);
-				o.activate.connect(() => {
-						if(have_range) {
-							check_range(k, o);
-						}
-					});
+				if(k.is_colour) {
+					print("COLOUR value %s %s\n", k.name, rs);
+					 var cdl = new Gtk.ColorDialog();
+					 cdl.set_with_alpha(true);
+					 Gtk.ColorDialogButton button = new Gtk.ColorDialogButton (cdl);
+					 Gdk.RGBA rgba = Gdk.RGBA ();
+					 bool tmp = rgba.parse (rs);
+					 assert (tmp == true);
+					 button.rgba = rgba;
+					 setgrid.attach (button, 1, VROW);
+					 button.notify["rgba"].connect(() => {
+							 Gdk.RGBA b = button.get_rgba();
+							 print("changed %s\n", b.to_string());
+						 });
+				} else {
+					var o = new Gtk.Entry();
+					o.buffer.set_text(rs.data);
+					setgrid.attach (o, 1, VROW);
+					o.activate.connect(() => {
+							if(have_range) {
+								check_range(k, o);
+							}
+						});
+				}
 			}
 
 			StringBuilder sb = new StringBuilder("");
@@ -165,6 +181,7 @@ namespace Mwpset {
 				setgrid.attach (l1, 1, RROW);
 			}
 
+			// Apply
 			appset.clicked.connect(() => {
 					if(k._enum != null || k.choices != null) {
 						var dd = setgrid.get_child_at(1, VROW) as Gtk.DropDown;
@@ -178,12 +195,19 @@ namespace Mwpset {
 						close();
 					} else {
 						bool ok = true;
-						var o = setgrid.get_child_at(1, VROW) as Gtk.Entry;
-						if(have_range) {
-							ok = check_range(k, o);
+						string str;
+						if(k.is_colour) {
+							var o = setgrid.get_child_at(1, VROW) as Gtk.ColorDialogButton;
+							Gdk.RGBA b = o.get_rgba();
+							str = b.to_string();
+						} else  {
+							var o = setgrid.get_child_at(1, VROW) as Gtk.Entry;
+							if(have_range) {
+								ok = check_range(k, o);
+							}
+							str = o.text;
 						}
 						if (ok) {
-							var str = o.text;
 							string rs = XReader.format_variant(k);
 							if(str != rs) {
 								changed(str);
@@ -193,6 +217,8 @@ namespace Mwpset {
 					}
 				});
 
+
+			// Use default
 			usedef.clicked.connect(() => {
 					if(k._enum != null) {
 						var dd = setgrid.get_child_at(1, VROW) as Gtk.DropDown;
