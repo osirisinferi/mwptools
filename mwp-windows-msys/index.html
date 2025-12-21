@@ -2140,7 +2140,7 @@
 <li>May be built locally using the <a href="https://www.msys2.org/">Msys2</a></li>
 </ul>
 <h2 id="status">Status<a class="headerlink" href="#status" title="Permanent link">#</a></h2>
-<p>Somewhat experimental, however most things work.</p>
+<p>Most things work.</p>
 <h2 id="building">Building<a class="headerlink" href="#building" title="Permanent link">#</a></h2>
 <p>It is necessary to install the <a href="https://www.msys2.org/">Msys2</a> toolchain. This is not required for a binary install.</p>
 <h3 id="system-build-dependencies">System Build Dependencies<a class="headerlink" href="#system-build-dependencies" title="Permanent link">#</a></h3>
@@ -2163,6 +2163,15 @@
 <div class="highlight"><pre><span></span><code>pacman -S --needed unzip mingw-w64-ucrt-x86_64-ruby
 </code></pre></div>
 * Note that the packages are (mainly) prefixed <code>mingw-w64-ucrt-</code> (vice standard Arch Linux).</p>
+<p>It is also recommended to install the following optional GStreamer packages:</p>
+<ul>
+<li><code>mingw-w64-ucrt-x86_64-gst-plugins-bad</code></li>
+<li><code>mingw-w64-ucrt-x86_64-gst-plugins-bad-libs</code></li>
+<li><code>mingw-w64-ucrt-x86_64-gst-plugins-base</code></li>
+<li><code>mingw-w64-ucrt-x86_64-gst-plugins-good</code></li>
+<li><code>mingw-w64-ucrt-x86_64-gst-plugins-rs</code></li>
+<li><code>mingw-w64-ucrt-x86_64-gst-plugins-ugly</code></li>
+</ul>
 <p>Then follow the documented build instructions using <code>meson</code> and <code>ninja</code>.</p>
 <h3 id="pkgbuild">PKGBUILD<a class="headerlink" href="#pkgbuild" title="Permanent link">#</a></h3>
 <p>There is also a <code>pacman</code> <code>PKGBUILD</code> file in the <code>docs/windows-pkg</code> directory. You can build your own <a href="https://www.msys2.org/">Msys2</a> package (currently from the <code>development</code> branch) using this <code>PKGBUILD</code>.</p>
@@ -2184,12 +2193,19 @@
 After you've done this once, subsequently, after the repo has been updated, you can rerun the build / package generation by rerunning <code>makepkg-mingw</code> (and <code>pacman</code> to install) as required.</li>
 </ul>
 <h3 id="windows-installer">Windows Installer<a class="headerlink" href="#windows-installer" title="Permanent link">#</a></h3>
-<p>A Windows Installer may be provided.</p>
-<p>Run the installer. Select the option to install a desktop icon if you wish. Options are provided for a System or Portable (user local) installation.</p>
+<p>A Windows Installer is provided.</p>
 <ul>
-<li>If you select a portable (user local) installation, the "DejaVu Mono" fonts cannot be installed, resulting in an ugly side panel.</li>
-<li>The portable (user local) installation may be removed by deleting the installation directory.</li>
-<li>The installer may not set the "Start In" directory correctly.</li>
+<li>The Windows installer is split into two parts:</li>
+<li><code>mwptools</code> : mwptools and GTK infrastructure</li>
+<li>
+<p><code>mwptool-gstreamer</code> : GStreamer files optionally required by <code>mwptools</code>.</p>
+</li>
+<li>
+<p>Both parts by default install to <code>C:\Program Files\mwptools</code>. It is mandatory to install both to the same directory, otherwise bad things may happen.</p>
+</li>
+<li>The installers may be run in any order.</li>
+<li>It is anticipated that the <code>mwptools-gstreamer</code> installer will be updated somewhat less frequently.</li>
+<li>Uninstalling either installer will uninstall both.</li>
 </ul>
 <h4 id="binary-components-and-open-source-licences">Binary Components and Open Source Licences<a class="headerlink" href="#binary-components-and-open-source-licences" title="Permanent link">#</a></h4>
 <p>The Windows installer includes components distributed under various Open Source
@@ -2199,7 +2215,7 @@ Licences:</p>
 <li>Gtk and dependencies: LGPL2 see <a href="https://gitlab.gnome.org/GNOME/gtk">https://gitlab.gnome.org/GNOME/gtk</a></li>
 <li>DejuVu Fonts: Bitsream Licence and other see <a href="https://dejavu-fonts.github.io/License.html">https://dejavu-fonts.github.io/License.html</a></li>
 <li>miniunzip: Zlib see  <a href="https://www.winimage.com/zLibDll/minizip.html">https://www.winimage.com/zLibDll/minizip.html</a></li>
-<li>Gstreamer : LGPL2 see <a href="https://gstreamer.freedesktop.org">https://gstreamer.freedesktop.org</a></li>
+<li>Gstreamer : LGPL2 see https://gstreamer.freedesktop.org</li>
 </ul>
 <p>Also included (replay tools):</p>
 <ul>
@@ -2234,7 +2250,7 @@ Licences:</p>
 <li>Bluetooth in general may be unreliable, in some part due to the difficulty in consistently enumerating BT devices.</li>
 <li>BLE is not available</li>
 <li>Terrain Analysis and Line of Sight Analysis is only available "off-line"</li>
-<li>In the event that mwp should crash, it may leave behind some spawned applications, for example one of more of <code>fl2ltm</code>, <code>blackbox_decode</code>, <code>espeak</code>, <code>voice</code>, <code>bproxy</code>, <code>gmproxy</code>, <code>gdbus</code>. In particular, mwp may not restart if a <code>gdbus</code> orphaned remains. In such cases, the user is advised to clean up using the Windows Task Manager.</li>
+<li>In the event that mwp should crash, it may leave behind some spawned applications, for example one of more of <code>fl2ltm</code>, <code>blackbox_decode</code>, <code>espeak</code>, <code>voice</code>, <code>bproxy</code>, <code>gmproxy</code>, <code>gdbus</code>. In particular, mwp may not restart if a <code>gdbus</code> orphan remains. In such cases, the user is advised to clean up using the Windows Task Manager.</li>
 </ul>
 <h2 id="data-locations">Data Locations<a class="headerlink" href="#data-locations" title="Permanent link">#</a></h2>
 <h3 id="configuration-files">Configuration Files<a class="headerlink" href="#configuration-files" title="Permanent link">#</a></h3>
