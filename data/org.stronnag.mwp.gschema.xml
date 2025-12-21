@@ -356,7 +356,7 @@
 
     <key name="wp-spotlight" type="s">
       <default>"#ffffff60"</default>
-      <summary>Style for the 'next waypoint' highlight</summary>
+      <summary>Style colour for the 'next waypoint' highlight</summary>
       <description>
         Defines RGBA colour for 'next way point' highlight
       </description>
