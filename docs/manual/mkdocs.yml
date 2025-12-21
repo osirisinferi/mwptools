@@ -2,7 +2,7 @@ site_name: mwptools
 site_description: Mission Planner, Ground Control Station, Log Replay
 site_author: Jonathan Hudson
 copyright: Copyright &copy; 2014 - 2025 <a href="https://codeberg.org/stronnag/mwptools">Jonathan Hudson</a>
-repo_name: Github
+repo_name: Codeberg
 repo_url: https://codeberg.org/stronnag/mwptools/
 edit_uri: edit/master/docs/manual/docs/
 
