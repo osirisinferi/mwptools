@@ -127,21 +127,7 @@ namespace Mwpset {
 				setgrid.attach (dd, 1, VROW);
 			} else {
 				var rs = XReader.format_variant(k);
-				if(k.is_colour) {
-					print("COLOUR value %s %s\n", k.name, rs);
-					 var cdl = new Gtk.ColorDialog();
-					 cdl.set_with_alpha(true);
-					 Gtk.ColorDialogButton button = new Gtk.ColorDialogButton (cdl);
-					 Gdk.RGBA rgba = Gdk.RGBA ();
-					 bool tmp = rgba.parse (rs);
-					 assert (tmp == true);
-					 button.rgba = rgba;
-					 setgrid.attach (button, 1, VROW);
-					 button.notify["rgba"].connect(() => {
-							 Gdk.RGBA b = button.get_rgba();
-							 print("changed %s\n", b.to_string());
-						 });
-				} else {
+				if(k.feature == 0) {
 					var o = new Gtk.Entry();
 					o.buffer.set_text(rs.data);
 					setgrid.attach (o, 1, VROW);
@@ -150,6 +136,37 @@ namespace Mwpset {
 								check_range(k, o);
 							}
 						});
+				} else {
+					int ns = 1;
+					var parts = rs.split("/");
+					if((k.feature & XReader.Special.FONT) != 0) {
+						var fd = new Gtk.FontDialog();
+						fd.language = Pango.Language.from_string("en");
+						var fdb = new Gtk.FontDialogButton(fd);
+						fdb.font_desc = Pango.FontDescription.from_string (parts[0]);
+						setgrid.attach (fdb, ns, VROW);
+						ns++;
+					}
+
+					if((k.feature & XReader.Special.COLOUR) != 0) {
+						var cdl = new Gtk.ColorDialog();
+						cdl.set_with_alpha(true);
+						Gtk.ColorDialogButton button = new Gtk.ColorDialogButton (cdl);
+						Gdk.RGBA rgba = Gdk.RGBA ();
+						var np = parts.length-1;
+						bool tmp = rgba.parse (parts[np]);
+						if (!tmp) {
+							rgba = {0.0f,0.0f,0.0f,0.0f};
+						}
+						button.rgba = rgba;
+						var cl = new Gtk.Label(to_hexcol(rgba));
+						setgrid.attach (button, ns, VROW);
+						setgrid.attach (cl, ns+1, VROW);
+						button.notify["rgba"].connect(() => {
+								Gdk.RGBA b = button.get_rgba();
+								cl.label = to_hexcol(b);
+							});
+					}
 				}
 			}
 
@@ -195,19 +212,34 @@ namespace Mwpset {
 						close();
 					} else {
 						bool ok = true;
-						string str;
-						if(k.is_colour) {
-							var o = setgrid.get_child_at(1, VROW) as Gtk.ColorDialogButton;
-							Gdk.RGBA b = o.get_rgba();
-							str = b.to_string();
-						} else  {
+						string str = null;
+						if(k.feature ==  0) {
 							var o = setgrid.get_child_at(1, VROW) as Gtk.Entry;
 							if(have_range) {
 								ok = check_range(k, o);
 							}
 							str = o.text;
+						} else {
+							int ns = 1;
+							if((k.feature & XReader.Special.FONT) != 0) {
+								var o = setgrid.get_child_at(ns, VROW) as Gtk.FontDialogButton;
+								str = o.font_desc.to_string();
+								ns += 1;
+							}
+							if((k.feature & XReader.Special.COLOUR) != 0) {
+								var o = setgrid.get_child_at(ns, VROW) as Gtk.ColorDialogButton;
+								Gdk.RGBA b = o.get_rgba();
+								var cstr = to_hexcol(b);
+								var cl = setgrid.get_child_at(ns+1, VROW) as Gtk.Label;
+								cl.label = cstr;
+								if (str == null) {
+									str = cstr;
+								} else {
+									str = "%s/%s".printf(str, cstr);
+								}
+							}
 						}
-						if (ok) {
+							if (ok) {
 							string rs = XReader.format_variant(k);
 							if(str != rs) {
 								changed(str);
@@ -246,12 +278,36 @@ namespace Mwpset {
 						}
 						dd.selected = i;
 					} else {
-						var o = setgrid.get_child_at(1, VROW) as Gtk.Entry;
-						var s = XReader.normalise(k._default);
-						o.buffer.set_text(s.data);
+						if(k.feature == 0) {
+							var o = setgrid.get_child_at(1, VROW) as Gtk.Entry;
+							var s = XReader.normalise(k._default);
+							o.buffer.set_text(s.data);
+						} else {
+							int ns = 1;
+							var s = XReader.normalise(k._default);
+							var parts = s.split("/");
+							if((k.feature & XReader.Special.FONT) != 0) {
+								var o = setgrid.get_child_at(ns, VROW) as Gtk.FontDialogButton;
+								o.font_desc = Pango.FontDescription.from_string (parts[0]);
+								ns += 1;
+							}
+
+							if ((k.feature & XReader.Special.COLOUR) != 0) {
+								Gdk.RGBA rgba = Gdk.RGBA ();
+								var np = parts.length-1;
+								bool tmp = rgba.parse (parts[np]);
+								if (!tmp) {
+									rgba = {0.0f,0.0f,0.0f,0.0f};
+								}
+								var o = setgrid.get_child_at(ns, VROW) as Gtk.ColorDialogButton;
+								o.set_rgba(rgba);
+								var str = to_hexcol(rgba);
+								var cl = setgrid.get_child_at(ns+1, VROW) as Gtk.Label;
+								cl.label = str;
+							}
+						}
 					}
 				});
-
 			present();
 		}
 
@@ -276,6 +332,16 @@ namespace Mwpset {
 				_pw.add_toast_text("Value %d is out of range".printf(ival));
 			}
 			return ok;
+		}
+
+		string to_hexcol(Gdk.RGBA c) {
+			var sb = new StringBuilder("#");
+			sb.append_printf("%02x%02x%02x", (uint8)(c.red*255.0f), (uint8)(c.green*255.0f), (uint8)(c.blue*255.0f));
+			uint8 ualfa = (uint8)(c.alpha*255.0f);
+			if(ualfa != 0xff) {
+				sb.append_printf("%02x", ualfa);
+			}
+			return sb.str;
 		}
 	}
 }

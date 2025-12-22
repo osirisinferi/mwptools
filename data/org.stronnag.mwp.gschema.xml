@@ -244,14 +244,14 @@
 
     <key name="rings-colour" type="s">
       <default>"#ffffff20"</default>
-      <summary>Range rings colour</summary>
+      <summary>Range rings colour [c]</summary>
       <description>Range rings colour as well know string or #RRGGBBAA</description>
     </key>
 
 
     <key name="radar-range-colour" type="s">
       <default>""</default>
-      <summary>Radar alert range rings colour</summary>
+      <summary>Radar alert range rings colour [c]</summary>
       <description>Radar alert range ring colour as well know string or #RRGGBBAA. Requires radar alert range and altitude is set</description>
     </key>
 
@@ -348,7 +348,7 @@
 
     <key name="wp-text-style" type="s">
       <default>"Sans 72/#ff000060"</default>
-      <summary>Style of text used for next WP display</summary>
+      <summary>Style of text used for next WP display [f][c]</summary>
       <description>
         Defines the way the WP numbers are displayed. Font, size and RGBA description (or well known name, with alpha)
       </description>
@@ -356,7 +356,7 @@
 
     <key name="wp-spotlight" type="s">
       <default>"#ffffff60"</default>
-      <summary>Style colour for the 'next waypoint' highlight</summary>
+      <summary>Style colour for the 'next waypoint' highlight [c]</summary>
       <description>
         Defines RGBA colour for 'next way point' highlight
       </description>
