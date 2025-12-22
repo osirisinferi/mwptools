@@ -95,24 +95,33 @@ namespace MvCircle {
 		}
 	}
 
-	void init() {
+	private Gdk.RGBA check_colour() {
 		var rcstr = ColourParse.parse_colour(Mwp.conf.rrcolour);
 		if(rcstr == null) {
 			rcstr = "hotpink";
 		}
-		if (rcstr != null) {
-			var rcol = Gdk.RGBA();
-			rcol.parse(rcstr);
-			remove_ring();
-			Gis.mc_layer = new Shumate.PathLayer(Gis.map.viewport); // Moving circle
-			Gis.map.insert_layer_behind(Gis.mc_layer, Gis.mp_layer);
-			Gis.mc_layer.set_stroke_color(rcol);
-			Gis.mc_layer.set_stroke_width (2);
-			var llist = new List<uint>();
-			llist.append(10);
-			llist.append(5);
-			Gis.mc_layer.set_dash(llist);
-		}
+		var rcol = Gdk.RGBA();
+		rcol.parse(rcstr);
+		return rcol;
+	}
+
+	void init() {
+		var rcol = check_colour();
+		remove_ring();
+		Gis.mc_layer = new Shumate.PathLayer(Gis.map.viewport); // Moving circle
+		Gis.map.insert_layer_behind(Gis.mc_layer, Gis.mp_layer);
+		Gis.mc_layer.set_stroke_color(rcol);
+		Gis.mc_layer.set_stroke_width (2);
+		var llist = new List<uint>();
+		llist.append(10);
+		llist.append(5);
+		Gis.mc_layer.set_dash(llist);
+		Mwp.conf.settings.changed.connect((s) =>  {
+				if(s == "radar-range-colour") {
+					var ncol = check_colour();
+					Gis.mc_layer.set_stroke_color(ncol);
+				}
+			});
 	}
 
 	void draw(double clat, double clon) {
