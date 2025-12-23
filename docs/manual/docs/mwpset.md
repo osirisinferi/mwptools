@@ -34,12 +34,15 @@ The edit dialog shows settings name, summary, description default value and a ty
 * For enumerations and "choices" (including boolean) a drop down menu is presented.
 * For other entries, there is a text entry box.
 * Where a range (min, max) is enforced, the range values are also shown.
+* For fonts, a "Font Button" is used, for colours, a "Colour Button is used. When a "Font Button" or "Colour Button" is clicked, the corresponding  GTK dialog is launched.
 
 ![mwset-dropdown](images/mwpset-dropdown.avif){: width="60%" }
 
 ![mwset-entry](images/mwpset-entry.avif){: width="60%" }
 
 ![mwset-range](images/mwpset-range.avif){: width="60%" }
+
+![mwpset-fontcolour](images/mwpset-fontcolour.avif)
 
 * Clicking the "Default" button will apply the default.
 * Clicking "Apply" will update the value.
