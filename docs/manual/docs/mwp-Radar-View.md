@@ -113,6 +113,8 @@ where
 --radar-device adsbx://api.adsb.one?range=40&interval=1200
 ```
 
+Note: Many of these providers mandate a minimum update of 1 second (1000ms). If you request updates more frequently, you will be blocked (typically HTPP 429 response). For this reason, 1200ms is used in most of the examples.
+
 #### Expanded adsbx:// URI format
 
 In order to support other providers (other than `adsb.one` and `adsb.lol`), an expanded URI format is available. This enables the use of providers that have a more complex URL (compared to `https://host/v2/point/lat/lon/range`) and / or require authentication. For example, the provider `opendata.adsb.fi` requires:
@@ -245,7 +247,6 @@ $ gsettings set org.stronnag.mwp radar-range-colour 'rgb(240,247,255)'
 
 Using either the  `gsettings` tool or mwp's `mwpset` application (standalone or from the `Edit` menu).
 
-* Setting / changing the range colour requires restarting {{mwp}} to take effect.
 * If an invalid colour is specified, then <span style="color:hotpink"><tt>hotpink</tt></span> will be used.
 
 ## Usage
