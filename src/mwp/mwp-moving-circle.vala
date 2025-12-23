@@ -52,79 +52,81 @@ namespace MvCircle {
 	}
 
 	void generate(double clat, double clon) {
-		if (Gis.mc_layer != null) {
-			uint nmark = NMARK;
-			double rng = Mwp.conf.radar_alert_range / 1852.0;
-			for(var i = 0; i < nmark; i++) {
-				double nlat;
-				double nlon;
-				double ang;
-				ang = 360.0 * i / nmark;
-				var mk = new Shumate.Coordinate();
-				Geo.posit(clat,clon, ang, rng ,out nlat, out nlon);
-				mk.set_location (nlat, nlon);
-				Gis.mc_layer.add_node(mk);
-			}
-			Gis.mc_layer.set_closed(true);
-		} else {
-			MWPLog.message("ERROR: generate null moving circle (see setting)\n");
-		}
+            if (Gis.mc_layer != null) {
+                uint nmark = NMARK;
+                double rng = Mwp.conf.radar_alert_range / 1852.0;
+                for(var i = 0; i < nmark; i++) {
+                    double nlat;
+                    double nlon;
+                    double ang;
+                    ang = 360.0 * i / nmark;
+                    var mk = new Shumate.Coordinate();
+                    Geo.posit(clat,clon, ang, rng ,out nlat, out nlon);
+                    mk.set_location (nlat, nlon);
+                    Gis.mc_layer.add_node(mk);
+                }
+                Gis.mc_layer.set_closed(true);
+            } else {
+                MWPLog.message("ERROR: generate null moving circle (see setting)\n");
+            }
 	}
 
-	void clear_or() {
-		var nres = check();
-		if(nres != MvCircle.Source.NONE) {
-			Radar.set_astatus();
-			draw(Radar.lat, Radar.lon);
-		} else {
-			clear();
-		}
-	}
+    void clear_or() {
+        var nres = check();
+        if(nres != MvCircle.Source.NONE) {
+            Radar.set_astatus();
+            draw(Radar.lat, Radar.lon);
+        } else {
+            clear();
+        }
+    }
 
-	void clear() {
-		Gis.mc_layer.remove_all();
-		state = 1;
-	}
+    void clear() {
+        Gis.mc_layer.remove_all();
+        state = 1;
+    }
 
-	void remove_ring() {
-		if (Gis.mc_layer != null) {
-			clear();
-			Gis.map.remove_layer(Gis.mc_layer);
-			Gis.mc_layer = null;
-			state = 0;
-		}
-	}
+    void remove_ring() {
+        if (Gis.mc_layer != null) {
+            clear();
+            Gis.map.remove_layer(Gis.mc_layer);
+            Gis.mc_layer = null;
+            state = 0;
+        }
+    }
 
-	void init() {
-		var rcstr = ColourParse.parse_colour(Mwp.conf.rrcolour);
-		if(rcstr == null) {
-			rcstr = "hotpink";
-		}
-		if (rcstr != null) {
-			var rcol = Gdk.RGBA();
-			rcol.parse(rcstr);
-			remove_ring();
-			Gis.mc_layer = new Shumate.PathLayer(Gis.map.viewport); // Moving circle
-			Gis.map.insert_layer_behind(Gis.mc_layer, Gis.mp_layer);
-			Gis.mc_layer.set_stroke_color(rcol);
-			Gis.mc_layer.set_stroke_width (2);
-			var llist = new List<uint>();
-			llist.append(10);
-			llist.append(5);
-			Gis.mc_layer.set_dash(llist);
-		}
-	}
+    void init() {
+        var rcstr = ColourParse.parse_colour(Mwp.conf.rrcolour);
+        if(rcstr == null) {
+            rcstr = "hotpink";
+        }
+        if (rcstr != null) {
+            var rcol = Gdk.RGBA();
+            rcol.parse(rcstr);
+            remove_ring();
+            if(rcol.alpha != 0.0f) {
+                Gis.mc_layer = new Shumate.PathLayer(Gis.map.viewport); // Moving circle
+                Gis.map.insert_layer_behind(Gis.mc_layer, Gis.mp_layer);
+                Gis.mc_layer.set_stroke_color(rcol);
+                Gis.mc_layer.set_stroke_width (2);
+                var llist = new List<uint>();
+                llist.append(10);
+                llist.append(5);
+                Gis.mc_layer.set_dash(llist);
+            }
+        }
+    }
 
-	void draw(double clat, double clon) {
-		if(Gis.mc_layer == null) {
-			init();
-			state = 1;
-		}
-		if(state == 1) {
-			generate(clat, clon);
-			state = 2;
-		} else {
-			update(clat, clon);
-		}
-	}
+    void draw(double clat, double clon) {
+        if(Gis.mc_layer == null) {
+            init();
+            state = 1;
+        }
+        if(state == 1) {
+            generate(clat, clon);
+            state = 2;
+        } else {
+            update(clat, clon);
+        }
+    }
 }

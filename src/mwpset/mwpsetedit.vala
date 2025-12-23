@@ -153,8 +153,12 @@ namespace Mwpset {
 						cdl.set_with_alpha(true);
 						Gtk.ColorDialogButton button = new Gtk.ColorDialogButton (cdl);
 						Gdk.RGBA rgba = Gdk.RGBA ();
-						var np = parts.length-1;
-						bool tmp = rgba.parse (parts[np]);
+                                                var np = parts.length;
+                                                bool tmp = false;
+                                                if(np > 0) {
+                                                    np--;
+                                                    tmp = rgba.parse (parts[np]);
+                                                }
 						if (!tmp) {
 							rgba = {0.0f,0.0f,0.0f,0.0f};
 						}
@@ -295,10 +299,14 @@ namespace Mwpset {
 							if ((k.feature & XReader.Special.COLOUR) != 0) {
 								Gdk.RGBA rgba = Gdk.RGBA ();
 								var np = parts.length-1;
-								bool tmp = rgba.parse (parts[np]);
-								if (!tmp) {
-									rgba = {0.0f,0.0f,0.0f,0.0f};
-								}
+                                                                bool tmp = false;
+                                                                if(np > 0) {
+                                                                    np--;
+                                                                    tmp = rgba.parse (parts[np]);
+                                                                }
+                                                                if (!tmp) {
+                                                                    rgba = {0.0f,0.0f,0.0f,0.0f};
+                                                                }
 								var o = setgrid.get_child_at(ns, VROW) as Gtk.ColorDialogButton;
 								o.set_rgba(rgba);
 								var str = to_hexcol(rgba);
