@@ -248,14 +248,15 @@
     <key name="rings-colour" type="s">
       <default>"#ffffff20"</default>
       <summary>Range rings colour [c]</summary>
-      <description>Range rings colour as well know string or #RRGGBBAA</description>
+      <description>Range rings colour as well know string or CSS hex (#rrggbbaa)</description>
     </key>
 
 
     <key name="radar-range-colour" type="s">
       <default>""</default>
       <summary>Radar alert range rings colour [c]</summary>
-      <description>Radar alert range ring colour as well know string or #RRGGBBAA. Requires radar alert range and altitude is set</description>
+      <description>Radar alert range ring colour as well know string
+      or CC hex (#rrggbbaa). Requires radar alert range and altitude is set</description>
     </key>
 
     <key name="rth-autoland" type="b">
@@ -353,7 +354,8 @@
       <default>"Sans 72/#ff000060"</default>
       <summary>Style of text used for next WP display [f][c]</summary>
       <description>
-        Defines the way the WP numbers are displayed. Font, size and RGBA description (or well known name, with alpha)
+        Defines the way the WP numbers are displayed. Font, size and
+	CSS hex (RGBA) description (or well known name, with alpha)
       </description>
     </key>
 
@@ -361,7 +363,7 @@
       <default>"#ffffff60"</default>
       <summary>Style colour for the 'next waypoint' highlight [c]</summary>
       <description>
-        Defines RGBA colour for 'next way point' highlight
+        Defines CSS hex (RGBA) colour for 'next way point' highlight
       </description>
     </key>
 
@@ -692,7 +694,7 @@
     </key>
 
     <key name="mwxml-version" type="s">
-      <summary>MultiMission XML version</summary>
+      <summary>MultiWii Mission XML version</summary>
       <default>""</default>
       <description>Version value in MW XML mission files. Legacy MW requires &lt;tt&gt;2.3 pre8&lt;/tt&gt;. Note that INAV mission files may not be NOT compatible with legacy MW (and vice versa). If not set, the mwp version number is used.</description>
     </key>
