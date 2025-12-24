@@ -37,18 +37,3 @@ gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.4 -dPDFSETTINGS=/ebook \
   -dNOPAUSE -dBATCH -dColorImageResolution=150 \
     -sOutputFile=../mwptools.pdf mwptools.pdf
 ```
-
-Push HTML to Codeberg:
-
-``` shell
-cd docs/manual
-mkdocs build -d /tmp/site/
-cd -
-git checkout pages
-rm assets/stylesheets/*
-rsync -aP /tmp/site/ ./
-git add assets/
-git commit -a -m 'UG'
-git push origin pages
-git checkout master
-```
