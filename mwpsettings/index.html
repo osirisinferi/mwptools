@@ -1693,13 +1693,13 @@
 <tr>
 <td>atexit</td>
 <td>Something that is executed at exit</td>
-<td>e.g. <code>gsettings set org.gnome.settings-daemon.plugins.power idle-dim true</code>. See also <code>manage-power</code> (and consider setting <code>manage-power</code> to <code>true</code> instead).</td>
+<td>e.g. <tt>gsettings set org.gnome.settings-daemon.plugins.power idle-dim true</tt>. See also <tt>manage-power</tt> (and consider setting <tt>manage-power</tt> to <tt>true</tt> instead).</td>
 <td>""</td>
 </tr>
 <tr>
 <td>atstart</td>
 <td>Something that is executed at startup</td>
-<td>e.g. <code>gsettings set org.gnome.settings-daemon.plugins.power idle-dim false</code>. See also <code>manage-power</code> (and consider setting to true).</td>
+<td>e.g. <tt>gsettings set org.gnome.settings-daemon.plugins.power idle-dim false</tt>. See also <tt>manage-power</tt> (and consider setting to true).</td>
 <td>""</td>
 </tr>
 <tr>
@@ -1849,7 +1849,7 @@
 <tr>
 <td>flash-warn</td>
 <td>Flash storage warning</td>
-<td>If a dataflash is configured for black box, and this key is non-zero, a warning in generated if the data flash is greater than "flash-warn" percent full.</td>
+<td>If a dataflash is configured for black box, and this key is non-zero, a warning is generated if the data flash is greater than "flash-warn" percent full.</td>
 <td>0</td>
 </tr>
 <tr>
@@ -1963,13 +1963,13 @@
 <tr>
 <td>mapbox-apikey</td>
 <td>Mapbox API Key</td>
-<td>Mapbox API key, enables Mapbox as a map Provider. Setting blank ('') disables, unless the API key is in the <code>libsecret</code> credential store.</td>
+<td>Mapbox API key, enables Mapbox as a map Provider. Setting blank ('') disables, unless the API key is in the <tt>libsecret</tt> credential store.</td>
 <td>""</td>
 </tr>
 <tr>
 <td>mavlink-sysid</td>
 <td>Sysid for synthesised MAVLink</td>
-<td>System ID in the range 2-255 (see <a href="https://ardupilot.org/dev/docs/mavlink-basics.html#message-format">MAVlink documentation</a> and particularly the GCS guidance, 2nd paragraph <i>ibid</i>)</td>
+<td></td>
 <td>106</td>
 </tr>
 <tr>
@@ -2058,8 +2058,8 @@
 </tr>
 <tr>
 <td>mwxml-version</td>
-<td>MultiMission XML version</td>
-<td>Version value in MW XML mission files. Legacy MW requires <code>2.3 pre8</code>. Note that INAV mission files may not be NOT compatible with legacy MW (and vice versa). If not set, the mwp version number is used.</td>
+<td>MultiWii Mission XML version</td>
+<td>Version value in MW XML mission files. Legacy MW requires <tt>2.3 pre8</tt>. Note that INAV mission files may not be NOT compatible with legacy MW (and vice versa). If not set, the mwp version number is used.</td>
 <td>""</td>
 </tr>
 <tr>
@@ -2076,37 +2076,37 @@
 </tr>
 <tr>
 <td>p-height</td>
-<td>Internal setting</td>
+<td>Internal setting [p]</td>
 <td></td>
 <td>720</td>
 </tr>
 <tr>
 <td>p-is-fullscreen</td>
-<td>Internal setting</td>
+<td>Internal setting [p]</td>
 <td></td>
 <td>false</td>
 </tr>
 <tr>
 <td>p-is-maximised</td>
-<td>Internal setting</td>
+<td>Internal setting [p]</td>
 <td></td>
 <td>true</td>
 </tr>
 <tr>
 <td>p-pane-vertical</td>
-<td>Internal setting</td>
+<td>Internal setting [p]</td>
 <td>Please do not change this unless you appreciate the consequences</td>
 <td>true</td>
 </tr>
 <tr>
 <td>p-pane-width</td>
-<td>Internal setting</td>
+<td>Internal setting [p]</td>
 <td>Please do not change this unless you appreciate the consequences</td>
 <td>0</td>
 </tr>
 <tr>
 <td>p-width</td>
-<td>Internal setting</td>
+<td>Internal setting [p]</td>
 <td></td>
 <td>1280</td>
 </tr>
@@ -2148,14 +2148,14 @@
 </tr>
 <tr>
 <td>radar-range-colour</td>
-<td>Radar alert range rings colour</td>
-<td>Radar alert range ring colour as well know string or #RRGGBBAA. Requires radar alert range and altitude is set</td>
+<td>Radar alert range rings colour [c]</td>
+<td>Radar alert range ring colour as well know string or CC hex (#rrggbbaa). Requires radar alert range and altitude is set</td>
 <td>""</td>
 </tr>
 <tr>
 <td>rings-colour</td>
-<td>Range rings colour</td>
-<td>Range rings colour as well know string or #RRGGBBAA</td>
+<td>Range rings colour [c]</td>
+<td>Range rings colour as well know string or CSS hex (#rrggbbaa)</td>
 <td>"#ffffff20"</td>
 </tr>
 <tr>
@@ -2178,7 +2178,7 @@
 </tr>
 <tr>
 <td>sidebar-type</td>
-<td>Internal setting</td>
+<td>Internal setting [p]</td>
 <td>Options for the sidebar type. Unless you know better, leave at auto</td>
 <td>"auto"</td>
 </tr>
@@ -2227,7 +2227,7 @@
 <tr>
 <td>symbol-scale</td>
 <td>Symbol scale</td>
-<td>Symbol scale factor, scales map symbols as multiplier (see also <code>touch-scale</code>),</td>
+<td>Symbol scale factor, scales map symbols as multiplier (see also <tt>touch-scale</tt>),</td>
 <td>1.0</td>
 </tr>
 <tr>
@@ -2239,7 +2239,7 @@
 <tr>
 <td>touch-scale</td>
 <td>Touch symbol scale</td>
-<td>Symbol scale factor, scales map symbols as multiplier (for touch screens); (see also <code>symbol-scale</code>),</td>
+<td>Symbol scale factor, scales map symbols as multiplier (for touch screens); (see also <tt>symbol-scale</tt>),</td>
 <td>1.0</td>
 </tr>
 <tr>
@@ -2280,14 +2280,14 @@
 </tr>
 <tr>
 <td>wp-spotlight</td>
-<td>Style for the 'next waypoint' highlight</td>
-<td>Defines RGBA colour for 'next way point' highlight</td>
+<td>Style colour for the 'next waypoint' highlight [c]</td>
+<td>Defines CSS hex (RGBA) colour for 'next way point' highlight</td>
 <td>"#ffffff60"</td>
 </tr>
 <tr>
 <td>wp-text-style</td>
-<td>Style of text used for next WP display</td>
-<td>Defines the way the WP numbers are displayed. Font, size and RGBA description (or well known name, with alpha)</td>
+<td>Style of text used for next WP display [f][c]</td>
+<td>Defines the way the WP numbers are displayed. Font, size and CSS hex (RGBA) description (or well known name, with alpha)</td>
 <td>"Sans 72/#ff000060"</td>
 </tr>
 <tr>
