@@ -20,50 +20,12 @@
 namespace Mwpset {
 	const int RROW=3;
 	const int VROW=4;
-	private string simple_wrap(string s) {
-		const int WRAP_POS = 84;
-		int [] sls = {};
-		int ls = 0;
-		int k = 0;
-		int j = 0;
-		unichar c;
-		var sb = new StringBuilder();
-		if(s.length < WRAP_POS) {
-			return s;
-		}
-
-		while(s.get_next_char(ref j, out  c)) {
-			if(c.isspace()) {
-				ls = j;
-			}
-			if (k > WRAP_POS) {
-				k = 0;
-				sls += ls;
-			}
-			k++;
-		}
-		sls += -1;
-		k = 0;
-		j = 0;
-		while(s.get_next_char(ref j, out c)) {
-			if(j == sls[k]) {
-				sb.append_c('\n');
-				k++;
-			} else {
-				sb.append_unichar(c);
-			}
-		}
-		return sb.str;
-	}
-
 	[GtkTemplate (ui = "/org/stronnag/mwp/mwpsetedit.ui")]
 	public class EditWindow : Adw.Window {
 		[GtkChild]
 		private unowned Gtk.Grid setgrid;
 		[GtkChild]
 		private unowned Gtk.Label sumtext;
-		[GtkChild]
-		private unowned	Gtk.Label desctext;
 		[GtkChild]
 		private unowned	Gtk.Label deftext;
 		[GtkChild]
@@ -82,17 +44,22 @@ namespace Mwpset {
 		}
 
 		public void run(XReader.KeyEntry k) {
+			Gtk.TextView desctext = new Gtk.TextView();
 			bool have_range = false;
 			title = k.name;
 			sumtext.label = k.summary;
 			var dtxt = k.description;
-			if(Gtk.get_major_version() >=  4 && Gtk.get_minor_version() >=  18) {
-				desctext.label = dtxt;
-				desctext.wrap = true;
-			} else {
-				desctext.label = simple_wrap(dtxt);
-			}
-			desctext.set_use_markup(true);
+
+			Gtk.TextIter ti={};
+			desctext.buffer.get_start_iter(out ti);
+			desctext.wrap_mode = Gtk.WrapMode.WORD;
+			desctext.set_editable (false);
+			desctext.hexpand = true;
+			desctext.set_cursor_visible(false);
+			desctext.buffer.insert_markup(ref ti, dtxt, -1);
+			int width = 1 + (int)(k.feature&(XReader.Special.FONT|XReader.Special.COLOUR)); // just happens to do the right thing.
+			setgrid.attach(desctext, 1,1,width);
+
 			var dv = XReader.normalise(k._default);
 			deftext.label = dv;
 
@@ -195,11 +162,16 @@ namespace Mwpset {
 				l0.use_markup = true;
 				l0.xalign = 0;
 				setgrid.attach (l0, 0, RROW);
-				var l1 = new Gtk.Label( "<b><tt>['item1','item2','itemN']</tt></b>. Brackets, commas, quotes are required. <b><tt>[]</tt></b> denotes empty array");
-				l1.xalign = 0;
-				l1.use_markup = true;
-				l1.wrap = true;
-				setgrid.attach (l1, 1, RROW);
+				var tav = new Gtk.TextView();
+				Gtk.TextIter tai={};
+				tav.buffer.get_start_iter(out tai);
+				tav.wrap_mode = Gtk.WrapMode.WORD;
+				tav.set_editable (false);
+				tav.hexpand = true;
+				tav.set_cursor_visible(false);
+				var tavtxt = "<b><tt>['item1','item2','itemN']</tt></b>. Brackets, commas, quotes are required. <b><tt>[]</tt></b> denotes empty array";
+				tav.buffer.insert_markup(ref tai, tavtxt, -1);
+				setgrid.attach (tav, 1, RROW);
 			}
 
 			// Apply

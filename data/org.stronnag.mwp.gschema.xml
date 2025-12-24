@@ -190,16 +190,19 @@
     <key name="atstart" type="s">
       <summary>Something that is executed at startup</summary>
       <default>""</default>
-      <description>e.g. `gsettings set
-      org.gnome.settings-daemon.plugins.power idle-dim false`. See also `manage-power` (and consider setting to true). </description>
+      <description>e.g. &lt;tt&gt;gsettings set
+      org.gnome.settings-daemon.plugins.power idle-dim false&lt;/tt&gt;. See also &lt;tt&gt;manage-power&lt;/tt&gt; (and consider setting to true). </description>
     </key>
 
     <key name="atexit" type="s">
       <summary>Something that is executed at exit</summary>
       <default>""</default>
-      <description>e.g. `gsettings set
-      org.gnome.settings-daemon.plugins.power idle-dim true`. See also
-      `manage-power` (and consider setting `manage-power` to `true` instead). </description>
+      <description>e.g. &lt;tt&gt;gsettings set
+      org.gnome.settings-daemon.plugins.power idle-dim
+      true&lt;/tt&gt;. See also &lt;tt&gt;manage-power&lt;/tt&gt; (and
+      consider setting &lt;tt&gt;manage-power&lt;/tt&gt; to
+      &lt;tt&gt;true&lt;/tt&gt; instead).
+      </description>
     </key>
 
     <key name="vlevels" type="s">
@@ -366,7 +369,7 @@
       <default>0</default>
       <summary>Flash storage warning</summary>
       <description>
-	If a dataflash is configured for black box, and this key is non-zero, a warning in generated if the data flash is greater than "flash-warn" percent full.
+	If a dataflash is configured for black box, and this key is non-zero, a warning is generated if the data flash is greater than "flash-warn" percent full.
       </description>
     </key>
 
@@ -564,7 +567,7 @@
 
     <key name="sidebar-type" enum="org.stronnag.mwp.panetype">
       <default>"auto"</default>
-      <summary>Internal setting</summary>
+      <summary>Internal setting [p]</summary>
       <description>Options for the sidebar type. Unless you know better, leave at auto</description>
     </key>
 
@@ -589,30 +592,30 @@
 
     <key name="p-pane-width" type="i">
       <default>0</default>
-      <summary>Internal setting</summary>
+      <summary>Internal setting [p]</summary>
       <description>Please do not change this unless you appreciate the consequences</description>
     </key>
 
     <key name="p-pane-vertical" type="b">
       <default>true</default>
-      <summary>Internal setting</summary>
+      <summary>Internal setting [p]</summary>
       <description>Please do not change this unless you appreciate the consequences</description>
     </key>
 
     <key name="p-width" type="i">
       <default>1280</default>
-      <summary>Internal setting</summary>
+      <summary>Internal setting [p]</summary>
     </key>
     <key name="p-height" type="i">
-      <summary>Internal setting</summary>
+      <summary>Internal setting [p]</summary>
       <default>720</default>
     </key>
     <key name="p-is-maximised" type="b">
-      <summary>Internal setting</summary>
+      <summary>Internal setting [p]</summary>
       <default>true</default>
     </key>
     <key name="p-is-fullscreen" type="b">
-      <summary>Internal setting</summary>
+      <summary>Internal setting [p]</summary>
       <default>false</default>
     </key>
 
@@ -652,7 +655,7 @@
       <default>""</default>
       <summary>Mapbox API Key</summary>
       <description>Mapbox API key, enables Mapbox as a map
-      Provider. Setting blank ('') disables, unless the API key is in the `libsecret` credential store.
+      Provider. Setting blank ('') disables, unless the API key is in the &lt;tt&gt;libsecret&lt;/tt&gt; credential store.
       </description>
     </key>
 
@@ -660,7 +663,7 @@
       <default>1.0</default>
       <summary>Symbol scale</summary>
       <description>
-	Symbol scale factor, scales map symbols as multiplier (see also `touch-scale`),
+	Symbol scale factor, scales map symbols as multiplier (see also &lt;tt&gt;touch-scale&lt;/tt&gt;),
       </description>
     </key>
 
@@ -669,7 +672,7 @@
       <summary>Touch symbol scale</summary>
       <description>
 	Symbol scale factor, scales map symbols as multiplier (for
-	touch screens); (see also `symbol-scale`),
+	touch screens); (see also &lt;tt&gt;symbol-scale&lt;/tt&gt;),
       </description>
     </key>
 
@@ -691,14 +694,14 @@
     <key name="mwxml-version" type="s">
       <summary>MultiMission XML version</summary>
       <default>""</default>
-      <description>Version value in MW XML mission files. Legacy MW requires `2.3 pre8`. Note that INAV mission files may not be NOT compatible with legacy MW (and vice versa). If not set, the mwp version number is used.</description>
+      <description>Version value in MW XML mission files. Legacy MW requires &lt;tt&gt;2.3 pre8&lt;/tt&gt;. Note that INAV mission files may not be NOT compatible with legacy MW (and vice versa). If not set, the mwp version number is used.</description>
     </key>
 
     <key name="mavlink-sysid" type="u">
      <summary>Sysid for synthesised MAVLink</summary>
      <range min="2" max="255"/>
       <default>106</default>
-      <description>System ID in the range 2-255 (see &lt;a href=&quot;https://ardupilot.org/dev/docs/mavlink-basics.html#message-format&quot;&gt;MAVlink documentation&lt;/a&gt; and particularly the GCS guidance, 2nd paragraph &lt;i&gt;ibid&lt;/i&gt;)</description>
+
    </key>
    <key name="no-poller-pause" type="b">
      <summary>Don't pause the MSP poller for bulk transfers</summary>

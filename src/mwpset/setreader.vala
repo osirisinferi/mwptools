@@ -233,7 +233,7 @@ public class XReader : Object {
 										k.choices.append_val("false");
 										k.choices.append_val("true");
 									}
-									if(!k.summary.has_prefix("Internal setting")) {
+									if(!k.summary.contains("[p]")) {
 										keys.add(k);
 									}
 								}
