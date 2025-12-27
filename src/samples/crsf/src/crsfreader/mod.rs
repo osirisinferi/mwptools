@@ -179,12 +179,12 @@ impl CRSFReader {
 		    if baroraw & 0x8000 == 0x8000 {
 			baroalt = (baroraw & 0x7fff) as f32
 		    } else {
-			baroalt = (baroraw-10000) as f32 / 10.0
+			baroalt = baroraw as f32 / 10.0 - 1000.0
 		    }
 		    if self.payload.len() == 4 {
 			let variob  = i16::from_be_bytes(self.payload[2..4].try_into().unwrap());
 			barovario = variob as f32 / 100.0;
-			format!("BAROALTV {} m {}cm/s", baroalt,barovario)
+			format!("BAROALTV {} m {}cm/s", baroalt, barovario)
 		    } else {
 			format!("BAROALT {} m", baroalt)
 		    }
