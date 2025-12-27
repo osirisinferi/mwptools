@@ -282,13 +282,23 @@ namespace CRSF {
 				}
 			}
 			break;
+
 		case CRSF.BARO_ID:
 			ptr= SEDE.deserialise_u16(ptr, out val16);
 			uint16 ualt = (uint16)__builtin_bswap16(val16);
+			double alt;
 			if((ualt & 0x8000) == 0x8000) {
-				ser.td.alt.alt = (double)(ualt & 0x7fff);
+				alt = (double)(ualt & 0x7fff);
 			} else {
-				ser.td.alt.alt = (double)((int16)ualt - 10000) / 10.0;
+				alt = (double)((int16)ualt - 10000) / 10.0;
+			}
+			if(Math.fabs(ser.td.alt.alt - alt) > 1.0) {
+				ser.td.alt.alt = alt;
+				if(ser.is_main) {
+					Mwp.panelbox.update(Panel.View.FVIEW, FlightBox.Update.ALT);
+				} else {
+					TelemTracker.ttrk.update(ser, TelemTracker.Fields.ALT);
+				}
 			}
 			d.alt = (int)ser.td.alt.alt;
 			if (buffer.length > 5) {
@@ -296,6 +306,9 @@ namespace CRSF {
 				int16 ivario = (int16)__builtin_bswap16(val16);
 				ser.td.alt.vario = ((double)ivario)/100.0;
 				d.vario = (int)ser.td.alt.vario;
+				if(ser.is_main) {
+					Mwp.panelbox.update(Panel.View.VARIO, Vario.Update.VARIO);
+				}
 			}
 			break;
 		case CRSF.ATTI_ID:
