@@ -7,6 +7,7 @@ enum State {
 }
 
 const RADIO_ADDRESS: u8 = 0xea;
+const MSP_SYNC: u8 = 0xc8;
 const TELEMETRY_RX_PACKET_SIZE: u8 = 128;
 
 const ATTITODEG: f32 = 57.29578 / 10000.0;
@@ -14,6 +15,7 @@ const ATTITODEG: f32 = 57.29578 / 10000.0;
 const GPS_ID: u8 = 0x02;
 const VARIO_ID: u8 = 0x07;
 const BAT_ID: u8 = 0x08;
+const BARO_ALT: u8 = 0x09;
 const AIRSPEED_ID: u8 = 0x0A;
 const LINKSTATS_ID: u8 = 0x14;
 const ATTI_ID: u8 = 0x1E;
@@ -84,7 +86,7 @@ impl CRSFReader {
         for e in data.iter() {
             match self.state {
                 State::Addr => {
-                    if *e == RADIO_ADDRESS {
+                    if *e == RADIO_ADDRESS || *e == MSP_SYNC {
                         self.init();
                         self.state = State::Len;
                     } else {
@@ -167,6 +169,32 @@ impl CRSFReader {
 		    "GPS decode error".to_string()
 		}
             }
+
+	    BARO_ALT => {
+		if self.payload.len() > 1 {
+		    let baroalt: f32;
+		    let barovario: f32;
+
+                    let baroraw  = u16::from_be_bytes(self.payload[0..2].try_into().unwrap());
+		    if baroraw & 0x8000 == 0x8000 {
+			baroalt = (baroraw & 0x7fff) as f32
+		    } else {
+			baroalt = (baroraw-10000) as f32 / 10.0
+		    }
+		    if self.payload.len() == 4 {
+			let variob  = i16::from_be_bytes(self.payload[2..4].try_into().unwrap());
+			barovario = variob as f32 / 100.0;
+			format!("BAROALTV {} m {}cm/s", baroalt,barovario)
+		    } else {
+			format!("BAROALT {} m", baroalt)
+		    }
+		} else {
+		    "BAROALT decode error".to_string()
+		}
+
+
+	    }
+
             VARIO_ID => {
 		if self.payload.len() == 2 {
                     let vario = i16::from_be_bytes(self.payload[0..2].try_into().unwrap());

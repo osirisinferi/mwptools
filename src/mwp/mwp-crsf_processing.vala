@@ -284,12 +284,19 @@ namespace CRSF {
 			break;
 		case CRSF.BARO_ID:
 			ptr= SEDE.deserialise_u16(ptr, out val16);
-			d.alt = (int)__builtin_bswap16(val16);
+			uint16 ualt = (uint16)__builtin_bswap16(val16);
+			if((ualt & 0x8000) == 0x8000) {
+				ser.td.alt.alt = (double)(ualt & 0x7fff);
+			} else {
+				ser.td.alt.alt = (double)((int16)ualt - 10000) / 10.0;
+			}
+			d.alt = (int)ser.td.alt.alt;
 			if (buffer.length > 5) {
 				SEDE.deserialise_u16(ptr, out val16);
-				d.vario = (int)__builtin_bswap16(val16);
+				int16 ivario = (int16)__builtin_bswap16(val16);
+				ser.td.alt.vario = ((double)ivario)/100.0;
+				d.vario = (int)ser.td.alt.vario;
 			}
-			ser.td.alt.alt = d.alt;
 			break;
 		case CRSF.ATTI_ID:
 			ptr= SEDE.deserialise_u16(ptr, out val16);  // Pitch radians *10000
