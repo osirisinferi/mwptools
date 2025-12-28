@@ -546,7 +546,7 @@ namespace Frsky {
 			double dv = ((int) val / 10.0);
 			s.vario = (int16)dv;
 			if(ser.is_main) {
-				if (Math.fabs(ser.td.alt.vario - dv) > 1.0) {
+				if (Math.fabs(ser.td.alt.vario - dv) > 0.1) {
 					ser.td.alt.vario = dv;
 					Mwp.panelbox.update(Panel.View.VARIO, Vario.Update.VARIO);
 				}

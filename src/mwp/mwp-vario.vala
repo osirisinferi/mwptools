@@ -70,9 +70,9 @@ namespace Vario {
 
 		private void update_vario(double vs) {
 			Gdk.Texture t;
-			if (vs > 0) {
+			if (vs > 0.1) {
 				t =up;
-			} else if (vs < 0) {
+			} else if (vs < -0.1) {
 				t = down;
 			} else {
 				t = none;

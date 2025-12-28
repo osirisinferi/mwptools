@@ -1090,8 +1090,7 @@ namespace Mwp {
 			  double dea = (double)al.estalt/100.0;
 
 			  var altup = (Math.fabs(ser.td.alt.alt - dea) > 1.0);
-			  var varup = (Math.fabs(ser.td.alt.vario - dv) > 1.0);
-
+			  var varup = (Math.fabs(ser.td.alt.vario - dv) > 0.1);
 			  if(varup) {
 				  ser.td.alt.vario = dv;
 				  Mwp.panelbox.update(Panel.View.VARIO, Vario.Update.VARIO);
