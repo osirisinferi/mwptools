@@ -1087,10 +1087,21 @@ namespace Mwp {
 			  rp = SEDE.deserialise_i32(raw, out al.estalt);
 			  SEDE.deserialise_i16(rp, out al.vario);
 			  double dv = al.vario/100.0;
+			  var mdv = dv;
 			  double dea = (double)al.estalt/100.0;
-
 			  var altup = (Math.fabs(ser.td.alt.alt - dea) > 1.0);
+
+			  double cdv;
+			  calc_vario(dea, out cdv);
+			  if(Mwp.conf.vario_prefer_calc) {
+				  dv = cdv;
+			  }
 			  var varup = (Math.fabs(ser.td.alt.vario - dv) > 0.1);
+			  if(Mwp.DebugFlags.VARIO in Mwp.debug_flags) {
+				  double vband = Mwp.conf.vario_deadband / 2.0;
+				  unichar cdirn = (dv > vband) ? '↑' : (dv < -vband) ? '↓' : '=';
+				  MWPLog.message("VARIO alt=%.3f MSP %.3f calc %.3f %s\n", dea, mdv, cdv, cdirn.to_string());
+			  }
 			  if(varup) {
 				  ser.td.alt.vario = dv;
 				  Mwp.panelbox.update(Panel.View.VARIO, Vario.Update.VARIO);

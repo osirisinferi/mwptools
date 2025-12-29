@@ -48,7 +48,8 @@ File.open(dfile, "w") do |f0|
       rescue
         STDERR.puts "Summary: #{k} #{s.inspect}"
       end
-      f0.puts "| #{[k,s, d, v[:default]].join(' | ')} |"
+      ks = "<a name=\"option-#{k}\">#{k}</a>"
+      f0.puts "| #{[ks,s, d, v[:default]].join(' | ')} |"
       df = v[:default]
       begin
         df.gsub!('"', "'")

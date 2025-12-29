@@ -135,6 +135,7 @@ namespace Mwp {
 		RDRLIST,	// 1024
 		MAPS,       // 2048
 		MAVLINK,    // 4096
+		VARIO,      // 8192
     }
 
 	[Flags]

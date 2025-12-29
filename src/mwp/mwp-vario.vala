@@ -30,6 +30,7 @@ namespace Vario {
 		private Gdk.Texture down;
 		private Gdk.Texture none;
 		private Gdk.Texture lastt;
+		private double band = 0.5;
 
 		public View() {
 			this.orientation = Gtk.Orientation.VERTICAL;
@@ -59,6 +60,7 @@ namespace Vario {
 			this.append(vimage);
 			this.append(vlabel);
 			lastt = null;
+			band = Mwp.conf.vario_deadband / 2.0;
 		}
 
 		public void update(Update what) {
@@ -70,17 +72,17 @@ namespace Vario {
 
 		private void update_vario(double vs) {
 			Gdk.Texture t;
-			if (vs > 0.1) {
+			if (vs > band) {
 				t =up;
-			} else if (vs < -0.1) {
+			} else if (vs < - band) {
 				t = down;
 			} else {
 				t = none;
 			}
 			if (t != lastt) {
 				vimage.set_paintable(t);
-				vimage.hexpand = true;
-				vimage.vexpand = true;
+				//				vimage.hexpand = true;
+				//vimage.vexpand = true;
 				lastt = t;
 			}
 			/*

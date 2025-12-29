@@ -87,7 +87,7 @@ namespace Mwp {
 				}
 				rebase.relocate(ref lat,ref lon);
 			}
-			gf.alt /= 100;
+			double falt = gf.alt / 100.0; // cm => m
 			var fix = (gf.sats & 3);
 			var lsats = (gf.sats >> 2);
 			double ddm;
@@ -107,11 +107,11 @@ namespace Mwp {
 				ser.td.gps.lon = lon;
 			}
 
-			if(Math.fabs(ser.td.alt.alt - gf.alt) > 1.0) {
+			if(Math.fabs(ser.td.alt.alt - falt) > 1.0) {
 				fvup |= FlightBox.Update.ALT;
 				ttup |= TelemTracker.Fields.ALT;
-				ser.td.alt.alt = gf.alt;
-				ser.td.gps.alt = gf.alt + ser.td.origin.alt;
+				ser.td.alt.alt = falt;
+				ser.td.gps.alt = falt + ser.td.origin.alt;
 			}
 
 			if(Math.fabs(ser.td.gps.gspeed - gf.speed) > 0.1) {
@@ -143,15 +143,11 @@ namespace Mwp {
 				if(ser.is_main) {
 					flash_gps();
 					nsats = lsats;
-					MSP_ALTITUDE al = MSP_ALTITUDE();
-					al.estalt = gf.alt;
 					double dv;
-					if(calc_vario(gf.alt, out dv)) {
+					if(calc_vario(falt, out dv)) {
 						ser.td.alt.vario = dv;
 						Mwp.panelbox.update(Panel.View.VARIO, Vario.Update.VARIO);
 					}
-					al.vario = (int16)dv;
-
 					sat_coverage();
 					_nsats = nsats;
 					update_pos_info();
@@ -189,7 +185,7 @@ namespace Mwp {
 						}
 					}
 					if(want_special != 0) {
-						process_pos_states(lat, lon, gf.alt/100.0, "GFrame");
+						process_pos_states(lat, lon, falt, "GFrame");
 					}
 				}
 			}

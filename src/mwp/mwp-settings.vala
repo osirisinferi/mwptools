@@ -127,6 +127,9 @@ public class MWPSettings : GLib.Object {
 	public bool use_fallback_video {get; set; default=false;}
     public string rrcolour {get; set; default="";}
 
+	public bool vario_prefer_calc {get; set; default=false;}
+	public double vario_deadband {get; set; default=1.0;}
+
 	construct {
 #if DARWIN
 		string uc =  Environment.get_user_config_dir();
@@ -260,6 +263,8 @@ public class MWPSettings : GLib.Object {
 		settings.bind("use-fallback-video", this, "use-fallback-video", SettingsBindFlags.DEFAULT);
 		settings.bind("radar-range-colour", this, "rrcolour", SettingsBindFlags.DEFAULT);
 
+		settings.bind("vario-prefer-calc", this, "vario-prefer-calc", SettingsBindFlags.DEFAULT);
+		settings.bind("vario-deadband", this, "vario-deadband", SettingsBindFlags.DEFAULT);
 
 		settings.bind("p-width", Mwp.window, "default-width", SettingsBindFlags.DEFAULT);
 		settings.bind("p-height", Mwp.window, "default-height", SettingsBindFlags.DEFAULT);

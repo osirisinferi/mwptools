@@ -743,7 +743,7 @@ public class SQLPlayer : Object {
 		}
 
 		double dv;
-		if(Mwp.calc_vario(t.alt, out dv) || upd == DrawMode.FORCE) {
+		if(Mwp.calc_vario((double)t.alt, out dv) || upd == DrawMode.FORCE) {
 			Mwp.msp.td.alt.vario = dv;
 			if (upd != DrawMode.OFF) {
 				Mwp.panelbox.update(Panel.View.VARIO, Vario.Update.VARIO);

@@ -194,12 +194,14 @@ namespace CRSF {
 					Mwp.flash_gps();
 					if(Mwp.armed == 1) {
 						if(HomePoint.is_valid()) {
-							double dv;
-							if (Mwp.calc_vario(alt, out dv)) {
-								var varup = (Math.fabs(ser.td.alt.vario - dv) > 0.1);
-								if(varup) {
-									ser.td.alt.vario = dv;
-									Mwp.panelbox.update(Panel.View.VARIO, Vario.Update.VARIO);
+							if(Mwp.conf.vario_prefer_calc) {
+								double dv;
+								if (Mwp.calc_vario((double)alt, out dv)) {
+									var varup = (Math.fabs(ser.td.alt.vario - dv) > 0.1);
+									if(varup) {
+										ser.td.alt.vario = dv;
+										Mwp.panelbox.update(Panel.View.VARIO, Vario.Update.VARIO);
+									}
 								}
 							}
 							if(nsat >= Mwp.msats) {
@@ -274,6 +276,9 @@ namespace CRSF {
 				double dv = ((double)val16)/100.0;
 				d.vario = (int)dv;
 				if(ser.is_main) {
+					if(Mwp.conf.vario_prefer_calc) {
+						Mwp.calc_vario(ser.td.alt.alt, out dv);
+					}
 					if (Math.fabs(ser.td.alt.vario-dv) > 0.1) {
 						ser.td.alt.vario = dv;
 						Mwp.panelbox.update(Panel.View.VARIO, Vario.Update.VARIO);
@@ -315,6 +320,9 @@ namespace CRSF {
 				SEDE.deserialise_u16(ptr, out val16);
 				int16 ivario = (int16)__builtin_bswap16(val16);
 				double dv = ((double)ivario)/100.0;
+				if(Mwp.conf.vario_prefer_calc) {
+					Mwp.calc_vario(ser.td.alt.alt, out dv);
+				}
 				d.vario = (int)dv;
 				if(ser.is_main) {
 					if (Math.fabs(ser.td.alt.vario-dv) > 0.1) {

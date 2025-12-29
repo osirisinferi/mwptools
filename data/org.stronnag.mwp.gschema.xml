@@ -754,6 +754,22 @@
      <description>If true, where valid DEM is available for home and vehicle locations, AGL (Above Ground Level) will be shown in place of home relative altitude.</description>
    </key>
 
+   <key name="vario-deadband" type="d">
+     <default>1.0</default>
+     <summary>Vario Deadband</summary>
+     <description>Deadband in which flight is considered level. The
+     default of 1.0m/s means that vario between -0.5m/s and 0.5m/s
+     will be considered 0.</description>
+   </key>
+
+   <key name="vario-prefer-calc" type="b">
+     <default>false</default>
+     <summary>Vario source</summary>
+     <description>For altitude sources that provide vario from the FC,
+     setting this key to true means mwp will ignore the FC provided vario and
+     instead calculate vario from changes in altitude.</description>
+   </key>
+
    <key name="use-fallback-video" type="b">
      <default>false</default>
      <summary>Use fallback video player</summary>

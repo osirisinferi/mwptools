@@ -36,7 +36,7 @@ namespace Mwp {
 	internal const double POSDELTA = 1e-7;
 
 	uint8 last_gmode;
-	int lealt=0;
+	double lealt=0;
 	double lvticks=0;
 	double lfdiff = 0.0;
 
@@ -81,14 +81,14 @@ namespace Mwp {
 		return d;
 	}
 
-    private bool calc_vario(int ealt, out double fdiff) {
+    private bool calc_vario(double ealt, out double fdiff) {
         fdiff = lfdiff;
         if((replayer & Player.FAST_MASK) != Player.FAST_MASK) {
 			var lv = lastp.elapsed();
 			var et  =  lv - lvticks;
 			if (et > 0.5) {
-				int adiff  = ealt - lealt;
-				fdiff = (double)adiff / et;
+				double adiff  = ealt - lealt;
+				fdiff = adiff / et;
 				lealt = ealt;
 				lvticks = lv;
 				lfdiff = fdiff;

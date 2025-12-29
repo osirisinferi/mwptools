@@ -545,6 +545,9 @@ namespace Frsky {
 		case SportDev.FrID.VARIO_ID:
 			double dv = ((int) val / 10.0);
 			s.vario = (int16)dv;
+			if(Mwp.conf.vario_prefer_calc) {
+				Mwp.calc_vario(ser.td.alt.alt, out dv);
+			}
 			if(ser.is_main) {
 				if (Math.fabs(ser.td.alt.vario - dv) > 0.1) {
 					ser.td.alt.vario = dv;
