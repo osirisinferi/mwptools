@@ -1667,631 +1667,643 @@
 </thead>
 <tbody>
 <tr>
-<td>adjust-tz</td>
+<td><a name="option-adjust-tz">adjust-tz</a></td>
 <td>Adjust FC's TZ (and DST)</td>
 <td>Option for whether mwp should adjust FC's TZ (and DST) based on the local clock</td>
 <td>true</td>
 </tr>
 <tr>
-<td>alt-prefer-agl</td>
+<td><a name="option-alt-prefer-agl">alt-prefer-agl</a></td>
 <td>Altitude / AGL Display</td>
 <td>If true, where valid DEM is available for home and vehicle locations, AGL (Above Ground Level) will be shown in place of home relative altitude.</td>
 <td>false</td>
 </tr>
 <tr>
-<td>armed-msp-placebo</td>
+<td><a name="option-armed-msp-placebo">armed-msp-placebo</a></td>
 <td>Antidote to armed menus placebo</td>
 <td>Whether to suppress desensitising of MSP action items when armed.</td>
 <td>false</td>
 </tr>
 <tr>
-<td>arming-speak</td>
+<td><a name="option-arming-speak">arming-speak</a></td>
 <td>Speak arming states</td>
 <td>Whether to reporting arming state by audio</td>
 <td>false</td>
 </tr>
 <tr>
-<td>atexit</td>
+<td><a name="option-atexit">atexit</a></td>
 <td>Something that is executed at exit</td>
 <td>e.g. <tt>gsettings set org.gnome.settings-daemon.plugins.power idle-dim true</tt>. See also <tt>manage-power</tt> (and consider setting <tt>manage-power</tt> to <tt>true</tt> instead).</td>
 <td>""</td>
 </tr>
 <tr>
-<td>atstart</td>
+<td><a name="option-atstart">atstart</a></td>
 <td>Something that is executed at startup</td>
 <td>e.g. <tt>gsettings set org.gnome.settings-daemon.plugins.power idle-dim false</tt>. See also <tt>manage-power</tt> (and consider setting to true).</td>
 <td>""</td>
 </tr>
 <tr>
-<td>audio-on-arm</td>
+<td><a name="option-audio-on-arm">audio-on-arm</a></td>
 <td>Start audio on arm</td>
 <td>Option to start audio on arm (and stop on disarm)</td>
 <td>true</td>
 </tr>
 <tr>
-<td>auto-follow</td>
+<td><a name="option-auto-follow">auto-follow</a></td>
 <td>Set auto-follow</td>
 <td>Option to set auto-follow on start (track vehicle)</td>
 <td>true</td>
 </tr>
 <tr>
-<td>auto-restore-mission</td>
+<td><a name="option-auto-restore-mission">auto-restore-mission</a></td>
 <td>Whether to automatically import a mission in FC memory to MWP</td>
 <td>If the FC holds a valid mission in memory, and there is no mission loaded into MWP, this setting controls whether MWP automatically downloads the mission.</td>
 <td>false</td>
 </tr>
 <tr>
-<td>autoload-geozones</td>
+<td><a name="option-autoload-geozones">autoload-geozones</a></td>
 <td>Autoload geozones from FC</td>
 <td>Autoload geozones from FC on FC connect, remove from display on FC disconnect</td>
 <td>false</td>
 </tr>
 <tr>
-<td>autoload-safehomes</td>
+<td><a name="option-autoload-safehomes">autoload-safehomes</a></td>
 <td>Load safehomes on connect</td>
 <td>If true, then safehomes will be loaded from the FC on connection.</td>
 <td>false</td>
 </tr>
 <tr>
-<td>baudrate</td>
+<td><a name="option-baudrate">baudrate</a></td>
 <td>Baud rate</td>
 <td>Serial baud rate</td>
 <td>115200</td>
 </tr>
 <tr>
-<td>beep</td>
+<td><a name="option-beep">beep</a></td>
 <td>Beep for alerts</td>
 <td>Option to emit an alert sound for alerts.</td>
 <td>true</td>
 </tr>
 <tr>
-<td>blackbox-decode</td>
+<td><a name="option-blackbox-decode">blackbox-decode</a></td>
 <td>Name of the blackbox_decode application</td>
 <td>Name of the blackbox_decode application (in case there are separate for iNav and betaflight)</td>
 <td>"blackbox_decode"</td>
 </tr>
 <tr>
-<td>bluez-disco</td>
+<td><a name="option-bluez-disco">bluez-disco</a></td>
 <td>Use Bluetooth discovery</td>
 <td>(Linux only) Only discovered Bluetooth serial devices with non-zero RSSI will be offered</td>
 <td>true</td>
 </tr>
 <tr>
-<td>default-altitude</td>
+<td><a name="option-default-altitude">default-altitude</a></td>
 <td>Default altitude</td>
 <td>Default Altitude for mission (m)</td>
 <td>20</td>
 </tr>
 <tr>
-<td>default-latitude</td>
+<td><a name="option-default-latitude">default-latitude</a></td>
 <td>Default Latitude</td>
 <td>Default Latitude when no GPS</td>
 <td>50.909528</td>
 </tr>
 <tr>
-<td>default-loiter</td>
+<td><a name="option-default-loiter">default-loiter</a></td>
 <td>Default Loiter time</td>
 <td>Default Loiter time</td>
 <td>30</td>
 </tr>
 <tr>
-<td>default-longitude</td>
+<td><a name="option-default-longitude">default-longitude</a></td>
 <td>Default Longitude</td>
 <td>Default Longitude when no GPS</td>
 <td>-1.532936</td>
 </tr>
 <tr>
-<td>default-map</td>
+<td><a name="option-default-map">default-map</a></td>
 <td>Default Map</td>
 <td>Default map <em>key</em></td>
 <td>""</td>
 </tr>
 <tr>
-<td>default-nav-speed</td>
+<td><a name="option-default-nav-speed">default-nav-speed</a></td>
 <td>Default Nav speed</td>
 <td>Default Nav speed (m/s). For calculating durations only.</td>
 <td>7.0</td>
 </tr>
 <tr>
-<td>default-video-uri</td>
+<td><a name="option-default-video-uri">default-video-uri</a></td>
 <td>Default video URI</td>
 <td>Default entry in the video player URI chooser</td>
 <td>""</td>
 </tr>
 <tr>
-<td>default-zoom</td>
+<td><a name="option-default-zoom">default-zoom</a></td>
 <td>Default Map zoom</td>
 <td>Default map zoom</td>
 <td>15</td>
 </tr>
 <tr>
-<td>delta-minspeed</td>
+<td><a name="option-delta-minspeed">delta-minspeed</a></td>
 <td>Minimum speed for elapsed distance updates</td>
 <td>Minimum speed for elapsed distance updates (m/s). Default is zero, which means the elapsed distance is always updated; larger values will take out hover / jitter movements.</td>
 <td>0.0</td>
 </tr>
 <tr>
-<td>device-names</td>
+<td><a name="option-device-names">device-names</a></td>
 <td>Device names</td>
 <td>A list of device names to be added to those that can be auto-discovered</td>
 <td>[]</td>
 </tr>
 <tr>
-<td>display-distance</td>
+<td><a name="option-display-distance">display-distance</a></td>
 <td>Distance units</td>
 <td>0=metres, 1=feet, 2=yards</td>
 <td>0</td>
 </tr>
 <tr>
-<td>display-dms</td>
+<td><a name="option-display-dms">display-dms</a></td>
 <td>Position display</td>
 <td>Show positions as dd:mm:ss rather than decimal degrees</td>
 <td>false</td>
 </tr>
 <tr>
-<td>display-speed</td>
+<td><a name="option-display-speed">display-speed</a></td>
 <td>Speed units</td>
 <td>0=metres/sec, 1=kilometres/hour, 2=miles/hour, 3=knots</td>
 <td>0</td>
 </tr>
 <tr>
-<td>dump-unknown</td>
+<td><a name="option-dump-unknown">dump-unknown</a></td>
 <td>dump unknown</td>
 <td>dump unknown message payload (debug aid)</td>
 <td>false</td>
 </tr>
 <tr>
-<td>espeak-voice</td>
+<td><a name="option-espeak-voice">espeak-voice</a></td>
 <td>Default espeak voice</td>
 <td>Default espeak voice (see espeak documentation)</td>
 <td>"en"</td>
 </tr>
 <tr>
-<td>flash-warn</td>
+<td><a name="option-flash-warn">flash-warn</a></td>
 <td>Flash storage warning</td>
 <td>If a dataflash is configured for black box, and this key is non-zero, a warning is generated if the data flash is greater than "flash-warn" percent full.</td>
 <td>0</td>
 </tr>
 <tr>
-<td>flite-voice-file</td>
+<td><a name="option-flite-voice-file">flite-voice-file</a></td>
 <td>Default flite voice file</td>
 <td>Default flite voice file (full path, *.flitevox), see flite documentation)</td>
 <td>""</td>
 </tr>
 <tr>
-<td>forward</td>
+<td><a name="option-forward">forward</a></td>
 <td>Types of message to forward</td>
 <td>Types of message to forward (none, LTM, minLTM, minMAV, all, MSP1, MSP2, MAV1, MAV2)</td>
 <td>"minLTM"</td>
 </tr>
 <tr>
-<td>ga-alt</td>
+<td><a name="option-ga-alt">ga-alt</a></td>
 <td>Units for GA (ADSB) Altiude</td>
 <td>0=m, 1=ft, 2=FL</td>
 <td>0</td>
 </tr>
 <tr>
-<td>ga-range</td>
+<td><a name="option-ga-range">ga-range</a></td>
 <td>Units for GA (ADSB) Range</td>
 <td>0=m, 1=km, 2=miles, 3=nautical miles</td>
 <td>0</td>
 </tr>
 <tr>
-<td>ga-speed</td>
+<td><a name="option-ga-speed">ga-speed</a></td>
 <td>Units for GA (ADSB) Speed</td>
 <td>0=m/s, 1=kph, 2=mph, 3=knots</td>
 <td>0</td>
 </tr>
 <tr>
-<td>geouser</td>
+<td><a name="option-geouser">geouser</a></td>
 <td>User account on geonames.org</td>
 <td>A user account to query geonames.org for blackbox log timezone info. A default account of 'mwptools' is provided; however users are requested to create their own account.</td>
 <td>"mwptools"</td>
 </tr>
 <tr>
-<td>gpsd-host</td>
+<td><a name="option-gpsd-host">gpsd-host</a></td>
 <td>Gpsd provider</td>
 <td>Provider for GCS icon location via gpsd. Default is "localhost", can be set to other host name or IP address. Setting blank ('') disables.</td>
 <td>"localhost"</td>
 </tr>
 <tr>
-<td>gpsintvl</td>
+<td><a name="option-gpsintvl">gpsintvl</a></td>
 <td>Gps sanity time (m/s)</td>
 <td>Gps sanity time (m/s), check for current fix</td>
 <td>2000</td>
 </tr>
 <tr>
-<td>ident-limit</td>
+<td><a name="option-ident-limit">ident-limit</a></td>
 <td>MSP_IDENT limit for MSP recognition</td>
 <td>Timeout value in seconds for a MSP FC to reply to a MSP_INDENT probe. Effectively a timeout counter in seconds. Set to a negative value to disable.</td>
 <td>60</td>
 </tr>
 <tr>
-<td>ignore-nm</td>
+<td><a name="option-ignore-nm">ignore-nm</a></td>
 <td>Ignore Network Manager</td>
 <td>Linux / FreeBSD : Set to true to always ignore NM status (may slow down startup)</td>
 <td>false</td>
 </tr>
 <tr>
-<td>kml-path</td>
+<td><a name="option-kml-path">kml-path</a></td>
 <td>Directory for KML overlays</td>
 <td>Directory for KML overlays, default / not set = current directory</td>
 <td>""</td>
 </tr>
 <tr>
-<td>log-on-arm</td>
+<td><a name="option-log-on-arm">log-on-arm</a></td>
 <td>Start logging on arm</td>
 <td>Option to start logging on arm (and stop on disarm)</td>
 <td>false</td>
 </tr>
 <tr>
-<td>log-path</td>
+<td><a name="option-log-path">log-path</a></td>
 <td>Directory for replay log files</td>
 <td>Directory for log files (for replay), default = current directory</td>
 <td>""</td>
 </tr>
 <tr>
-<td>log-save-path</td>
+<td><a name="option-log-save-path">log-save-path</a></td>
 <td>Directory for storing log files</td>
 <td>Directory for log files (for save), default / not set = current directory</td>
 <td>""</td>
 </tr>
 <tr>
-<td>los-margin</td>
+<td><a name="option-los-margin">los-margin</a></td>
 <td>Margin(m) for LOS Analysis</td>
 <td>Margin(m) for LOS Analysis</td>
 <td>0</td>
 </tr>
 <tr>
-<td>mag-sanity</td>
+<td><a name="option-mag-sanity">mag-sanity</a></td>
 <td>Enable mag sanity checking</td>
 <td>Mwp offers a primitive mag sanity checker that compares compass heading with GPS course over the ground using LTM (only). There are various hard-coded constraints (speed &gt; 3m/s, certain flight modes) and two configurable parameters that should be set here in order to enable this check. The parameters are angular difference (⁰) and duration (s). The author finds a settings of 45,3 (i.e. 45⁰ over 3 seconds) works OK, detecting real instances (a momentarily breaking cable) and not reporting false positives.</td>
 <td>""</td>
 </tr>
 <tr>
-<td>manage-power</td>
+<td><a name="option-manage-power">manage-power</a></td>
 <td>Manage power and screen</td>
 <td>Whether to manage idle and screen saver</td>
 <td>false</td>
 </tr>
 <tr>
-<td>map-sources</td>
+<td><a name="option-map-sources">map-sources</a></td>
 <td>Additional Map sources</td>
 <td>JSON file defining additional map sources</td>
 <td>""</td>
 </tr>
 <tr>
-<td>mapbox-apikey</td>
+<td><a name="option-mapbox-apikey">mapbox-apikey</a></td>
 <td>Mapbox API Key</td>
 <td>Mapbox API key, enables Mapbox as a map Provider. Setting blank ('') disables, unless the API key is in the <tt>libsecret</tt> credential store.</td>
 <td>""</td>
 </tr>
 <tr>
-<td>mavlink-sysid</td>
+<td><a name="option-mavlink-sysid">mavlink-sysid</a></td>
 <td>Sysid for synthesised MAVLink</td>
 <td></td>
 <td>106</td>
 </tr>
 <tr>
-<td>max-climb-angle</td>
+<td><a name="option-max-climb-angle">max-climb-angle</a></td>
 <td>Maximum climb angle highlight for terrain analysis</td>
 <td>If non-zero, any climb angles exceeding the specified value will be highlighted in Terrain Analysis - Climb / Dive report. Note that the absolute value is taken as a positive (climb) angle</td>
 <td>0.0</td>
 </tr>
 <tr>
-<td>max-dive-angle</td>
+<td><a name="option-max-dive-angle">max-dive-angle</a></td>
 <td>Maximum dive angle highlight for terrain analysis</td>
 <td>If non-zero, any dive angles exceeding the specified value will be highlighted in Terrain Analysis Climb / Dive report. Note that the absolute value is taken as a negative (dive) angle</td>
 <td>0.0</td>
 </tr>
 <tr>
-<td>max-home-delta</td>
+<td><a name="option-max-home-delta">max-home-delta</a></td>
 <td>Home position delta (m)</td>
 <td>Maximum variation of home position without verbal alert</td>
 <td>2.5</td>
 </tr>
 <tr>
-<td>max-radar-slots</td>
+<td><a name="option-max-radar-slots">max-radar-slots</a></td>
 <td>Maximum number of INAV Radar vehicles</td>
 <td>Maximum number of vehicles reported by INAV Radar</td>
 <td>4</td>
 </tr>
 <tr>
-<td>max-wps</td>
+<td><a name="option-max-wps">max-wps</a></td>
 <td>Maximum number of WP supported</td>
 <td>Maximum number of WP supported (should match most capable FC firmware)</td>
 <td>120</td>
 </tr>
 <tr>
-<td>min-dem-zoom</td>
+<td><a name="option-min-dem-zoom">min-dem-zoom</a></td>
 <td>Minimum zoom for DEM loading</td>
 <td>DEMs will not be fetched if zoom is below this value</td>
 <td>9</td>
 </tr>
 <tr>
-<td>mission-icon-alpha</td>
+<td><a name="option-mission-icon-alpha">mission-icon-alpha</a></td>
 <td>Alpha for mission icons</td>
 <td>Alpha (opacity) for mission icons in the range 0 - 255.</td>
 <td>160</td>
 </tr>
 <tr>
-<td>mission-meta-tag</td>
+<td><a name="option-mission-meta-tag">mission-meta-tag</a></td>
 <td>Use meta vice mwp in mission file</td>
 <td>If true, the legacy 'mwp' tag for optional data in mission files is named 'meta'</td>
 <td>false</td>
 </tr>
 <tr>
-<td>mission-path</td>
+<td><a name="option-mission-path">mission-path</a></td>
 <td>Directory for mission files</td>
 <td>Directory for mission files, default / not set = current directory</td>
 <td>""</td>
 </tr>
 <tr>
-<td>msp2-adsb</td>
+<td><a name="option-msp2-adsb">msp2-adsb</a></td>
 <td>MSP2_ADSB_VEHICLE_LIST usage</td>
 <td>Options for requesting MSP2_ADSB_VEHICLE_LIST. "off": never request, "on:" always request, "auto:" heuristic based on serial settings / bandwidth</td>
 <td>"off"</td>
 </tr>
 <tr>
-<td>msprc-cycletime</td>
+<td><a name="option-msprc-cycletime">msprc-cycletime</a></td>
 <td>MSP_SET_RAW_RC cycle time (microseconds)</td>
 <td>Cycle time (ms) for MSP_SET_RAW_RC messages (if enabled). INAV requires a minimum of 5Hz refresh (200ms). A lower cycle time will improve RC response but reduce the MSP telemetry refresh rate</td>
 <td>150</td>
 </tr>
 <tr>
-<td>msprc-enabled</td>
+<td><a name="option-msprc-enabled">msprc-enabled</a></td>
 <td>MSP_SET_RAW_RC enablement</td>
 <td>Whether MSP_SET_RAW_RC message transmission is enabled. Requires a mapping file</td>
 <td>false</td>
 </tr>
 <tr>
-<td>msprc-full-duplex</td>
+<td><a name="option-msprc-full-duplex">msprc-full-duplex</a></td>
 <td>MSP_SET_RAW_RC full duplex transmission</td>
 <td>Use full duplex transmission for MSP_SET_RAW_RC messages. This will better ensure that the cycle-time requirement is met. <b>If the device does not support full duplex, enabling this will result in major telemetry failure</b>.</td>
 <td>false</td>
 </tr>
 <tr>
-<td>msprc-settings</td>
+<td><a name="option-msprc-settings">msprc-settings</a></td>
 <td>Handset Mapping file</td>
 <td>Mapping file defining the mapping between handset input devices to RC channels for MSP_SET_RAW_RC messages</td>
 <td>""</td>
 </tr>
 <tr>
-<td>mwxml-version</td>
+<td><a name="option-mwxml-version">mwxml-version</a></td>
 <td>MultiWii Mission XML version</td>
 <td>Version value in MW XML mission files. Legacy MW requires <tt>2.3 pre8</tt>. Note that INAV mission files may not be NOT compatible with legacy MW (and vice versa). If not set, the mwp version number is used.</td>
 <td>""</td>
 </tr>
 <tr>
-<td>no-poller-pause</td>
+<td><a name="option-no-poller-pause">no-poller-pause</a></td>
 <td>Don't pause the MSP poller for bulk transfers</td>
 <td>Traditionally, mwp pauses the MSP poller for bulk transfers (WP, Geozone, Safehome). This option allows polling to continue, interleaved with the bulk transfer.</td>
 <td>false</td>
 </tr>
 <tr>
-<td>osd-mode</td>
+<td><a name="option-osd-mode">osd-mode</a></td>
 <td>Data items overlaid on the map OSD</td>
 <td>0 = none, 1 = current WP/Max WP, 2 = next WP distance and course. This is a mask, so 3 means both OSD items.</td>
 <td>3</td>
 </tr>
 <tr>
-<td>p-height</td>
+<td><a name="option-p-height">p-height</a></td>
 <td>Internal setting [p]</td>
 <td></td>
 <td>720</td>
 </tr>
 <tr>
-<td>p-is-fullscreen</td>
+<td><a name="option-p-is-fullscreen">p-is-fullscreen</a></td>
 <td>Internal setting [p]</td>
 <td></td>
 <td>false</td>
 </tr>
 <tr>
-<td>p-is-maximised</td>
+<td><a name="option-p-is-maximised">p-is-maximised</a></td>
 <td>Internal setting [p]</td>
 <td></td>
 <td>true</td>
 </tr>
 <tr>
-<td>p-pane-vertical</td>
+<td><a name="option-p-pane-vertical">p-pane-vertical</a></td>
 <td>Internal setting [p]</td>
 <td>Please do not change this unless you appreciate the consequences</td>
 <td>true</td>
 </tr>
 <tr>
-<td>p-pane-width</td>
+<td><a name="option-p-pane-width">p-pane-width</a></td>
 <td>Internal setting [p]</td>
 <td>Please do not change this unless you appreciate the consequences</td>
 <td>0</td>
 </tr>
 <tr>
-<td>p-width</td>
+<td><a name="option-p-width">p-width</a></td>
 <td>Internal setting [p]</td>
 <td></td>
 <td>1280</td>
 </tr>
 <tr>
-<td>poll-timeout</td>
+<td><a name="option-poll-timeout">poll-timeout</a></td>
 <td>Poll messages timeout (ms)</td>
 <td>Timeout in milliseconds for telemetry poll messages. Note that timer loop has a resolution of 10ms.</td>
 <td>900</td>
 </tr>
 <tr>
-<td>pos-is-centre</td>
+<td><a name="option-pos-is-centre">pos-is-centre</a></td>
 <td>Determines position label content</td>
 <td>Whether the position label is the map centre or the pointer location</td>
 <td>false</td>
 </tr>
 <tr>
-<td>radar-alert-altitude</td>
+<td><a name="option-radar-alert-altitude">radar-alert-altitude</a></td>
 <td>Altitude below which ADS-B alerts may be generated</td>
 <td>Target altitude (metres) below which ADS-B proximity alerts may be generated. Requires that 'radar-alert-range' is also set (non-zero). Setting to 0 disables. Note that ADS-B altitudes are AMSL (or geoid).</td>
 <td>0</td>
 </tr>
 <tr>
-<td>radar-alert-min-speed</td>
+<td><a name="option-radar-alert-min-speed">radar-alert-min-speed</a></td>
 <td>Speed above which ADS-B alerts may be generated</td>
 <td>Target speed (metres/sec) above which ADS-B proximity alerts may be generated. Requires that 'radar-alert-altitude' and "radar-alert-range" are also set.</td>
 <td>10</td>
 </tr>
 <tr>
-<td>radar-alert-range</td>
+<td><a name="option-radar-alert-range">radar-alert-range</a></td>
 <td>Range below which ADS-B alerts may be generated</td>
 <td>Target range (metres) below which ADS-B proximity alerts may be generated. Requires that 'radar-alert-altitude' is also set (non-zero). Setting to 0 disables.</td>
 <td>0</td>
 </tr>
 <tr>
-<td>radar-list-max-altitude</td>
+<td><a name="option-radar-list-max-altitude">radar-list-max-altitude</a></td>
 <td>Maximum altitude for targets to show in the radar list view</td>
 <td>Maximum altitude (metres) to include targets in the radar list view. Targets higher than this value will show only in the map view. This is mainly for ADS-B receivers where there is no need for high altitude targets to be shown. Setting to 0 disables. Note that ADS-B altitudes are AMSL (or geoid).</td>
 <td>0</td>
 </tr>
 <tr>
-<td>radar-range-colour</td>
+<td><a name="option-radar-range-colour">radar-range-colour</a></td>
 <td>Radar alert range rings colour [c]</td>
 <td>Radar alert range ring colour as well know string or CC hex (#rrggbbaa). Requires radar alert range and altitude is set</td>
 <td>""</td>
 </tr>
 <tr>
-<td>rings-colour</td>
+<td><a name="option-rings-colour">rings-colour</a></td>
 <td>Range rings colour [c]</td>
 <td>Range rings colour as well know string or CSS hex (#rrggbbaa)</td>
 <td>"#ffffff20"</td>
 </tr>
 <tr>
-<td>rth-autoland</td>
+<td><a name="option-rth-autoland">rth-autoland</a></td>
 <td>Set land on RTH waypoints</td>
 <td>Automatically assert land on RTH waypoints</td>
 <td>false</td>
 </tr>
 <tr>
-<td>say-bearing</td>
+<td><a name="option-say-bearing">say-bearing</a></td>
 <td>Whether audio report includes bearing</td>
 <td>Whether audio report includes bearing</td>
 <td>true</td>
 </tr>
 <tr>
-<td>show-sticks</td>
+<td><a name="option-show-sticks">show-sticks</a></td>
 <td>Whether to show stick poisitons in log replay</td>
 <td>If "yes", stick position is shown bottom right during log replay, if "no" , never shown. If "icon", then it shown iconified (bottom right)</td>
 <td>"icon"</td>
 </tr>
 <tr>
-<td>sidebar-type</td>
+<td><a name="option-sidebar-type">sidebar-type</a></td>
 <td>Internal setting [p]</td>
 <td>Options for the sidebar type. Unless you know better, leave at auto</td>
 <td>"auto"</td>
 </tr>
 <tr>
-<td>smartport-fuel-unit</td>
+<td><a name="option-smartport-fuel-unit">smartport-fuel-unit</a></td>
 <td>User selected fuel type</td>
 <td>Units label for telemetry "fuel" (none, %, mAh, mWh). Used by S.Port, MSP2_ANALOG and Blackbox replay.</td>
 <td>"none"</td>
 </tr>
 <tr>
-<td>speak-amps</td>
+<td><a name="option-speak-amps">speak-amps</a></td>
 <td>When to speak amps/hr used</td>
 <td>Enumeration of none, live-n, all-n n=1,2,4 : n = how often spoken (modulus basically)</td>
 <td>"none"</td>
 </tr>
 <tr>
-<td>speak-interval</td>
+<td><a name="option-speak-interval">speak-interval</a></td>
 <td>Interval between voice prompts</td>
 <td>Interval between voice prompts, 0 disables</td>
 <td>15</td>
 </tr>
 <tr>
-<td>speech-api</td>
+<td><a name="option-speech-api">speech-api</a></td>
 <td>API for speech synthesis</td>
 <td>On of espeak, speechd, flite. Only change this if you know you have the required development files at build time</td>
 <td>"espeak"</td>
 </tr>
 <tr>
-<td>speechd-voice</td>
+<td><a name="option-speechd-voice">speechd-voice</a></td>
 <td>Default speechd voice</td>
 <td>Default speechd voice (see speechd documentation)</td>
 <td>"male1"</td>
 </tr>
 <tr>
-<td>sqlite-log-path</td>
+<td><a name="option-sqlite-log-path">sqlite-log-path</a></td>
 <td>Directory to save SQLite log files</td>
 <td>Directory to save SQLite log files, if not set, SQLite log files ("Interactive FlightLog replay" are not persisted.</td>
 <td>""</td>
 </tr>
 <tr>
-<td>stats-timeout</td>
+<td><a name="option-stats-timeout">stats-timeout</a></td>
 <td>Timeout for flight statistics display (s)</td>
 <td>Timeout before the flight statistics popup automatically closes. A value of 0 means no timeout.</td>
 <td>30</td>
 </tr>
 <tr>
-<td>symbol-scale</td>
+<td><a name="option-symbol-scale">symbol-scale</a></td>
 <td>Symbol scale</td>
 <td>Symbol scale factor, scales map symbols as multiplier (see also <tt>touch-scale</tt>),</td>
 <td>1.0</td>
 </tr>
 <tr>
-<td>touch-drag-disconnected</td>
+<td><a name="option-touch-drag-disconnected">touch-drag-disconnected</a></td>
 <td>Touch drag behaviour</td>
 <td>If true, dragging a mission point on a touch screen will disconnect the marker from the path, and reconnect it when the drag is completed. This may improve touch drag behaviour.</td>
 <td>true</td>
 </tr>
 <tr>
-<td>touch-scale</td>
+<td><a name="option-touch-scale">touch-scale</a></td>
 <td>Touch symbol scale</td>
 <td>Symbol scale factor, scales map symbols as multiplier (for touch screens); (see also <tt>symbol-scale</tt>),</td>
 <td>1.0</td>
 </tr>
 <tr>
-<td>uc-mission-tags</td>
+<td><a name="option-uc-mission-tags">uc-mission-tags</a></td>
 <td>Upper case mission XML tags</td>
 <td>If true, MISSION, VERSION and MISSIONITEM tags are upper case (for interoperability with legacy Android applications)</td>
 <td>false</td>
 </tr>
 <tr>
-<td>uilang</td>
+<td><a name="option-uilang">uilang</a></td>
 <td>Language Handling</td>
 <td>"en" do everything as English (UI numeric decimal points, voice), "ev" do voice as English (so say 'point' for decimals even when shown as 'comma')</td>
 <td>""</td>
 </tr>
 <tr>
-<td>use-fallback-video</td>
+<td><a name="option-use-fallback-video">use-fallback-video</a></td>
 <td>Use fallback video player</td>
 <td>If true, mwp will use a fallback video player, which will (a) work on Ubuntu 24.04 and derivatives and (b) work on Windows machines that crash with the default player. The downsides of the fallback player include (i) Higher latency for RTSP (c.2000ms) and (ii) no USB Video on Windows.</td>
 <td>false</td>
 </tr>
 <tr>
-<td>view-mode</td>
+<td><a name="option-vario-deadband">vario-deadband</a></td>
+<td>Vario Deadband</td>
+<td>Deadband in which flight is considered level. The default of 1.0m/s means that vario between -0.5m/s and 0.5m/s will be considered 0.</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td><a name="option-vario-prefer-calc">vario-prefer-calc</a></td>
+<td>Vario source</td>
+<td>For altitude sources that provide vario from the FC, setting this key to true means mwp will ignore the FC provided vario and instead calculate vario from changes in altitude.</td>
+<td>false</td>
+</tr>
+<tr>
+<td><a name="option-view-mode">view-mode</a></td>
 <td>UAV view mode</td>
 <td>Options for model view map display</td>
 <td>"inview"</td>
 </tr>
 <tr>
-<td>vlevels</td>
+<td><a name="option-vlevels">vlevels</a></td>
 <td>Voltage levels</td>
 <td>Semi-colon(;) separated list of <em>cell</em> voltages values for transition between voltage label colours</td>
 <td>""</td>
 </tr>
 <tr>
-<td>wp-dist-size</td>
+<td><a name="option-wp-dist-size">wp-dist-size</a></td>
 <td>Font size (points) for OSD WP distance display</td>
 <td>Font size (points) for OSD WP distance display</td>
 <td>56.0</td>
 </tr>
 <tr>
-<td>wp-spotlight</td>
+<td><a name="option-wp-spotlight">wp-spotlight</a></td>
 <td>Style colour for the 'next waypoint' highlight [c]</td>
 <td>Defines CSS hex (RGBA) colour for 'next way point' highlight</td>
 <td>"#ffffff60"</td>
 </tr>
 <tr>
-<td>wp-text-style</td>
+<td><a name="option-wp-text-style">wp-text-style</a></td>
 <td>Style of text used for next WP display [f][c]</td>
 <td>Defines the way the WP numbers are displayed. Font, size and CSS hex (RGBA) description (or well known name, with alpha)</td>
 <td>"Sans 72/#ff000060"</td>
 </tr>
 <tr>
-<td>zone-detect</td>
+<td><a name="option-zone-detect">zone-detect</a></td>
 <td>Application to return timezone from location</td>
 <td>If supplied, the application will be used to return the timezone (in preference to geonames.org). The application should take latitude and longitude as parameters. See samples/tzget.sh</td>
 <td>""</td>
