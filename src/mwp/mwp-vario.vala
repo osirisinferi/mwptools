@@ -35,8 +35,8 @@ namespace Vario {
 		public View() {
 			this.orientation = Gtk.Orientation.VERTICAL;
 			this.spacing = 2;
-			this.hexpand = true;
-			this.vexpand = true;
+			//this.hexpand = true;
+			//this.vexpand = true;
 
 			string fn="";
 			try {
