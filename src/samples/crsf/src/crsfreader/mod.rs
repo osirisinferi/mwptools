@@ -10,7 +10,7 @@ const RADIO_ADDRESS: u8 = 0xea;
 const MSP_SYNC: u8 = 0xc8;
 const TELEMETRY_RX_PACKET_SIZE: u8 = 128;
 
-const ATTITODEG: f32 = 57.29578 / 10000.0;
+const ATTITODEG: f64 = 57.29578 / 10000.0;
 
 const GPS_ID: u8 = 0x02;
 const VARIO_ID: u8 = 0x07;
@@ -147,17 +147,17 @@ impl CRSFReader {
         match self.func {
             GPS_ID => {
 		if self.payload.len() == 15 {
-                    let lat = i32::from_be_bytes(self.payload[0..4].try_into().unwrap()) as f32 / 1e7;
-                    let lon = i32::from_be_bytes(self.payload[4..8].try_into().unwrap()) as f32 / 1e7;
+                    let lat = i32::from_be_bytes(self.payload[0..4].try_into().unwrap()) as f64 / 1e7;
+                    let lon = i32::from_be_bytes(self.payload[4..8].try_into().unwrap()) as f64 / 1e7;
                     let mut v16 = u16::from_be_bytes(self.payload[8..10].try_into().unwrap());
-                    let mut gspeed: f32 = 0.0;
+                    let mut gspeed: f64 = 0.0;
                     if v16 != 0xffff {
-			gspeed = v16 as f32 / 36.0;
+			gspeed = v16 as f64 / 36.0;
                     }
                     v16 = u16::from_be_bytes(self.payload[10..12].try_into().unwrap());
-                    let mut hdr: f32 = 0.0;
+                    let mut hdr: f64 = 0.0;
                     if v16 != 0xffff {
-			hdr = v16 as f32 / 100.0;
+			hdr = v16 as f64 / 100.0;
                     }
                     let alt: i32 =
 			i16::from_be_bytes(self.payload[12..14].try_into().unwrap()) as i32 - 1000;
@@ -172,21 +172,21 @@ impl CRSFReader {
 
 	    BARO_ALT => {
 		if self.payload.len() > 1 {
-		    let baroalt: f32;
-		    let barovario: f32;
+		    let baroalt: f64;
+		    let barovario: f64;
 
                     let baroraw  = u16::from_be_bytes(self.payload[0..2].try_into().unwrap());
 		    if baroraw & 0x8000 == 0x8000 {
-			baroalt = (baroraw & 0x7fff) as f32
+			baroalt = (baroraw & 0x7fff) as f64
 		    } else {
-			baroalt = baroraw as f32 / 10.0 - 1000.0
+			baroalt = baroraw as f64 / 10.0 - 1000.0
 		    }
 		    if self.payload.len() == 4 {
 			let variob  = i16::from_be_bytes(self.payload[2..4].try_into().unwrap());
-			barovario = variob as f32 / 100.0;
-			format!("BAROALTV {} m {}cm/s", baroalt, barovario)
+			barovario = variob as f64 / 100.0;
+			format!("BAROALTV {:.2} m {}m/s", baroalt, barovario)
 		    } else {
-			format!("BAROALT {} m", baroalt)
+			format!("BAROALT {:.2} m", baroalt)
 		    }
 		} else {
 		    "BAROALT decode error".to_string()
@@ -206,7 +206,7 @@ impl CRSFReader {
             AIRSPEED_ID => {
 		if self.payload.len() == 2 {
                     let aspeed = u16::from_be_bytes(self.payload[0..2].try_into().unwrap());
-		    let asp: f32 = aspeed as f32 / 36.0;
+		    let asp: f64 = aspeed as f64 / 36.0;
                     format!("Airspeed {} m/s", asp)
 		} else {
 		    "AIRSPEED decode error".to_string()
@@ -215,14 +215,14 @@ impl CRSFReader {
 	    BAT_ID => {
 		if  self.payload.len() > 6 {
                     let mut v16 = u16::from_be_bytes(self.payload[0..2].try_into().unwrap());
-                    let mut volts: f32 = 0.0;
+                    let mut volts: f64 = 0.0;
                     if v16 != 0xffff {
-			volts = v16 as f32 / 10.0;
+			volts = v16 as f64 / 10.0;
                     }
                     v16 = u16::from_be_bytes(self.payload[2..4].try_into().unwrap());
-                    let mut amps: f32 = 0.0;
+                    let mut amps: f64 = 0.0;
                     if v16 != 0xffff {
-			amps = v16 as f32 / 10.0;
+			amps = v16 as f64 / 10.0;
                     }
                     let capa: u32 = u32::from(self.payload[4]) << 16
 			| u32::from(self.payload[5]) << 8
@@ -282,7 +282,7 @@ impl CRSFReader {
 			txpwr,
 			self.payload[7],
 			self.payload[8],
-			self.payload[9] as i8
+			self.payload[9] as i8,
                     )
 		} else {
 		    "LINKSTAT_ID decode error".to_string()
@@ -290,13 +290,11 @@ impl CRSFReader {
             }
             ATTI_ID => {
 		if self.payload.len() > 5 {
-                    let pitch: f32 =
-			(i16::from_be_bytes(self.payload[0..2].try_into().unwrap()) as f32 * ATTITODEG)
-                        % 180.0;
-                    let roll: f32 = (i16::from_be_bytes(self.payload[2..4].try_into().unwrap()) as f32
-				     * ATTITODEG)
-			% 180.0;
-                    let yaw: f32 = (i16::from_be_bytes(self.payload[4..6].try_into().unwrap()) as f32
+                    let pitch: f64 =
+			i16::from_be_bytes(self.payload[0..2].try_into().unwrap()) as f64 * ATTITODEG;
+                    let roll: f64 = i16::from_be_bytes(self.payload[2..4].try_into().unwrap()) as f64
+				     * ATTITODEG;
+                    let yaw: f64 = (i16::from_be_bytes(self.payload[4..6].try_into().unwrap()) as f64
                     * ATTITODEG
                     + 180.0)
                     % 360.0;
