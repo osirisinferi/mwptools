@@ -1,0 +1,20 @@
+.{
+    .name = .crsfparser,
+    .version = "0.9.0",
+    .fingerprint = 0x53c6b12af85bc7cb,
+    .minimum_zig_version = "0.15.2",
+    .dependencies = .{
+        .args = .{
+            .url = "git+https://github.com/ikskuh/zig-args#master",
+            .hash = "args-0.0.0-CiLiqo_RAADz2TiHUzG5-0Mk7IZHR-h1SZgUrb_k4c7d",
+        },
+    },
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+        "README.md",
+        // For example...
+        //"LICENSE",
+    },
+}

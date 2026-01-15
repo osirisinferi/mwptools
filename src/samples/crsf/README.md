@@ -27,6 +27,7 @@ CRC:            (uint8), crc of <Type> and <Payload>
 * The device address should be `RADIO_ADDRESS`, i.e. `0xea`.
 * The CRC is calculated over Type and Payload using the `crc8_dvb_s2` algorithm (as used by inav's MSPv2).
 * Within the payload, the data is **big endian**.
+* `crsfparser` also accepts a device address of `0xc8` (FC) so it can be used to check INAV (SITL) output.
 
 #### GPS id=0x02
 
@@ -106,75 +107,60 @@ uint8     255 (Max MSP Parameter (inav))
 uint8     0x01 (aPrameter version 1)
 ```
 
+#### Airspeed id=0x0a
+
+```
+uint16     Airspeed (hectometers/hour, aka 0.1 * km/hour)
+```
+
 ## Credits
 
 Thanks to the ExpressLRS and INAV projects for the necessary clues. See also the [ELRS Wiki](https://github.com/ExpressLRS/ExpressLRS/wiki/CRSF-Protocol).
 
-## Tools
+There is now also [official TBS documentation](https://github.com/tbs-fpv/tbs-crsf-spec/blob/main/crsf.md).
 
-### Replay
+## crsfparser
 
-To replay a capture file into mwp:
+Parses CRSF data, either from a file or `stdin` (i.e. live streaming data).
 
-* Start mwp using a UDP port (40042 is a random port number)
-```
-  mwp -d udp://:40042 -a
-```
-* Start the mwp log replay tool, using the same port number:
-```
-  # Note we must also specific the target host here (localhost)
-  mwp-log-replay -d udp://localhost:40042 crsf_raw.log
-```
+Supported data file formats:
 
-### Dump Data
+* Raw data stream. A stream of bytes with no metadata, representing CRSF data.
+* "mwpv2" binary capture log. The capture format of `mwp` and `mwp-serial-cap`. See the [mwp-serial-log](https://codeberg.org/stronnag/mwptools/src/branch/master/cmd/mwp-serial-cap) README.
+* "mwpv2" JSON. An alternative capture format for `mwp-serial-cap`. See the [mwp-serial-log](https://codeberg.org/stronnag/mwptools/src/branch/master/cmd/mwp-serial-cap) README.
 
-First, build the `crsfparsert` tool (having installed a rust compiler).
+### Install
 
-```
-cargo build --release
-# or (install to ~/.local/bin):
-cargo install --path . --root ~/.local/ --force
-```
-then
+Requires a [zig compiler](https://codeberg.org/ziglang/zig), usually the latest release version.
 
-```
-$ target/release/crsfparser FILE_NAME
+#### Build to `zig-out/bin/`
+
+``` sh
+zig build -Doptimize=ReleaseFast
 ```
 
-cross-compilation ...
+#### Build to user location (~/.local/bin)
 
-```
-# e.g. build for Windows on Linux
-cargo build --release --target x86_64-pc-windows-gnu
-```
-
-or install it:
-
-```
-# default ~/.cargo/bin
-cargo install --path .
+``` sh
+zig build -Doptimize=ReleaseFast -p ~/.local
 ```
 
-```
-# user preference bin directory r.g. ~/.local/bin
-cargo install --path . --root ~/.local [--force]
+#### Build all targets
+
+``` sh
+zig build --build-file build-all.zig --release=fast
 ```
 
-#### Usage
+### Usage
 
 ```
 $ crsfparser --help
-Usage: crsfparser [options] [file]
-Version: 0.3.0
+Usage: crsfparser [files..]|-
 
 Options:
-    -r, --rfmode-type [0,2,3]
-                        RFMode interpretation
-    -h, --help          print this help menu
-$
+  -v, --version   show version
+  -h, --help      this help
 ```
-
-RFMode (2 = ELRS V2, 3 = ELRS V3, any other value undefined) controls the interpretation of RFMode which is version dependent.
 
 The decoded file is dumped to the terminal, formatted (for example, location obfuscated).
 
@@ -187,9 +173,9 @@ The decoded file is dumped to the terminal, formatted (for example, location obf
   93.87s: GPS: dd.dddddd ddd.dddddd 49m 11.5m/s 353.9° 10 sats
 ```
 
-The log file may be a raw capture (no metadata), or a mwp serial raw log with metadata / record chunking ("v2") or a JSON encoded mwp serial log. See the [mwp-serial-log](../mwp-serial-log/) documentation for more detail.
+The log file may be a raw capture (no metadata), or a mwp serial raw log with metadata / record chunking ("v2") or a JSON encoded mwp serial log. See the [mwp-serial-log](https://codeberg.org/stronnag/mwptools/src/branch/master/cmd/mwp-serial-cap) documentation for more detail.
 
-On POSIX OS, if no filename is given, data is read from STDIN.
+If the filename is `-` or on a POSIX OS, no filename is given and `stdin` `isatty`, data is read from STDIN. Only raw data is useful for `stdin`.
 
 For example:
 
@@ -207,4 +193,7 @@ nc -l -k -u -p 42042 | crsfparser
 
 # TCP localhost:33033
 nc -l -k -p 33033 | crsfparser
+
+# File
+crsfparser /tmp/example.json
 ```
