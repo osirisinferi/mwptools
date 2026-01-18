@@ -1,4 +1,4 @@
-project('mwptools', 'vala', 'c', version : '26.01.15', meson_version : '>= 1.5.0')
+project('mwptools', 'vala', 'c', version : '26.01.17', meson_version : '>= 1.5.0')
 
 nogo = get_option('nogo')
 
