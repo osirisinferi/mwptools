@@ -73,6 +73,7 @@ do
     [123456789]*) SPEED=$P ;;
     forcecli) CLIBOOT=1 ;;
     legacy) CLIBOOT= ;;
+    msp) CLIBOOT=2 ;;
   esac
 done
 
@@ -104,13 +105,19 @@ fi
 if [ -z "$RESCUE" ]
 then
   stty -F $DEV0 raw speed $SPEED -crtscts cs8 -parenb -cstopb -ixon || { echo "stty failed to set speed, doomed" ; exit 1 ; }
-  if [ -z $CLIBOOT ] ; then
-    echo -n 'R' >$DEV0
-  else
-    echo -n "#" >$DEV0
-    sleep 1
-    echo -e "\n\ndfu\n" >$DEV0
-  fi
+  case "$CLIBOOT" in
+    1)
+      echo -n "#" >$DEV0
+      sleep 1
+      echo -e "\n\ndfu\n" >$DEV0
+      ;;
+    2)
+      echo -ne "\x24\x58\\x3c\x00\x44\x00\x01\x00\x01\xd7" > $DEV
+      ;;
+    *)
+      echo -n 'R' >$DEV0
+      ;;
+  esac
   sleep 2
   #if [ $SPEED -ne 115200 ]
   #then

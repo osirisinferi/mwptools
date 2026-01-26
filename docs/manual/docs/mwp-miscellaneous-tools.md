@@ -91,8 +91,13 @@ Note: `fcflash` is the installed file, in the repository it's `src/samples/flash
 * `/dev/*` : The name of the serial device, required for `rescue`, typically `/dev/ttyACM0`
 * `erase`  : Performs full chip erase
 * `[123456789]*` : Digits, representing a baud rate. `115200` is assumed by default.
+* `useR` : use legacy (pre INAV 9) single `R` to enter boot loaded mode.
+* `msp` : use modern (post INAV 9.0.0) `MSP_REBBOT` with payload to enter boot loaded mode.
 
 A file name (an INAV hex file) is also required.
+
+Note that is neither  `useR` nor `msp` is provided, `fcflash` enters the CLI and uses the `dfu` command.
+
 
 ## Examples
 
