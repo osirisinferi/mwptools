@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../images/mwp_icon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
     
     
       
@@ -31,7 +31,7 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.618322db.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
       
         
         <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -2382,8 +2382,11 @@ It requires that <code>stm32flash</code> and <code>dfu-util</code> are installed
 <li><code>/dev/*</code> : The name of the serial device, required for <code>rescue</code>, typically <code>/dev/ttyACM0</code></li>
 <li><code>erase</code>  : Performs full chip erase</li>
 <li><code>[123456789]*</code> : Digits, representing a baud rate. <code>115200</code> is assumed by default.</li>
+<li><code>useR</code> : use legacy (pre INAV 9) single <code>R</code> to enter boot loaded mode.</li>
+<li><code>msp</code> : use modern (post INAV 9.0.0) <code>MSP_REBBOT</code> with payload to enter boot loaded mode.</li>
 </ul>
 <p>A file name (an INAV hex file) is also required.</p>
+<p>Note that is neither  <code>useR</code> nor <code>msp</code> is provided, <code>fcflash</code> enters the CLI and uses the <code>dfu</code> command.</p>
 <h2 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">#</a></h2>
 <h3 id="flash-image-dfu-auto-detect">Flash image, DFU, auto-detect<a class="headerlink" href="#flash-image-dfu-auto-detect" title="Permanent link">#</a></h3>
 <pre><code>fcflash inav_5.0.0_MATEKF405.hex
@@ -2725,10 +2728,10 @@ Graph in /tmp/LOG00001.TXT.csv.svg
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.e71a0d61.min.js"></script>
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
       
     
   </body>
