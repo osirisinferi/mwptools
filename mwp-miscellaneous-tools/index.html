@@ -2369,9 +2369,9 @@ It requires that <code>stm32flash</code> and <code>dfu-util</code> are installed
 <h3 id="operation">Operation<a class="headerlink" href="#operation" title="Permanent link">#</a></h3>
 <p><code>fcflash</code> performs the following tasks</p>
 <ul>
-<li>Auto-detects the serial port (unless <code>rescue</code> is specified, and the FC is set to DFU via hardare (switch, pads))</li>
+<li>Auto-detects the serial port (unless a device node is supplied  or  <code>rescue</code>is set  with the FC set to DFU via hardare (switch, pads)).</li>
 <li>Sets the serial port to a sane mode</li>
-<li>Sets the FC to bootloader mode (unless 'rescue' is specified).</li>
+<li>Sets the FC to bootloader mode (unless <code>rescue</code> is specified).</li>
 <li>If necessary, converts the <code>hex</code> image to a <code>bin</code> image (for DFU)</li>
 <li>Flashes the firmware.</li>
 </ul>
@@ -2379,7 +2379,7 @@ It requires that <code>stm32flash</code> and <code>dfu-util</code> are installed
 <p><code>fcflash</code> parses a set of options given on the command line. Normally, only the path to the hex file is required and everything else will be detected (device, flashing mode).</p>
 <ul>
 <li><code>rescue</code> : Assumed the FC is already in bootloader mode, requires a device name</li>
-<li><code>/dev/*</code> : The name of the serial device, required for <code>rescue</code>, typically <code>/dev/ttyACM0</code></li>
+<li><code>/dev/*</code> : The name of the serial device, required for <code>rescue</code>, typically <code>/dev/ttyACM0</code>. Overrides auto-detection.</li>
 <li><code>erase</code>  : Performs full chip erase</li>
 <li><code>[123456789]*</code> : Digits, representing a baud rate. <code>115200</code> is assumed by default.</li>
 <li><code>useR</code> : use legacy (pre INAV 9) single <code>R</code> to enter boot loaded mode.</li>
@@ -2704,7 +2704,7 @@ Graph in /tmp/LOG00001.TXT.csv.svg
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2014 - 2025 <a href="https://codeberg.org/stronnag/mwptools">Jonathan Hudson</a>
+      Copyright &copy; 2014 - 2026 <a href="https://codeberg.org/stronnag/mwptools">Jonathan Hudson</a>
     </div>
   
   
