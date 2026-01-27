@@ -77,7 +77,7 @@ Note: `fcflash` is the installed file, in the repository it's `src/samples/flash
 
 `fcflash` performs the following tasks
 
-* Auto-detects the serial port (unless a device node or  `rescue` with the FC set to DFU via hardare (switch, pads) is specified).
+* Auto-detects the serial port (unless a device node is supplied  or  `rescue`is set  with the FC set to DFU via hardare (switch, pads)).
 * Sets the serial port to a sane mode
 * Sets the FC to bootloader mode (unless `rescue` is specified).
 * If necessary, converts the `hex` image to a `bin` image (for DFU)
@@ -88,7 +88,7 @@ Note: `fcflash` is the installed file, in the repository it's `src/samples/flash
 `fcflash` parses a set of options given on the command line. Normally, only the path to the hex file is required and everything else will be detected (device, flashing mode).
 
 * `rescue` : Assumed the FC is already in bootloader mode, requires a device name
-* `/dev/*` : The name of the serial device, required for `rescue`, typically `/dev/ttyACM0`. Over rides auto-detection.
+* `/dev/*` : The name of the serial device, required for `rescue`, typically `/dev/ttyACM0`. Overrides auto-detection.
 * `erase`  : Performs full chip erase
 * `[123456789]*` : Digits, representing a baud rate. `115200` is assumed by default.
 * `useR` : use legacy (pre INAV 9) single `R` to enter boot loaded mode.
