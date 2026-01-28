@@ -77,16 +77,13 @@ After you've done this once, subsequently, after the repo has been updated, you 
 
 ### Windows Installer
 
-A Windows Installer is provided.
+A Windows Installer is provided, this includes:
 
-* The Windows installer is split into two parts:
-  * `mwptools` : mwptools and GTK infrastructure
-  * `mwptool-gstreamer` : GStreamer files optionally required by `mwptools`.
+* `mwptools` : mwptools and GTK infrastructure
 
-* Both parts by default install to `C:\Program Files\mwptools`. It is mandatory to install both to the same directory, otherwise bad things may happen.
-* The installers may be run in any order.
-* It is anticipated that the `mwptools-gstreamer` installer will be updated somewhat less frequently.
-* Uninstalling either installer will uninstall both.
+Prior to GStreamer 1.28.0 (February 2026), mwp either included GStreamer components directly in the installer or provided a separate `mwptools-gstreamer` installer. Since GStreamer 1.28.0 (February 2026), the GStreamer archive provides all the components required for mwp video replay, so it is possible to use the official [GStreamer installer](https://gstreamer.freedesktop.org/download/#windows).
+
+The user should install the latest **MinGW 64-bit runtime installer**, prior to installing mwptools. In the GStreamer installer, the user can select the sub-components they require; if in doubt, choose the most comprehensive option.
 
 #### Binary Components and Open Source Licences
 
