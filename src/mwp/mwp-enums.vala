@@ -18,9 +18,6 @@
  */
 
 namespace Mwp {
-#if WINDOWS
-	const int GST_CANARY_REQ = 251228;
-#endif
 	const string[] failnames = {"WPNO","ACT","LAT","LON","ALT","P1","P2","P3","FLAG"};
 	const uint32 ADSB_DISTNDEF = (uint32)0xffffffff;
 

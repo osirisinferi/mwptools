@@ -19,7 +19,7 @@ if build_machine.system() != 'linux'
 endif
 
 if build_machine.system() == 'windows'
-  clsrcs += files('winidle.c', 'winname.c')
+  clsrcs += files('winidle.c')
   ws2 = meson.get_compiler('c').find_library('ws2_32')
   clib_dep += ws2
 endif
