@@ -2193,20 +2193,12 @@
 After you've done this once, subsequently, after the repo has been updated, you can rerun the build / package generation by rerunning <code>makepkg-mingw</code> (and <code>pacman</code> to install) as required.</li>
 </ul>
 <h3 id="windows-installer">Windows Installer<a class="headerlink" href="#windows-installer" title="Permanent link">#</a></h3>
-<p>A Windows Installer is provided.</p>
+<p>A Windows Installer is provided, this includes:</p>
 <ul>
-<li>The Windows installer is split into two parts:</li>
 <li><code>mwptools</code> : mwptools and GTK infrastructure</li>
-<li>
-<p><code>mwptool-gstreamer</code> : GStreamer files optionally required by <code>mwptools</code>.</p>
-</li>
-<li>
-<p>Both parts by default install to <code>C:\Program Files\mwptools</code>. It is mandatory to install both to the same directory, otherwise bad things may happen.</p>
-</li>
-<li>The installers may be run in any order.</li>
-<li>It is anticipated that the <code>mwptools-gstreamer</code> installer will be updated somewhat less frequently.</li>
-<li>Uninstalling either installer will uninstall both.</li>
 </ul>
+<p>Prior to GStreamer 1.28.0 (February 2026), mwp either included GStreamer components directly in the installer or provided a separate <code>mwptools-gstreamer</code> installer. Since GStreamer 1.28.0 (February 2026), the GStreamer archive provides all the components required for mwp video replay, so it is possible to use the official <a href="https://gstreamer.freedesktop.org/download/#windows">GStreamer installer</a>.</p>
+<p>The user should install the latest <strong>MinGW 64-bit runtime installer</strong>, prior to installing mwptools. In the GStreamer installer, the user can select the sub-components they require; if in doubt, choose the "Complete" option.</p>
 <h4 id="binary-components-and-open-source-licences">Binary Components and Open Source Licences<a class="headerlink" href="#binary-components-and-open-source-licences" title="Permanent link">#</a></h4>
 <p>The Windows installer includes components distributed under various Open Source
 Licences:</p>
