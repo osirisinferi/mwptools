@@ -36,6 +36,13 @@ pub const Parser = struct {
         Crc,
     };
 
+    pub const ParserAction = enum(u8) { DISPLAY, CONVERT, REWRITE };
+    pub const ParserExtra = union {
+        f: [2]f64,
+        s: []const u8,
+        u: usize,
+    };
+
     len: u8,
     count: u8,
     crc: u8,
@@ -78,7 +85,7 @@ pub const Parser = struct {
         self.rftype = 0;
     }
 
-    pub fn parse(self: *@This(), stdout: *std.Io.Writer, data: []u8, offset: ?*f64) !void {
+    pub fn parse(self: *@This(), data: []u8, offset: ?*f64, op: ParserAction, writer: *std.Io.Writer, args: ParserExtra) !void {
         for (data) |e| {
             switch (self.state) {
                 State.Addr => {
@@ -97,7 +104,7 @@ pub const Parser = struct {
                 },
                 State.Func => {
                     self.state = State.Data;
-                    self.func = std.meta.intToEnum(FuncCode, e) catch FuncCode.Zero;
+                    self.func = @as(FuncCode, @enumFromInt(e));
                     self.crc = crc8_dvb_s2(0, e);
                 },
                 State.Data => {
@@ -111,12 +118,11 @@ pub const Parser = struct {
 
                 State.Crc => {
                     if (e == self.crc) {
-                        var fbuf: [1024]u8 = undefined;
-                        const str = try self.describe(&fbuf);
-                        if (offset) |x| {
-                            try stdout.print("{d:7.2}s: ", .{x.*});
+                        if (op == .DISPLAY) {
+                            try self.describe(writer, offset, args);
+                        } else {
+                            try self.rewrite(writer, offset, args);
                         }
-                        try stdout.print("{s}\n", .{str});
                     } else {
                         var fbuf: [256]u8 = undefined;
                         const fstr = try std.fmt.bufPrint(&fbuf, "CRC fail type={} len={} calc-crc={} msg-crc={} framelength={}", .{
@@ -137,8 +143,51 @@ pub const Parser = struct {
         }
     }
 
-    fn describe(self: *@This(), fbuf: []u8) ![]u8 {
-        var sptr: []u8 = fbuf;
+    pub fn rewrite(self: *@This(), iowr: *std.Io.Writer, offset: ?*f64, args: ParserExtra) !void {
+        const Header = packed struct {
+            offset: f64,
+            ulen: u16,
+            dirn: u8,
+        };
+
+        var pl = self.payload;
+        var buf: [1024]u8 = undefined;
+        buf[0] = RADIO_ADDRESS;
+        buf[1] = self.len + 2;
+        buf[2] = @intFromEnum(self.func);
+        var crc: u8 = self.crc;
+
+        if (self.func == .GPS_Id) {
+            const dlat = args.f[0];
+            const dlon = args.f[1];
+            var ival: i32 = @as(i32, std.mem.readInt(i32, self.payload[0..4], .big));
+            var lat: f64 = @as(f64, @floatFromInt(ival)) / 1e7;
+            ival = @as(i32, std.mem.readInt(i32, self.payload[4..8], .big));
+            var lon: f64 = @as(f64, @floatFromInt(ival)) / 1e7;
+            lat += dlat;
+            lon += dlon;
+            ival = @as(i32, @intFromFloat(lat * 1e7));
+            std.mem.writeInt(i32, pl[0..4], ival, .big);
+            ival = @as(i32, @intFromFloat(lon * 1e7));
+            std.mem.writeInt(i32, pl[4..8], ival, .big);
+            crc = crc8_dvb_s2(0, buf[2]);
+            for (pl[0..self.len]) |e| {
+                crc = crc8_dvb_s2(crc, e);
+            }
+        }
+        @memcpy(buf[3 .. self.len + 3], pl[0..self.len]);
+        buf[3 + self.len] = crc;
+
+        const hdr = Header{ .offset = offset.?.*, .ulen = self.len + 4, .dirn = 'i' };
+        const phdr = std.mem.asBytes(&hdr);
+        try iowr.writeAll(phdr[0..11]);
+        try iowr.writeAll(buf[0 .. self.len + 4]);
+    }
+
+    pub fn describe(self: *@This(), writer: *std.Io.Writer, offset: ?*f64, args: anytype) !void {
+        _ = args;
+        var fbuf: [1024]u8 = undefined;
+        var sptr: []u8 = undefined;
         switch (self.func) {
             FuncCode.GPS_Id => {
                 if (self.count == 15) {
@@ -159,7 +208,7 @@ pub const Parser = struct {
                     }
                     const alt: i16 = @as(i16, std.mem.readInt(i16, self.payload[12..14], .big)) - 1000;
 
-                    sptr = try std.fmt.bufPrint(fbuf, "GPS: {d:.6} {d:.6} {}m {d:.1}m/s {d:.1}° {} sats", .{
+                    sptr = try std.fmt.bufPrint(&fbuf, "GPS: {d:.6} {d:.6} {}m {d:.1}m/s {d:.1}° {} sats", .{
                         lat,
                         lon,
                         alt,
@@ -174,7 +223,7 @@ pub const Parser = struct {
             FuncCode.Vario_Id => {
                 if (self.count == 2) {
                     const vario: i16 = @as(i16, std.mem.readInt(i16, self.payload[0..2], .big));
-                    sptr = try std.fmt.bufPrint(fbuf, "VARIO {d} cm/s", .{vario});
+                    sptr = try std.fmt.bufPrint(&fbuf, "VARIO {d} cm/s", .{vario});
                 } else {
                     sptr = @constCast("Vario decode error");
                 }
@@ -201,7 +250,7 @@ pub const Parser = struct {
                     } else {
                         pct = "";
                     }
-                    sptr = try std.fmt.bufPrint(fbuf, "BAT: {d:.2}V {d:.2}A {d}mah{s}", .{ volts, amps, capa, pct });
+                    sptr = try std.fmt.bufPrint(&fbuf, "BAT: {d:.2}V {d:.2}A {d}mah{s}", .{ volts, amps, capa, pct });
                 } else {
                     sptr = @constCast("BAT_ID decode error");
                 }
@@ -220,9 +269,9 @@ pub const Parser = struct {
                     if (self.count == 4) {
                         const variob: i16 = @as(i16, std.mem.readInt(i16, self.payload[2..4], .big));
                         barovario = @as(f64, @floatFromInt(variob)) / 100.0;
-                        sptr = try std.fmt.bufPrint(fbuf, "BAROALTV {d:.2} m {d:.1}cm/s", .{ baroalt, barovario });
+                        sptr = try std.fmt.bufPrint(&fbuf, "BAROALTV {d:.2} m {d:.1}cm/s", .{ baroalt, barovario });
                     } else {
-                        sptr = try std.fmt.bufPrint(fbuf, "BAROALT {d:.2} m", .{baroalt});
+                        sptr = try std.fmt.bufPrint(&fbuf, "BAROALT {d:.2} m", .{baroalt});
                     }
                 } else {
                     sptr = @constCast("BAROAlt decode error");
@@ -232,7 +281,7 @@ pub const Parser = struct {
                 if (self.count == 2) {
                     const iaspd = @as(u16, std.mem.readInt(u16, self.payload[0..2], .big));
                     const asp: f64 = @as(f64, @floatFromInt(iaspd)) / 36.0;
-                    sptr = try std.fmt.bufPrint(fbuf, "Airspeed {} m/s", .{asp});
+                    sptr = try std.fmt.bufPrint(&fbuf, "Airspeed {} m/s", .{asp});
                 } else {
                     sptr = @constCast("AIRSPEED decode error");
                 }
@@ -275,7 +324,7 @@ pub const Parser = struct {
                     } else {
                         txpwr = @constCast("??");
                     }
-                    sptr = try std.fmt.bufPrint(fbuf, "LINKSTATS: rssi1 {d} rssi2 {d} UpLQ {d} UpSNR {d} ActAnt {d} RFMode {s}Hz TXPwr {s} DnRSSI {d} DnLQ {d} DnSNR {d}", .{
+                    sptr = try std.fmt.bufPrint(&fbuf, "LINKSTATS: rssi1 {d} rssi2 {d} UpLQ {d} UpSNR {d} ActAnt {d} RFMode {s}Hz TXPwr {s} DnRSSI {d} DnLQ {d} DnSNR {d}", .{
                         self.payload[0],
                         self.payload[1],
                         self.payload[2],
@@ -300,25 +349,25 @@ pub const Parser = struct {
                     ival = @as(i16, std.mem.readInt(i16, self.payload[4..6], .big));
 
                     const yaw: f64 = @mod((@as(f64, @floatFromInt(ival)) * ATTITODEG + 180.0), 360.0);
-                    sptr = try std.fmt.bufPrint(fbuf, "ATTI: p {d:.2} r {d:.2} y {d:.2}", .{ pitch, roll, yaw });
+                    sptr = try std.fmt.bufPrint(&fbuf, "ATTI: p {d:.2} r {d:.2} y {d:.2}", .{ pitch, roll, yaw });
                 } else {
                     sptr = @constCast("ATTI failed to decide");
                 }
             },
             FuncCode.FM_Id => {
                 const ptr0: [*:0]u8 = @ptrCast(&self.payload);
-                sptr = try std.fmt.bufPrint(fbuf, "FM: {s}", .{ptr0});
+                sptr = try std.fmt.bufPrint(&fbuf, "FM: {s}", .{ptr0});
             },
             FuncCode.Dev_Id => {
                 const ptr0: [*:0]u8 = @ptrCast(&self.payload);
-                sptr = try std.fmt.bufPrint(fbuf, "DEV: {s}", .{ptr0});
+                sptr = try std.fmt.bufPrint(&fbuf, "DEV: {s}", .{ptr0});
             },
             FuncCode.Radio_Id => {
                 if (self.count > 10) {
                     if (self.payload[0] == RADIO_ADDRESS and self.payload[2] == 0x10) {
                         const update: u32 = @divTrunc(@as(u32, std.mem.readInt(u32, self.payload[3..7], .big)), 10);
-                        const offset: i32 = @divTrunc(@as(i32, std.mem.readInt(i32, self.payload[7..11], .big)), 10);
-                        sptr = try std.fmt.bufPrint(fbuf, "RADIO: rate {d}us offset {d}us", .{ update, offset });
+                        const ioffset: i32 = @divTrunc(@as(i32, std.mem.readInt(i32, self.payload[7..11], .big)), 10);
+                        sptr = try std.fmt.bufPrint(&fbuf, "RADIO: rate {d}us offset {d}us", .{ update, ioffset });
                     } else {
                         sptr = @constCast("RADIO: failed to decode");
                     }
@@ -327,12 +376,15 @@ pub const Parser = struct {
                 }
             },
             FuncCode.Ardupoint_Id => {
-                sptr = try std.fmt.bufPrint(fbuf, "ARDUPILOT_RESP: {d} bytes", .{self.len});
+                sptr = try std.fmt.bufPrint(&fbuf, "ARDUPILOT_RESP: {d} bytes", .{self.len});
             },
             else => {
-                sptr = try std.fmt.bufPrint(fbuf, "Unknown function {any}", .{self.func});
+                sptr = try std.fmt.bufPrint(&fbuf, "Unknown function {any}", .{self.func});
             },
         }
-        return sptr;
+        if (offset) |x| {
+            try writer.print("{d:7.2}s: ", .{x.*});
+        }
+        try writer.print("{s}\n", .{sptr});
     }
 };

@@ -16,6 +16,7 @@ pub fn build(b: *std.Build) !void {
             .target = target,
             .strip = true,
             .single_threaded = true,
+            .unwind_tables = .none,
         }),
     });
     exe.root_module.addImport("reader", reader);

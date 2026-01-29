@@ -1,6 +1,6 @@
 const std = @import("std");
 
-const Header = packed struct {
+pub const Header = packed struct {
     offset: f64,
     ulen: u16,
     dirn: u8,
@@ -20,20 +20,49 @@ const Ftype = enum {
     JSON,
 };
 
+pub fn convert(iowr: *std.Io.Writer, hdr: *Header, rd: usize, rbuf: []u8, suffix: []const u8, alloc: std.mem.Allocator) !void {
+    if (std.mem.eql(u8, "raw", suffix)) {
+        try iowr.writeAll(rbuf[0..rd]);
+    } else if (std.mem.eql(u8, "mwpv2", suffix)) {
+        const phdr = std.mem.asBytes(hdr);
+        try iowr.writeAll(phdr[0..11]);
+        try iowr.writeAll(rbuf[0..rd]);
+    } else if (std.mem.eql(u8, "json", suffix)) {
+        const b64 = std.base64.Base64Encoder.init(std.base64.standard_alphabet_chars, '=');
+        const bsize = b64.calcSize(rd);
+        const bbuf = try alloc.alloc(u8, bsize);
+        const encoded = b64.encode(bbuf, rbuf[0..rd]);
+        defer alloc.free(bbuf);
+        const jsrec: JSRec = .{
+            .stamp = hdr.offset,
+            .length = @intCast(rd),
+            .direction = hdr.dirn,
+            .rawdata = @constCast(encoded),
+        };
+        const fmt = std.json.fmt(jsrec, .{});
+        var swriter = std.Io.Writer.Allocating.init(alloc);
+        try fmt.format(&swriter.writer);
+        const json_string = try swriter.toOwnedSlice();
+        try iowr.print("{s}\n", .{json_string});
+        alloc.free(json_string);
+    }
+}
+
 pub const LogReader = struct {
     start: std.time.Instant,
-    file: std.fs.File,
+    file: std.Io.File,
     typ: Ftype,
 
-    pub fn init(fname: []const u8) !@This() {
-        var f: std.fs.File = undefined;
+    pub fn init(fname: []const u8, io: std.Io) !@This() {
+        var f: std.Io.File = undefined;
         var typ: Ftype = .RAW;
         if (std.mem.eql(u8, fname, "-")) {
-            f = std.fs.File.stdin();
+            f = std.Io.File.stdin();
             typ = .STDIN;
         } else {
-            f = try std.fs.cwd().openFile(fname, .{ .mode = .read_only });
+            f = try std.Io.Dir.openFile(std.Io.Dir.cwd(), io, fname, .{ .mode = .read_only });
         }
+
         return .{
             .file = f,
             .typ = typ,
@@ -41,13 +70,13 @@ pub const LogReader = struct {
         };
     }
 
-    pub fn deinit(self: *@This()) void {
+    pub fn deinit(self: *@This(), io: std.Io) void {
         if (self.typ != .STDIN) {
-            self.file.close();
+            self.file.close(io);
         }
     }
 
-    pub fn getFile(self: @This()) std.fs.File {
+    pub fn getFile(self: @This()) std.Io.File {
         return self.file;
     }
 
@@ -64,7 +93,7 @@ pub const LogReader = struct {
         std.debug.print("Reader set to {any}\n", .{self.typ});
     }
 
-    pub fn next(self: *@This(), reader: *std.Io.Reader, alloc: std.mem.Allocator, rbuf: []u8, offset: *f64) !usize {
+    pub fn next(self: *@This(), reader: *std.Io.Reader, alloc: std.mem.Allocator, rbuf: []u8, hdr: *Header) !usize {
         var rd: usize = 0;
 
         switch (self.typ) {
@@ -72,16 +101,16 @@ pub const LogReader = struct {
                 const now = try std.time.Instant.now();
                 const iet = now.since(self.start);
                 const et: f64 = @floatFromInt(iet);
-                offset.* = et / std.time.ns_per_s;
                 rd = try reader.readSliceShort(rbuf[0..64]);
+                hdr.*.offset = et / std.time.ns_per_s;
+                hdr.*.ulen = @intCast(rd);
+                hdr.*.dirn = 'i';
             },
             .MWP2 => {
-                var hdr: Header = undefined;
-                const phdr = std.mem.asBytes(&hdr);
+                const phdr = std.mem.asBytes(hdr);
                 const rlen = try reader.readSliceShort(phdr[0..11]);
                 if (rlen == 11) {
                     rd = try reader.readSliceShort(rbuf[0..hdr.ulen]);
-                    offset.* = hdr.offset;
                 }
             },
             .JSON => {
@@ -92,7 +121,9 @@ pub const LogReader = struct {
                 try std.base64.standard.Decoder.decode(rbuf[0..], v.rawdata);
                 rec.deinit();
                 rd = v.length;
-                offset.* = v.stamp;
+                hdr.*.offset = v.stamp;
+                hdr.*.ulen = @intCast(rd);
+                hdr.*.dirn = v.direction;
             },
         }
         if (rd == 0) {

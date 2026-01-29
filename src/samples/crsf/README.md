@@ -131,7 +131,7 @@ Supported data file formats:
 
 ### Install
 
-Requires a [zig compiler](https://codeberg.org/ziglang/zig), usually the latest release version.
+Requires a [zig compiler](https://codeberg.org/ziglang/zig), at least the 0.16 version. Note that zig is still pre-1.0, and thus a bit of a moving target.
 
 #### Build to `zig-out/bin/`
 
@@ -155,14 +155,16 @@ zig build --build-file build-all.zig --release=fast
 
 ```
 $ crsfparser --help
-Usage: crsfparser [files..]|-
+Usage: crsfparser [options] [file|-]
+ Options:
+  -v, --version         show version
+  -h, --help            this help
 
-Options:
-  -v, --version   show version
-  -h, --help      this help
+  --out file            output file for rewrite / convert
+  --convert format      new file type [mwpv2, json, raw]
+  --rewrite dlat,dlon   rewrite data with dlat, dlon offsets
 ```
-
-The decoded file is dumped to the terminal, formatted (for example, location obfuscated).
+By default, decoded data is dumped to the terminal, formatted (for example, location obfuscated).
 
 ```
   93.62s: FM: MANU
@@ -197,3 +199,31 @@ nc -l -k -p 33033 | crsfparser
 # File
 crsfparser /tmp/example.json
 ```
+
+The additional `rewrite` and `convert` options require additional options.
+
+#### `rewrite`
+
+`rewrite` rewrites the location and if the data was captured directly from the INAV SITL will rewrite the leading `0xc8` to `0xea` (RadioAddress).
+
+Both the `--rewrite` and `--out` options are required. The `dlat`,`dlon` values are the positional displacement in decimal degrees. No geodetic projection is performed, so this is demo quality only.
+
+e.g.:
+
+``` sh
+crsfparser --rewrite -10,5 --out crsfex.bin crsfex.json
+```
+
+Processes `crsfex.json`, decreasing all latitudes by 10° and increasing all longitudes by 5°. The result is written to the "mspv2" binary log file `crsfex.bin`.
+
+#### `convert`
+
+`convert` converts between the three supported log formats (`raw` binary, `mwpv2` instrumented binary and `json`. The required format and an outout file are required. To convert the `mwpv2` instrumented binary back to JSON:
+
+``` sh
+crsfparser --convert json crsfex.bin
+```
+
+### Caveats
+
+Due to the 'moving target" nature of the zig compiler / standard library, the argument handling is somewhat fragile. This should change when zig 0.16 becomes the release compiler.
