@@ -6,20 +6,23 @@
 
 ## Dependencies
 
-As most people won't want to actually build the manual, these are not hard build requirements, but are necessary to build the manual.
+As most people won't want to actually build the manual, these are not hard project build requirements, but are necessary to build the manual.
 
 * mkdocs
 * mkdocs-with-pdf
 * mkdocs-macros-plugin
 * mkdocs-material
-* probably some more ...
+* pymdown-extensions
+*  ... probably some more ...
 
-Trying run `mkdocs` will reveal missing packages. Most distros don't package all that is needed; you'll end up with some `pip`/`pipx` packages as well.
+Running `mkdocs` will reveal missing packages. Most distros don't package all that is needed; you'll end up with some `pip`/`pipx` packages as well. See the Arch list below.
 
 ### Arch Linux Packages
 
 ```
-paru -S mkdocs mkdocs-get-deps mkdocs-git-revision-date-localized-plugin \
+# Note this will pull some packages from the AUR as will as the main repo
+#
+yay -S mkdocs mkdocs-get-deps mkdocs-git-revision-date-localized-plugin \
   mkdocs-macros-plugin mkdocs-material mkdocs-material-extensions \
   mkdocs-material-pymdownx-extras mkdocs-minify-plugin mkdocs-with-pdf
 ```

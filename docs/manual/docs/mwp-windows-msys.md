@@ -83,7 +83,7 @@ A Windows Installer is provided, this includes:
 
 Prior to GStreamer 1.28.0 (February 2026), mwp either included GStreamer components directly in the installer or provided a separate `mwptools-gstreamer` installer. Since GStreamer 1.28.0 (February 2026), the GStreamer archive provides all the components required for mwp video replay, so it is possible to use the official [GStreamer installer](https://gstreamer.freedesktop.org/download/#windows).
 
-The user should install the latest **MinGW 64-bit runtime installer**, prior to installing mwptools. In the GStreamer installer, the user can select the sub-components they require; if in doubt, choose the most comprehensive option.
+The user should install the latest **MinGW 64-bit runtime installer**, prior to installing mwptools. In the GStreamer installer, the user can select the sub-components they require; if in doubt, choose the "Complete" option.
 
 #### Binary Components and Open Source Licences
 
