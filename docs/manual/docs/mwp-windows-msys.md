@@ -81,9 +81,16 @@ A Windows Installer is provided, this includes:
 
 * `mwptools` : mwptools and GTK infrastructure
 
-Prior to GStreamer 1.28.0 (February 2026), mwp either included GStreamer components directly in the installer or provided a separate `mwptools-gstreamer` installer. Since GStreamer 1.28.0 (February 2026), the GStreamer archive provides all the components required for mwp video replay, so it is possible to use the official [GStreamer installer](https://gstreamer.freedesktop.org/download/#windows).
+mwp also depends on the [GStreamer](https://gstreamer.freedesktop.org) multi-media package. Prior to GStreamer 1.28.0 (30th January 2026), mwp either included GStreamer components directly in its installer or provided a separate `mwptools-gstreamer` installer.
 
-The user should install the latest **MinGW 64-bit runtime installer**, prior to installing mwptools. In the GStreamer installer, the user can select the sub-components they require; if in doubt, choose the "Complete" option.
+Since the GStreamer 1.28.0 (30th January 2026) release, the GStreamer archive provides all the components required for mwp video replay, so it is more convenient to use the official [GStreamer installer](https://gstreamer.freedesktop.org/download/#windows).
+
+The user must install the latest **MinGW x64_64-bit runtime installer** prior to installing mwptools. In the GStreamer installer, the user can select the sub-components they require; if in doubt, choose the "Full / Runtime" option (i.e. deselect the Development and Debug options).
+
+The mwptools installer attempts to detect the presence of GStreamer by:
+
+* The existence of the `GSTREAMER_1_0_ROOT_MINGW_X86_64` environment variable (which sadly appears broken in the 1.28.0 release) ; or
+* The existence of the default GStreamer installation directory. (`c:\Program Files\gstreamer\1.0\mingw_x86_64`).
 
 #### Binary Components and Open Source Licences
 
@@ -95,7 +102,7 @@ The following  binary components are from the [Msys2](https://www.msys2.org/) Pr
 * Gtk and dependencies: LGPL2 see [https://gitlab.gnome.org/GNOME/gtk](https://gitlab.gnome.org/GNOME/gtk)
 * DejuVu Fonts: Bitsream Licence and other see [https://dejavu-fonts.github.io/License.html](https://dejavu-fonts.github.io/License.html)
 * miniunzip: Zlib see  [https://www.winimage.com/zLibDll/minizip.html](https://www.winimage.com/zLibDll/minizip.html)
-* Gstreamer : LGPL2 see https://gstreamer.freedesktop.org
+* Gstreamer : LGPL2 see [https://gstreamer.freedesktop.org](https://gstreamer.freedesktop.org).
 
 Also included (replay tools):
 
