@@ -2197,8 +2197,14 @@ After you've done this once, subsequently, after the repo has been updated, you 
 <ul>
 <li><code>mwptools</code> : mwptools and GTK infrastructure</li>
 </ul>
-<p>Prior to GStreamer 1.28.0 (February 2026), mwp either included GStreamer components directly in the installer or provided a separate <code>mwptools-gstreamer</code> installer. Since GStreamer 1.28.0 (February 2026), the GStreamer archive provides all the components required for mwp video replay, so it is possible to use the official <a href="https://gstreamer.freedesktop.org/download/#windows">GStreamer installer</a>.</p>
-<p>The user should install the latest <strong>MinGW 64-bit runtime installer</strong>, prior to installing mwptools. In the GStreamer installer, the user can select the sub-components they require; if in doubt, choose the "Complete" option.</p>
+<p>mwp also depends on the <a href="https://gstreamer.freedesktop.org">GStreamer</a> multi-media package. Prior to GStreamer 1.28.0 (30th January 2026), mwp either included GStreamer components directly in its installer or provided a separate <code>mwptools-gstreamer</code> installer.</p>
+<p>Since the GStreamer 1.28.0 (30th January 2026) release, the GStreamer archive provides all the components required for mwp video replay, so it is more convenient to use the official <a href="https://gstreamer.freedesktop.org/download/#windows">GStreamer installer</a>.</p>
+<p>The user must install the latest <strong>MinGW x64_64-bit runtime installer</strong> prior to installing mwptools. In the GStreamer installer, the user can select the sub-components they require; if in doubt, choose the "Full / Runtime" option (i.e. deselect the Development and Debug options).</p>
+<p>The mwptools installer attempts to detect the presence of GStreamer by:</p>
+<ul>
+<li>The existence of the <code>GSTREAMER_1_0_ROOT_MINGW_X86_64</code> environment variable (which sadly appears broken in the 1.28.0 release) ; or</li>
+<li>The existence of the default GStreamer installation directory. (<code>c:\Program Files\gstreamer\1.0\mingw_x86_64</code>).</li>
+</ul>
 <h4 id="binary-components-and-open-source-licences">Binary Components and Open Source Licences<a class="headerlink" href="#binary-components-and-open-source-licences" title="Permanent link">#</a></h4>
 <p>The Windows installer includes components distributed under various Open Source
 Licences:</p>
@@ -2207,7 +2213,7 @@ Licences:</p>
 <li>Gtk and dependencies: LGPL2 see <a href="https://gitlab.gnome.org/GNOME/gtk">https://gitlab.gnome.org/GNOME/gtk</a></li>
 <li>DejuVu Fonts: Bitsream Licence and other see <a href="https://dejavu-fonts.github.io/License.html">https://dejavu-fonts.github.io/License.html</a></li>
 <li>miniunzip: Zlib see  <a href="https://www.winimage.com/zLibDll/minizip.html">https://www.winimage.com/zLibDll/minizip.html</a></li>
-<li>Gstreamer : LGPL2 see https://gstreamer.freedesktop.org</li>
+<li>Gstreamer : LGPL2 see <a href="https://gstreamer.freedesktop.org">https://gstreamer.freedesktop.org</a>.</li>
 </ul>
 <p>Also included (replay tools):</p>
 <ul>
