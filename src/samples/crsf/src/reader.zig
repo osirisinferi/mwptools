@@ -49,7 +49,7 @@ pub fn convert(iowr: *std.Io.Writer, hdr: *Header, rd: usize, rbuf: []u8, suffix
 }
 
 pub const LogReader = struct {
-    start: std.time.Instant,
+    start: std.Io.Timestamp,
     file: std.Io.File,
     typ: Ftype,
 
@@ -66,7 +66,7 @@ pub const LogReader = struct {
         return .{
             .file = f,
             .typ = typ,
-            .start = try std.time.Instant.now(),
+            .start = std.Io.Timestamp.now(io, .awake),
         };
     }
 
@@ -93,16 +93,16 @@ pub const LogReader = struct {
         std.debug.print("Reader set to {any}\n", .{self.typ});
     }
 
-    pub fn next(self: *@This(), reader: *std.Io.Reader, alloc: std.mem.Allocator, rbuf: []u8, hdr: *Header) !usize {
+    pub fn next(self: *@This(), io: std.Io, reader: *std.Io.Reader, alloc: std.mem.Allocator, rbuf: []u8, hdr: *Header) !usize {
         var rd: usize = 0;
 
         switch (self.typ) {
             .STDIN, .RAW => {
-                const now = try std.time.Instant.now();
-                const iet = now.since(self.start);
-                const et: f64 = @floatFromInt(iet);
+                const now = std.Io.Timestamp.now(io, .awake);
+                const iet = std.Io.Timestamp.durationTo(now, self.start);
                 rd = try reader.readSliceShort(rbuf[0..64]);
-                hdr.*.offset = et / std.time.ns_per_s;
+                const et: f64 = @floatFromInt(std.Io.Duration.toNanoseconds(iet));
+                hdr.*.offset = et / 1e9;
                 hdr.*.ulen = @intCast(rd);
                 hdr.*.dirn = 'i';
             },

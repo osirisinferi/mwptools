@@ -21,7 +21,7 @@ pub fn readLog(io: std.Io, alloc: std.mem.Allocator, fname: []const u8, op: pars
     var rbuf: [4096]u8 = undefined;
     var hdr: rdr.Header = undefined;
     var offset: f64 = 0.0;
-    while (l.next(reader, alloc, rbuf[0..], &hdr)) |rd| {
+    while (l.next(io, reader, alloc, rbuf[0..], &hdr)) |rd| {
         if (op == .CONVERT) {
             try rdr.convert(iowr, &hdr, rd, &rbuf, args.s, alloc);
         } else {
