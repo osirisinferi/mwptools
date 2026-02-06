@@ -99,7 +99,7 @@ pub const LogReader = struct {
         switch (self.typ) {
             .STDIN, .RAW => {
                 const now = std.Io.Timestamp.now(io, .awake);
-                const iet = std.Io.Timestamp.durationTo(now, self.start);
+                const iet = std.Io.Timestamp.durationTo(self.start, now);
                 rd = try reader.readSliceShort(rbuf[0..64]);
                 const et: f64 = @floatFromInt(std.Io.Duration.toNanoseconds(iet));
                 hdr.*.offset = et / 1e9;
