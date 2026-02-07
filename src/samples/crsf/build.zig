@@ -21,7 +21,6 @@ pub fn build(b: *std.Build) !void {
     });
     exe.root_module.addImport("reader", reader);
     exe.root_module.addImport("parser", parser);
-    exe.root_module.addImport("args", b.dependency("args", .{ .target = target, .optimize = optimize }).module("args"));
     options.addOption([]const u8, "version", zon.version);
     exe.root_module.addOptions("config", options);
 
