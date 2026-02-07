@@ -143,6 +143,7 @@ namespace Radar {
 					}
 				}
 				if(((Radar.astat & Radar.AStatus.A_SOUND) == Radar.AStatus.A_SOUND) && r.range < r.last_range) {
+					MWPLog.message("GAINC: %s %s@%s \u21d5%s\n", r.name, format_range(r), format_bearing(r), format_alt(r));
 					if(Radar.do_audio) {
 						Audio.play_alarm_sound(MWPAlert.GENERAL);
 					}
