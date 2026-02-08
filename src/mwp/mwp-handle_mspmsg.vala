@@ -440,7 +440,11 @@ namespace Mwp {
 						   (0 != (feature_mask & Msp.Feature.GPS)).to_string(),
 						   curf.to_string());
 
-			queue_cmd(Msp.Cmds.BLACKBOX_CONFIG,null,0);
+			if(vi.fc_api > APIVERS.mixer) {
+				queue_cmd(Msp.Cmds.BLACKBOX_CONFIGv2,null,0);
+			} else {
+				queue_cmd(Msp.Cmds.BLACKBOX_CONFIG,null,0);
+			}
 			break;
 
 		case Msp.Cmds.GEOZONE:
@@ -500,7 +504,7 @@ namespace Mwp {
 			}
 			break;
 
-		case Msp.Cmds.BLACKBOX_CONFIG:
+		case Msp.Cmds.BLACKBOX_CONFIG, Msp.Cmds.BLACKBOX_CONFIGv2:
 			Msp.Cmds next = Msp.Cmds.FC_VERSION;
 			if (raw[0] == 1 && raw[1] == 1)  // enabled and sd flash
 				next = Msp.Cmds.DATAFLASH_SUMMARY;
