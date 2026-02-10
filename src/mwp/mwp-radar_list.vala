@@ -144,7 +144,7 @@ namespace Radar {
 				}
 
 				bool inbound = (r.range < r.last_range);
-				MWPLog.message("DBG: %08x %x r=%.1f lr=%.1f in=%s\n", Toast.id, Radar.astat, r.range, r.last_range, inbound.to_string());
+				//				MWPLog.message("DBG: %08x %x r=%.1f lr=%.1f in=%s\n", Toast.id, Radar.astat, r.range, r.last_range, inbound.to_string());
 				if(((Radar.astat & Radar.AStatus.A_SOUND) == Radar.AStatus.A_SOUND) && inbound) {
 					if((Mwp.conf.radar_alert_audio & 1) == 1) {
 						Audio.play_alarm_sound(MWPAlert.GENERAL);
