@@ -43,7 +43,8 @@ namespace TTS {
         SPORT_MODE,
         ARM_STATUS,
         HOST_POWER,
-        MAH
+        MAH,
+		RADAR_ALERT,
     }
 
 	public uint8 say_state = 0;
@@ -161,6 +162,14 @@ namespace TTS {
 			} else {
 				MWPLog.message(":BUG: audio say %s on null thread\n", c.to_string());
 			}
+		}
+	}
+
+	public void shout(Vox c, bool urgent=false) {
+		if(mt != null) {
+			mt.message(c, urgent);
+		} else {
+			MWPLog.message(":BUG: audio say %s on null thread\n", c.to_string());
 		}
 	}
 
@@ -361,6 +370,33 @@ public class AudioThread : Object {
 						break;
 					case TTS.Vox.HEADING:
 						s = "Heading %s".printf(say_nicely(Mwp.msp.td.atti.yaw));
+						break;
+
+					case TTS.Vox.RADAR_ALERT:
+						var r = Radar.radar_cache.lookup(Radar.Toast.id);
+						if (r != null) {
+							StringBuilder sbrg = new StringBuilder();
+							sbrg.append("Aircraft");
+							var brg = r.bearing;
+							if(brg < 0)
+								brg += 360;
+							sbrg.append(" bearing ");
+							sbrg.append(say_nicely(brg));
+
+							sbrg.append(", range ");
+							if(r.range > 999 && Mwp.conf.p_distance == 0) {
+								double km = r.range/1000.0;
+								sbrg.append("%.1f k".printf(km));
+							}
+							else {
+								sbrg.append(say_nicely((int)Math.round(Units.distance(r.range))));
+							}
+
+							sbrg.append(", altitude ");
+							sbrg.append(say_nicely((int)Math.round(Units.distance(r.altitude))));
+							s = sbrg.str;
+							// MWPLog.message("SGA: %s\n", s);
+						}
 						break;
 
 					case TTS.Vox.RANGE_BRG:

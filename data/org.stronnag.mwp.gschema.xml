@@ -20,6 +20,13 @@
     <value nick="mWh" value="3"/>
   </enum>
 
+  <enum id="org.stronnag.mwp.rdraudio">
+    <value nick="none" value="0"/>
+    <value nick="chime" value="1"/>
+    <value nick="speak" value="2"/>
+    <value nick="both" value="3"/>
+  </enum>
+
   <enum id="org.stronnag.mwp.skamps">
     <value nick="none" value="0"/>
     <value nick="live-1" value="1"/>
@@ -347,6 +354,14 @@
       <summary>User selected fuel type</summary>
       <description>
         Units label for telemetry "fuel" (none, %, mAh, mWh). Used by S.Port, MSP2_ANALOG and Blackbox replay.
+      </description>
+    </key>
+
+    <key name="radar-alert-audio" enum="org.stronnag.mwp.rdraudio">
+      <default>"chime"</default>
+      <summary>Audible radar alert type</summary>
+      <description>
+        Type of audible alert for "radar" proximity (chime, speak, both).
       </description>
     </key>
 

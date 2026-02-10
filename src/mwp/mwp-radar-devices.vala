@@ -34,6 +34,7 @@ namespace Radar {
 		uint id;
 		double range;
 		Adw.Toast? toast;
+		DateTime last_audio;
 	}
 
 	public enum IOType {
@@ -93,7 +94,6 @@ namespace Radar {
 	}
 
 
-	public bool do_audio;
 	public static AStatus astat;
 	public static double lat;
 	public static double lon;
@@ -487,10 +487,10 @@ namespace Radar {
 
 	public void init() {
 		radar_cache = new Radar.RadarCache();
-		do_audio = (Mwp.conf.radar_alert_range > 0 && Mwp.conf.radar_alert_altitude > 0);
 		radarv = new RadarView();
 		Radar.init_icons();
 		items = new GLib.ListStore(typeof(RadarDev));
+		Toast.last_audio = new DateTime.from_unix_utc (0);
 	}
 
 	public void init_readers() {
@@ -503,7 +503,7 @@ namespace Radar {
 		}
 		read_cmdopts();
 		dump_radars();
-		Timeout.add_seconds(2, () => {
+		Timeout.add_seconds(1, () => {
 				radar_periodic();
 				return true;
 			});

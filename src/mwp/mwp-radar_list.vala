@@ -142,12 +142,22 @@ namespace Radar {
 						Toast.toast = null;
 					}
 				}
+
+				//				MWPLog.message("DBG: %08x %x %.1f %.1f\n", Toast.id, Radar.astat, r.range, r.last_range);
 				if(((Radar.astat & Radar.AStatus.A_SOUND) == Radar.AStatus.A_SOUND) && r.range < r.last_range) {
-					MWPLog.message("GAINC: %s %s@%s \u21d5%s\n", r.name, format_range(r), format_bearing(r), format_alt(r));
-					if(Radar.do_audio) {
+					if((Mwp.conf.radar_alert_audio & 1) == 1) {
 						Audio.play_alarm_sound(MWPAlert.GENERAL);
 					}
+					if((Mwp.conf.radar_alert_audio & 2) == 2) {
+						TimeSpan ts;
+						ts = now.difference(Toast.last_audio);
+						if(ts > 9 * TimeSpan.SECOND) {
+							TTS.shout(TTS.Vox.RADAR_ALERT, true);
+							Toast.last_audio = now;
+						}
+					}
 				}
+				r.last_range = r.range;
 			}
 		} else {
 			if(Toast.toast != null) {
@@ -542,13 +552,20 @@ namespace Radar {
 			var sbox = new Gtk.Box(Gtk.Orientation.VERTICAL, 2);
 			var tbox = new Adw.ToolbarView();
 			var header_bar = new Adw.HeaderBar();
-			var achkb = new Gtk.CheckButton.with_label("Audio Alerts");
-			achkb.active = Radar.do_audio;
-			achkb.toggled.connect(() => {
-					Radar.do_audio = achkb.active;
+			var abox = new Gtk.Box(Gtk.Orientation.HORIZONTAL, 2);
+			var albl = new Gtk.Label("Audio Alerts: ");
+			var altdd = new Gtk.DropDown.from_strings({"None", "Chime", "Speak", "Both"});
+
+			abox.append(albl);
+			abox.append(altdd);
+
+			altdd.selected = Mwp.conf.radar_alert_audio;
+
+			altdd.notify["selected"].connect(() => {
+					Mwp.conf.radar_alert_audio = (int)altdd.selected;
 				});
 
-			header_bar.pack_end(achkb);
+			header_bar.pack_end(abox);
 			tbox.add_top_bar(header_bar);
 
 			var scrolled = new Gtk.ScrolledWindow ();
@@ -704,7 +721,6 @@ namespace Radar {
 			var alert = r.alert;
 			var xalert = r.alert;
 
-			r.last_range = r.range;
 			if(Radar.astat > Radar.AStatus.C_MAP) {
 				double c,d;
 				Geo.csedist(Radar.lat, Radar.lon, r.latitude, r.longitude, out d, out c);
