@@ -121,16 +121,24 @@ Also included (replay tools):
 
 #### Audio
 
-Voice assistance requires a spawned "audio (text to speech) helper". The following third party tools are suitable.
+Voice assistance requires a spawned "audio (text to speech) helper". The following (third party) tools are suitable.
 
-* [voice.exe](https://www.elifulkerson.com/projects/commandline-text-to-speech.php) an open source program by Eli Fulkerson uses the Windows Speech Synthesis engine, and works perfectly. Sounds great (similar to `piper-tts` on Linux). The `--voice-command`  option may be set permanently in `%LOCALAPPDATA%\mwp\cmdopts`, for example:
+* The Msys2 `espeak-ng` works well:
     ```
-        # -m option gives a female voice ... (voice -h for other options)
-		--voice-command "voice.exe -m"
+        --voice-command espeak-ng.exe
     ```
+
 * The Windows [espeak](https://netix.dl.sourceforge.net/project/espeak/espeak/espeak-1.48/setup_espeak-1.48.04.exe) port also works as an external helper via `--voice-command espeak` (having set an appropriate `PATH`). The voice is somewhat robotic. The `--voice-command`  option may be set permanently in `%LOCALAPPDATA%\mwp\cmdopts`, for example:
     ```
         --voice-command espeak.exe
+    ```
+
+* [voice.exe](https://www.elifulkerson.com/projects/commandline-text-to-speech.php) an open source program by Eli Fulkerson uses the Windows Speech Synthesis engine. Sound quality is good (similar to `piper-tts` on Linux). The `--voice-command`  option may be set permanently in `%LOCALAPPDATA%\mwp\cmdopts`, for example:
+    ```
+        # -f option gives a female voice ... (voice -h for other options)
+		--voice-command "voice.exe -f"
+		# or specific voice ... (voice -l) note quoting / escaping ...
+        --voice-command "voice.exe -n \"Microsoft Hazel Desktop\""
     ```
 
 #### Terrain Plots (Terrain Analysis / Line of sight)
