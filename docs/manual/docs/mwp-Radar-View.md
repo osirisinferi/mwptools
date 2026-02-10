@@ -178,6 +178,7 @@ The following `dconf` setting affect the radar function:
 | `radar-alert-range` | Range below which ADS-B alerts may be generated. Requires that 'radar-alert-altitude' is also set (non-zero). Setting to 0 disables (default 0). |
 | `radar-range-colour` | If this defined, then it is taken as a colour for an alert range circle to be displayed on the map. Colours are defined using the same [rules as for geozone colours](mwp-geozones.md/#colour-defintion)
 | `radar-list-max-altitude` | Maximum altitude (metres) to include targets in the radar list view. Targets higher than this value will show only in the map view. This is mainly for ADS-B receivers where there is no need for high altitude targets to be shown. Setting to 0 disables. Note that ADS-B altitudes are AMSL (or geoid) (default 0). |
+| `radar-alert-audio` | Type of audible alert for "radar" proximity (none, chime, speak, both). |
 | `ga-alt` | Units for GA Altiude, enumerated as 0=m, 1=ft, 2=FL |
 | `ga-range` | Units for GA Range, enumerated as 0=m, 1=km, 2=miles, 3=nautical miles |
 | `ga-speed` | Units for GA Speed, enumerated as  0=m/s, 1=kph, 2=mph, 3=knots |
@@ -216,7 +217,7 @@ The following table defines how the location is selected, and the range check al
 
 ### Visualisation
 
-* **Sound**: A beep is emitted every two seconds
+* **Sound**: A beep or spoken alert may be emitted
 * **Toast**: A transient, non-blocking notification at the base of the screem
 * **Item Colour**: The aircraft icon will show in red, and the aircraft detail will be shown in the Gtk4 "error" style in the radar list.
 

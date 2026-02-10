@@ -130,6 +130,8 @@ public class MWPSettings : GLib.Object {
 	public bool vario_prefer_calc {get; set; default=false;}
 	public double vario_deadband {get; set; default=1.0;}
 
+    public int radar_alert_audio  {get; set; default = 1;}
+
 	construct {
 #if DARWIN
 		string uc =  Environment.get_user_config_dir();
@@ -290,6 +292,8 @@ public class MWPSettings : GLib.Object {
 
 		pane_type = settings.get_enum("sidebar-type");
 		smartport_fuel = settings.get_enum("smartport-fuel-unit");
+		radar_alert_audio = settings.get_enum("radar-alert-audio");
+
 		devices = settings.get_strv ("device-names");
 		if (devices == null) {
 			devices = {};
