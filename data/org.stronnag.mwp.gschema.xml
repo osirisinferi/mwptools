@@ -361,7 +361,7 @@
       <default>"chime"</default>
       <summary>Audible radar alert type</summary>
       <description>
-        Type of audible alert for "radar" proximity (chime, speak, both).
+        Type of audible alert for "radar" proximity (none, chime, speak, both).
       </description>
     </key>
 
