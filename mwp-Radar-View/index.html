@@ -2490,6 +2490,10 @@ where <code>{lat}</code>, <code>{lon}</code> and <code>{range}</code> are the ce
 <td>Maximum altitude (metres) to include targets in the radar list view. Targets higher than this value will show only in the map view. This is mainly for ADS-B receivers where there is no need for high altitude targets to be shown. Setting to 0 disables. Note that ADS-B altitudes are AMSL (or geoid) (default 0).</td>
 </tr>
 <tr>
+<td><code>radar-alert-audio</code></td>
+<td>Type of audible alert for "radar" proximity (none, chime, speak, both).</td>
+</tr>
+<tr>
 <td><code>ga-alt</code></td>
 <td>Units for GA Altiude, enumerated as 0=m, 1=ft, 2=FL</td>
 </tr>
@@ -2571,7 +2575,7 @@ where <code>{lat}</code>, <code>{lon}</code> and <code>{range}</code> are the ce
 </ul>
 <h3 id="visualisation">Visualisation<a class="headerlink" href="#visualisation" title="Permanent link">#</a></h3>
 <ul>
-<li><strong>Sound</strong>: A beep is emitted every two seconds</li>
+<li><strong>Sound</strong>: A beep or spoken alert may be emitted</li>
 <li><strong>Toast</strong>: A transient, non-blocking notification at the base of the screem</li>
 <li><strong>Item Colour</strong>: The aircraft icon will show in red, and the aircraft detail will be shown in the Gtk4 "error" style in the radar list.</li>
 </ul>
