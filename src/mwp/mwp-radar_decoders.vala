@@ -146,6 +146,7 @@ namespace Radar {
 								ri.speed = spd;
 							}
 						}
+						ri.last_range = ri.range;
 						Radar.upsert(icao, ri);
 						Radar.update(icao, false);
 						Radar.update_marker(icao);
@@ -239,6 +240,7 @@ namespace Radar {
 		}
 		ri.etype = 0;
 		if(ri.posvalid) {
+			ri.last_range = ri.range;
 			Radar.upsert(v, ri);
 			Radar.update(v, rdebug);
 			Radar.update_marker(v);
@@ -311,6 +313,7 @@ namespace Radar {
 							   ri.heading, ri.speed, ri.dt.format("%T"),
 							   ssm, ri.lq);
 			}
+			ri.last_range = ri.range;
 			Radar.upsert(a.addr, ri);
 			Radar.update(a.addr, rdebug);
 			Radar.update_marker(a.addr);
@@ -450,7 +453,7 @@ namespace Radar {
 
 					if(obj.has_member("dst")) {
 						ri.srange = (uint)(obj.get_double_member ("dst") * 1852.0);
-						sb.append_printf(" range: %.0f", ri.range);
+						sb.append_printf(" range: %.0f", ri.srange);
 					}
 
 					//if(obj.has_member("dir")) {
@@ -464,6 +467,7 @@ namespace Radar {
 					ri.state = Radar.set_initial_state(ri.lq);
 					sb.append_printf(" ts: %s, lq: %u\n", ri.dt.format("%T"), ri.lq);
 					//					ri.lasttick = nticks;
+					ri.last_range = ri.range;
 					Radar.upsert(icao, ri);
 					Radar.update(icao, rdebug);
 					Radar.update_marker(icao);

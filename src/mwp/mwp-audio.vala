@@ -18,19 +18,41 @@
  */
 
 namespace Audio {
+	public class Player {
+		public void play(string filename) {
+			var pipeline = Gst.ElementFactory.make ("playbin", "player");
+			var bus = pipeline.get_bus ();
+			bus.add_watch (0, (b, message) => {
+					switch (message.type) {
+					case Gst.MessageType.ERROR:
+					case Gst.MessageType.EOS:
+					pipeline.set_state (Gst.State.NULL);
+					b.remove_watch();
+					pipeline = null;
+					bus = null;
+					return false;
+					default:
+					break;
+					}
+					return true;
+				});
+			try {
+				var uri = Gst.filename_to_uri(filename);
+				pipeline.set("uri", uri);
+				pipeline.set_state(Gst.State.PLAYING);
+			} catch {
+				MWPLog.message("Audio: Failed to open %s\n", filename);
+			}
+		}
+	}
+
 	uint spktid = 0;
 	void play_alarm_sound(string sfn) {
 		if(Mwp.conf.beep && Mwp.replayer != Mwp.Player.SQL) {
 			var fn = MWPUtils.find_conf_file(sfn);
             if(fn != null) {
-				var m = Gtk.MediaFile.for_filename(fn);
-				if (m != null) {
-					m.notify["ended"].connect(() => {
-							var es = m.ended;
-							es = !es;
-						}); // keep in scope ... supress warnings
-					m.play();
-				}
+				var p = new Audio.Player();
+				p.play(fn);
 			}
 		}
 	}
