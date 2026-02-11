@@ -33,7 +33,6 @@
 | <a name="option-dump-unknown">dump-unknown</a> | dump unknown | dump unknown message payload (debug aid) | false |
 | <a name="option-espeak-voice">espeak-voice</a> | Default espeak voice | Default espeak voice (see espeak documentation) | "en" |
 | <a name="option-flash-warn">flash-warn</a> | Flash storage warning | If a dataflash is configured for black box, and this key is non-zero, a warning is generated if the data flash is greater than "flash-warn" percent full. | 0 |
-| <a name="option-flite-voice-file">flite-voice-file</a> | Default flite voice file | Default flite voice file (full path, *.flitevox), see flite documentation) | "" |
 | <a name="option-forward">forward</a> | Types of message to forward | Types of message to forward (none, LTM, minLTM, minMAV, all, MSP1, MSP2, MAV1, MAV2) | "minLTM" |
 | <a name="option-ga-alt">ga-alt</a> | Units for GA (ADSB) Altiude | 0=m, 1=ft, 2=FL | 0 |
 | <a name="option-ga-range">ga-range</a> | Units for GA (ADSB) Range | 0=m, 1=km, 2=miles, 3=nautical miles | 0 |
@@ -92,8 +91,7 @@
 | <a name="option-smartport-fuel-unit">smartport-fuel-unit</a> | User selected fuel type | Units label for telemetry "fuel" (none, %, mAh, mWh). Used by S.Port, MSP2_ANALOG and Blackbox replay. | "none" |
 | <a name="option-speak-amps">speak-amps</a> | When to speak amps/hr used | Enumeration of none, live-n, all-n n=1,2,4 : n = how often spoken (modulus basically) | "none" |
 | <a name="option-speak-interval">speak-interval</a> | Interval between voice prompts | Interval between voice prompts, 0 disables | 15 |
-| <a name="option-speech-api">speech-api</a> | API for speech synthesis | On of espeak, speechd, flite. Only change this if you know you have the required development files at build time | "espeak" |
-| <a name="option-speechd-voice">speechd-voice</a> | Default speechd voice | Default speechd voice (see speechd documentation) | "male1" |
+| <a name="option-speech-api">speech-api</a> | API for speech synthesis | "Default" uses a platform default player (espeak (POSIX) or sapi (Windows)). | "platform" |
 | <a name="option-sqlite-log-path">sqlite-log-path</a> | Directory to save SQLite log files | Directory to save SQLite log files, if not set, SQLite log files ("Interactive FlightLog replay" are not persisted. | "" |
 | <a name="option-stats-timeout">stats-timeout</a> | Timeout for flight statistics display (s) | Timeout before the flight statistics popup automatically closes. A value of 0 means no timeout. | 30 |
 | <a name="option-symbol-scale">symbol-scale</a> | Symbol scale | Symbol scale factor, scales map symbols as multiplier (see also <tt>touch-scale</tt>), | 1.0 |

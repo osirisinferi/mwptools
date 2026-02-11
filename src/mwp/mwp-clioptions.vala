@@ -229,12 +229,7 @@ namespace Cli {
             MWPLog.message("Mask %d, api [%s]\n", spapi_mask, Mwp.conf.speech_api);
 
             if (spapi_mask != 0) {
-				for(uint8 j = Mwp.SPEAKER_API.ESPEAK; j < Mwp.SPEAKER_API.COUNT; j++) {
-					if(Mwp.conf.speech_api == Mwp.SPEAKERS[j] && ((spapi_mask & (1<<(j-1))) != 0)) {
-						Mwp.spapi = j;
-						break;
-					}
-				}
+				Mwp.spapi = 1;
 			}
 			MWPLog.message("Using speech api %d [%s]\n", Mwp.spapi, Mwp.SPEAKERS[Mwp.spapi]);
 		} else {

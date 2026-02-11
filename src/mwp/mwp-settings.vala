@@ -36,8 +36,6 @@ public class MWPSettings : GLib.Object {
     public uint  speakint {get; set; default=0;}
     public uint  buadrate {get; set; default=57600;}
     public string evoice {get; set; default="";}
-    public string svoice {get; set; default="";}
-    public string fvoice {get; set; default="";}
     public bool audioarmed {get; set; default=false;}
     public bool logarmed {get; set; default=false;}
     public bool autofollow {get; set; default=true;}
@@ -199,7 +197,6 @@ public class MWPSettings : GLib.Object {
 		settings.bind("dump-unknown", this, "dump-unknown", SettingsBindFlags.DEFAULT);
 		settings.bind("espeak-voice", this, "evoice", SettingsBindFlags.DEFAULT);
 		settings.bind("flash-warn", this, "flash-warn", SettingsBindFlags.DEFAULT);
-		settings.bind("flite-voice-file", this, "fvoice", SettingsBindFlags.DEFAULT);
 		settings.bind("ga-alt", this, "ga-alt", SettingsBindFlags.DEFAULT);
 		settings.bind("ga-range", this, "ga-range", SettingsBindFlags.DEFAULT);
 		settings.bind("ga-speed", this, "ga-speed", SettingsBindFlags.DEFAULT);
@@ -242,7 +239,6 @@ public class MWPSettings : GLib.Object {
 		settings.bind("say-bearing", this, "say-bearing", SettingsBindFlags.DEFAULT);
 		settings.bind("speak-interval", this, "speakint", SettingsBindFlags.DEFAULT);
 		settings.bind("speech-api", this, "speech-api", SettingsBindFlags.DEFAULT);
-		settings.bind("speechd-voice", this, "svoice", SettingsBindFlags.DEFAULT);
 		settings.bind("stats-timeout", this, "stats-timeout", SettingsBindFlags.DEFAULT);
 		settings.bind("symbol-scale", this, "symbol-scale", SettingsBindFlags.DEFAULT);
 		settings.bind("touch-scale", this, "touch-scale", SettingsBindFlags.DEFAULT);

@@ -152,18 +152,6 @@
       <description>Default espeak voice (see espeak documentation)</description>
     </key>
 
-    <key name="speechd-voice" type="s">
-      <summary>Default speechd voice</summary>
-      <default>"male1"</default>
-      <description>Default speechd voice (see speechd documentation)</description>
-    </key>
-
-    <key name="flite-voice-file" type="s">
-      <summary>Default flite voice file</summary>
-      <default>""</default>
-      <description>Default flite voice file (full path, *.flitevox), see flite documentation)</description>
-    </key>
-
     <key type="b" name="audio-on-arm">
       <default>true</default>
       <summary>Start audio on arm</summary>
@@ -310,13 +298,11 @@
     <key name="speech-api" type="s">
       <choices>
         <choice value='none'/>
-        <choice value='espeak'/>
-        <choice value='speechd'/>
-        <choice value='flite'/>
+        <choice value='platform'/>
       </choices>
-      <default>"espeak"</default>
+      <default>"platform"</default>
       <summary>API for speech synthesis</summary>
-      <description>On of espeak, speechd, flite. Only change this if you know you have the required development files at build time</description>
+      <description>"Default" uses a platform default player (espeak (POSIX) or sapi (Windows)).</description>
     </key>
 
     <key name="max-home-delta" type="d">

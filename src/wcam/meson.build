@@ -7,7 +7,8 @@ wcamldeps = [
   dependency('glib-2.0'),
   meson.get_compiler('c').find_library('ole32'),
   meson.get_compiler('c').find_library('oleaut32'),
-  meson.get_compiler('c').find_library('strmiids')
+  meson.get_compiler('c').find_library('strmiids'),
+  meson.get_compiler('c').find_library('sapi')
 ]
 
 wcam_inc_dir = include_directories('.')
@@ -17,11 +18,11 @@ dopts += ['--pkg', 'wcam']
 
 wcamlibargs = {
   'sources': 'wcam.cpp',
-  'include_directories':  [wcam_inc_dir, common_inc_dir],
+  'include_directories':  wcam_inc_dir,
   'dependencies': wcamldeps,
   'c_args':  clib_cargs,
   'install': true,
   'install_dir': ['bin', ],
 }
 
-wcamclib = static_library('wcamlib', kwargs: wcamlibargs)
+wcamclib = shared_library('wcamlib', kwargs: wcamlibargs)

@@ -67,12 +67,6 @@ namespace Audio {
 					if (voice == "default")
 						voice = "en"; // thanks, espeak-ng
 					break;
-				case 2:
-					voice = Mwp.conf.svoice;
-					break;
-				case 3:
-					voice = Mwp.conf.fvoice;
-					break;
 				default:
 					voice = null;
 					break;

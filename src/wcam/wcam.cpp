@@ -6,6 +6,8 @@
 #include <cstring>
 #include <string.h>
 #include <locale.h>
+#include <sapi.h>
+
 #include "wcam.h"
 
 HRESULT EnumerateDevices(REFGUID category, IEnumMoniker **ppEnum) {
@@ -114,5 +116,21 @@ extern "C" {
   MWP_EXPORT void cam_dev_copy(cam_dev_t *s, cam_dev_t *d) {
     d->dspname = strdup(s->dspname);
     d->devname = strdup(s->devname);
+  }
+
+  MWP_EXPORT void sapi_say(char *str) {
+    ISpVoice *pVoice = NULL;
+    if (FAILED(::CoInitialize(NULL))) {
+      return;
+    }
+    HRESULT hr = CoCreateInstance(CLSID_SpVoice, NULL, CLSCTX_ALL, IID_ISpVoice, (void **)&pVoice);
+    if( SUCCEEDED( hr ) ) {
+      wchar_t* wString=new wchar_t[4096];
+      MultiByteToWideChar(CP_ACP, 0, str, -1, wString, 4096);
+      hr = pVoice->Speak(wString, SPF_DEFAULT, NULL);
+      pVoice->Release();
+      pVoice = NULL;
+    }
+    ::CoUninitialize();
   }
 }

@@ -162,11 +162,9 @@ namespace Mwp {
 
 	enum SPEAKER_API {
 		NONE=0,
-		ESPEAK=1,
-		SPEECHD=2,
-		FLITE=3,
-		EXTERNAL=4,
-		COUNT=5
+		PLATFORM=1,
+		EXTERNAL=2,
+		COUNT=3
 	}
 
     private enum APIVERS {
@@ -304,7 +302,15 @@ namespace Mwp {
         "Settings", "PWM Output", "PreArm", "DSHOTBeeper", "Landed", "Other"
     };
 
-	const string[] SPEAKERS =  {"none", "espeak","speechd","flite","external"};
+	const string[] SPEAKERS =  {
+		"none",
+#if !WINDOWS
+		"espeak",
+#else
+		"sapi",
+#endif
+		"external"
+	};
 
 	const string [] health_states = {
         "None", "OK", "Unavailable", "Unhealthy"

@@ -67,12 +67,6 @@ namespace TTS {
 				voice = "en"; // thanks, espeak-ng
 			}
 			break;
-		case 2:
-			voice = Mwp.conf.svoice;
-			break;
-		case 3:
-			voice = Mwp.conf.fvoice;
-			break;
 		default:
 			voice = null;
 			break;
@@ -128,15 +122,13 @@ namespace TTS {
                 }
             } else {
                 si = MwpSpeech.init(voice);
-                MWPLog.message("Initialised \"%s\" for speech%s\n",
-                               Mwp.SPEAKERS[si],
-                               (si == Mwp.SPEAKER_API.FLITE) ? ", nicely":"");
+                MWPLog.message("Initialised \"%s\" for speech\n", Mwp.SPEAKERS[si]);
             }
         }
         if (mt != null) {
             audio_close();
         }
-        mt = new AudioThread((si == Mwp.SPEAKER_API.FLITE));
+        mt = new AudioThread(false);
         mt.start(use_en);
         mt_voice=true;
     }
