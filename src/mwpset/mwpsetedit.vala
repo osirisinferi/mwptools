@@ -84,8 +84,9 @@ namespace Mwpset {
 				int i = 0;
 				int j = 0;
 				var rs = k.value.print(false);
+
 				foreach (var ci  in k.choices.data) {
-					if (ci == rs) {
+					if (ci == rs[1:rs.length-1]) { // remove quotes
 						i = j;
 					}
 					j++;
