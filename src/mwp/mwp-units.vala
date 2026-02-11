@@ -104,8 +104,10 @@ namespace Units {
 			du = "nm";
 			break;
 		default:
-			d /= 1000.0;
-			du = "km";
+			if(d > 1000) {
+				d /= 1000.0;
+				du = "km";
+			}
 			break;
 		}
 

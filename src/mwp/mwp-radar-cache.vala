@@ -72,27 +72,27 @@ namespace Radar {
 	}
 
 	public class RadarPlot : Object {
-		public uint id;
 		public string name  {get; construct set;}
 		public double latitude {get; construct set;}
 		public double longitude  {get; construct set;}
 		public double altitude  {get; construct set;}
 		public double range  {get; construct set;}
-		public double last_range  {get; construct set;}
+		public double speed  {get; construct set;}
+		public DateTime dt {get; construct set;}
+		public DateTime lastdraw {get; construct set;}
+		public uint id;
+		public uint lasttick;
+		public uint lastiax;
 		public uint16 bearing  {get; construct set;}
 		public uint16 heading  {get; construct set;}
-		public double speed  {get; construct set;}
-		public uint lasttick;
+		public uint32 srange;
 		public uint8 state  {get; construct set;}
 		public uint8 lq  {get; construct set;} // tslc for ADSB
 		public uint8 source  {get; construct set;}
 		public uint8 alert  {get; construct set;}
 		public uint8 etype  {get; construct set;}
-		public uint32 srange;
 		public bool posvalid;
-		public uint lastiax;
-		public DateTime dt {get; construct set;}
-		public DateTime lastdraw {get; construct set;}
+		public bool inbound;
 
 		public RadarPlot() {
 			bearing = 0xffff;

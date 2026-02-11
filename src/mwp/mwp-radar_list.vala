@@ -115,9 +115,16 @@ namespace Radar {
 				do_purge = !do_purge;
 				if(r.state < Radar.Status.STALE) {
 					if((r.alert &  RadarAlert.ALERT) ==  RadarAlert.ALERT) {
-						if(r.range < Toast.range) {
+						int bdiff = ((int)r.bearing -(int)r.heading+540)%360 - 180;
+						r.inbound = (bdiff > 90 || bdiff < -90);
+						var rrange = r.range;
+						if (r.inbound) {
+							rrange *= -1.0;
+						}
+
+						if(rrange < Toast.range) {
 							Toast.id = rk;
-							Toast.range = r.range;
+							Toast.range = rrange;
 						}
 					}
 				}
@@ -143,9 +150,8 @@ namespace Radar {
 					}
 				}
 
-				bool inbound = (r.range < r.last_range);
-				//				MWPLog.message("DBG: %08x %x r=%.1f lr=%.1f in=%s\n", Toast.id, Radar.astat, r.range, r.last_range, inbound.to_string());
-				if(((Radar.astat & Radar.AStatus.A_SOUND) == Radar.AStatus.A_SOUND) && inbound) {
+				//				MWPLog.message("DBG: %08x %x r=%.1f in=%s\n", Toast.id, Radar.astat, r.range, r.inbound.to_string());
+				if(((Radar.astat & Radar.AStatus.A_SOUND) == Radar.AStatus.A_SOUND) && r.inbound) {
 					if((Mwp.conf.radar_alert_audio & 1) == 1) {
 						Audio.play_alarm_sound(MWPAlert.GENERAL);
 					}
