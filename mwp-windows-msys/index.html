@@ -2229,15 +2229,26 @@ Licences:</p>
 </ul>
 <h3 id="all-installation-methods">All installation methods<a class="headerlink" href="#all-installation-methods" title="Permanent link">#</a></h3>
 <h4 id="audio">Audio<a class="headerlink" href="#audio" title="Permanent link">#</a></h4>
-<p>Voice assistance requires a spawned "audio (text to speech) helper". The following third party tools are suitable.</p>
+<p>Voice assistance requires a spawned "audio (text to speech) helper". The following (third party) tools are suitable.</p>
 <ul>
-<li><a href="https://www.elifulkerson.com/projects/commandline-text-to-speech.php">voice.exe</a> an open source program by Eli Fulkerson uses the Windows Speech Synthesis engine, and works perfectly. Sounds great (similar to <code>piper-tts</code> on Linux). The <code>--voice-command</code>  option may be set permanently in <code>%LOCALAPPDATA%\mwp\cmdopts</code>, for example:
-    <div class="highlight"><pre><span></span><code>    # -m option gives a female voice ... (voice -h for other options)
-    --voice-command &quot;voice.exe -m&quot;
-</code></pre></div></li>
-<li>The Windows <a href="https://netix.dl.sourceforge.net/project/espeak/espeak/espeak-1.48/setup_espeak-1.48.04.exe">espeak</a> port also works as an external helper via <code>--voice-command espeak</code> (having set an appropriate <code>PATH</code>). The voice is somewhat robotic. The <code>--voice-command</code>  option may be set permanently in <code>%LOCALAPPDATA%\mwp\cmdopts</code>, for example:
+<li>
+<p>The Msys2 <code>espeak-ng</code> works well:
+    <div class="highlight"><pre><span></span><code>    --voice-command espeak-ng.exe
+</code></pre></div></p>
+</li>
+<li>
+<p>The Windows <a href="https://netix.dl.sourceforge.net/project/espeak/espeak/espeak-1.48/setup_espeak-1.48.04.exe">espeak</a> port also works as an external helper via <code>--voice-command espeak</code> (having set an appropriate <code>PATH</code>). The voice is somewhat robotic. The <code>--voice-command</code>  option may be set permanently in <code>%LOCALAPPDATA%\mwp\cmdopts</code>, for example:
     <div class="highlight"><pre><span></span><code>    --voice-command espeak.exe
-</code></pre></div></li>
+</code></pre></div></p>
+</li>
+<li>
+<p><a href="https://www.elifulkerson.com/projects/commandline-text-to-speech.php">voice.exe</a> an open source program by Eli Fulkerson uses the Windows Speech Synthesis engine. Sound quality is good (similar to <code>piper-tts</code> on Linux). The <code>--voice-command</code>  option may be set permanently in <code>%LOCALAPPDATA%\mwp\cmdopts</code>, for example:
+    <div class="highlight"><pre><span></span><code>    # -f option gives a female voice ... (voice -h for other options)
+    --voice-command &quot;voice.exe -f&quot;
+    # or specific voice ... (voice -l) note quoting / escaping ...
+    --voice-command &quot;voice.exe -n \&quot;Microsoft Hazel Desktop\&quot;&quot;
+</code></pre></div></p>
+</li>
 </ul>
 <h4 id="terrain-plots-terrain-analysis-line-of-sight">Terrain Plots (Terrain Analysis / Line of sight)<a class="headerlink" href="#terrain-plots-terrain-analysis-line-of-sight" title="Permanent link">#</a></h4>
 <p>Requires a third party <code>gnuplot</code>. The <code>gnuplot</code> in Mys2 behaves somewhat strangely and is not suitable. <a href="http://tmacchant33.starfree.jp/gnuplot_bin.html">Gnuplot Windows binary</a>. Install the <strong>Msys2 version</strong>.</p>
