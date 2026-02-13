@@ -158,7 +158,7 @@ namespace Radar {
 					if((Mwp.conf.radar_alert_audio & 2) == 2) {
 						TimeSpan ts;
 						ts = now.difference(Toast.last_audio);
-						if(ts > 9 * TimeSpan.SECOND) {
+						if(ts >= 10 * TimeSpan.SECOND) {
 							TTS.shout(TTS.Vox.RADAR_ALERT, true);
 							Toast.last_audio = now;
 						}
