@@ -58,16 +58,6 @@ if speak
   xopts += 'USE_ESPEAK'
 endif
 
-speak = dependency('speech-dispatcher', required: false).found()
-if speak
-  xopts += 'USE_SPEECHD'
-endif
-
-speak = dependency('flite', required: false).found()
-if speak
-  xopts += 'USE_FLITE'
-endif
-
 cursed = ['termcap', 'ncurses', 'ncursew', 'curses']
 foreach c : cursed
   r = run_command('pkg-config', '--cflags', c, check: false)
