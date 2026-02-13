@@ -1853,12 +1853,6 @@
 <td>0</td>
 </tr>
 <tr>
-<td><a name="option-flite-voice-file">flite-voice-file</a></td>
-<td>Default flite voice file</td>
-<td>Default flite voice file (full path, *.flitevox), see flite documentation)</td>
-<td>""</td>
-</tr>
-<tr>
 <td><a name="option-forward">forward</a></td>
 <td>Types of message to forward</td>
 <td>Types of message to forward (none, LTM, minLTM, minMAV, all, MSP1, MSP2, MAV1, MAV2)</td>
@@ -2209,14 +2203,8 @@
 <tr>
 <td><a name="option-speech-api">speech-api</a></td>
 <td>API for speech synthesis</td>
-<td>On of espeak, speechd, flite. Only change this if you know you have the required development files at build time</td>
-<td>"espeak"</td>
-</tr>
-<tr>
-<td><a name="option-speechd-voice">speechd-voice</a></td>
-<td>Default speechd voice</td>
-<td>Default speechd voice (see speechd documentation)</td>
-<td>"male1"</td>
+<td>"Default" uses a platform default player (espeak (POSIX) or sapi (Windows)).</td>
+<td>"platform"</td>
 </tr>
 <tr>
 <td><a name="option-sqlite-log-path">sqlite-log-path</a></td>
