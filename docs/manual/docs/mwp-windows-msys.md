@@ -121,7 +121,7 @@ Also included (replay tools):
 
 #### Audio
 
-Voice assistance requires a spawned "audio (text to speech) helper". The following (third party) tools are suitable.
+Selecting "platform" from Settings, uses Microsoft SAPI (default values). Otherwise a spawned "audio (text to speech) helper" can be used. The following (third party) tools are suitable.
 
 * The Msys2 `espeak-ng` works well:
     ```
