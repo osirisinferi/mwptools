@@ -52,17 +52,6 @@ apt $CONFIRM install ruby ruby-json
 ## For some ARM boards, without full OpenGL, you may need
 # apt $CONFIRM install libegl1-mesa-dev
 
-## For some ARM boards, (RPi3 for example), you may need
-# apt $CONFIRM install gstreamer1.0-gtk3
-
-## (or something like that)
-
-## if you want to use speech-dispatcher instead of espeak for voice
-## synthesis (or have a choice of either)
-## gsettings set org.mwptools.planner speech-api 'speechd'
-## or (default)
-## gsettings set org.mwptools.planner speech-api 'espeak'
-
 # apt $CONFIRM install libspeechd-dev
 
 ## for flite as the text to speech API
@@ -73,7 +62,7 @@ apt $CONFIRM install ruby ruby-json
 ## *OR* for MQTT (BulletGCSS) protocol
 # apt $CONFIRM install libmosquitto-dev
 
-## For plot-elevation.rb
+## For plot-elevations
 apt $CONFIRM install gnuplot
 
 ## To use KMZ as an overlay format, you need 'unzip

@@ -31,8 +31,9 @@ For any other distribution / platform / OS, any of the above documents should gi
 * libadwaita-1 (1.5)
 * libsecret-1
 * librsvg
-* sdl2
+* sdl2 or (preferred) sdl3 / sdl2-compat.
 * gstreamer / gst-plugins-base-libs etc.
+* espeak or (preferred) espeak-ng on POSIX platforms.
 * readline
 
 Numbers is parenthesis indicate a minimum version. Modern OS should be able to satisfy these requirements.

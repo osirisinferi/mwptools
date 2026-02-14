@@ -3,12 +3,14 @@ Text to Speech
 
 ## Overview
 
-A built in speech library may be dynamically loaded at run time by setting the setting `speech-api` to `platform`.
+A built in speech library may be (dynamically) loaded at run time by setting the setting `speech-api` to `platform`.
 
-* Posix: Espeak / Espeak-ng
+* Posix: espeak / espeak-ng
 * Windows: SAPI
 
 Otherwise, an external `TTS` (Text to speech) application may be defined by the `--voice-command` option.
+
+In most cases, using `speech-api` set to `platform` will be sufficient.
 
 ### External Commands
 

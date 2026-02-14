@@ -121,7 +121,7 @@ Also included (replay tools):
 
 #### Audio
 
-Selecting "platform" from Settings, uses Microsoft SAPI (default values). Otherwise a spawned "audio (text to speech) helper" can be used. The following (third party) tools are suitable.
+Selecting `platform` from Setting `speech-api` uses Microsoft SAPI (with system default values). Otherwise a spawned "audio (text to speech) helper" can be used. The following (third party) tools are suitable.
 
 * The Msys2 `espeak-ng` works well:
     ```
@@ -144,6 +144,8 @@ Selecting "platform" from Settings, uses Microsoft SAPI (default values). Otherw
 #### Terrain Plots (Terrain Analysis / Line of sight)
 
 Requires a third party `gnuplot`. The `gnuplot` in Mys2 behaves somewhat strangely and is not suitable. [Gnuplot Windows binary](http://tmacchant33.starfree.jp/gnuplot_bin.html). Install the **Msys2 version**.
+
+In most cases, just use `platform` (Microsoft SAPI).
 
 #### PATH
 

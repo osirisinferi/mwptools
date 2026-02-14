@@ -38,10 +38,6 @@ optdepends=('blackbox-tools-git: Replay Blackbox files (AUR)'
 	    "${MINGW_PACKAGE_PREFIX}-gnuplot: Mission Elevation plots"
 	    "${MINGW_PACKAGE_PREFIX}-ruby: Various analysis tools"
 	    "${MINGW_PACKAGE_PREFIX}-paho-mqtt-c-git: Alternative MQTT library (AUR)"
-	    "${MINGW_PACKAGE_PREFIX}-espeak: speech synth"
-	    "${MINGW_PACKAGE_PREFIX}-espeak-ng-espeak: espeak alternative"
-	    "${MINGW_PACKAGE_PREFIX}-speech-dispatcher: espeak alternative"
-	    "${MINGW_PACKAGE_PREFIX}-flite: espeak alternative"
   )
 provides=("$_pkgname")
 conflicts=("$_pkgname")
