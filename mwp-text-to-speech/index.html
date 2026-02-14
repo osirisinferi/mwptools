@@ -1729,12 +1729,13 @@
 
 <h1 id="text-to-speech">Text to Speech<a class="headerlink" href="#text-to-speech" title="Permanent link">#</a></h1>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">#</a></h2>
-<p>A built in speech library may be dynamically loaded at run time by setting the setting <code>speech-api</code> to <code>platform</code>.</p>
+<p>A built in speech library may be (dynamically) loaded at run time by setting the setting <code>speech-api</code> to <code>platform</code>.</p>
 <ul>
-<li>Posix: Espeak / Espeak-ng</li>
+<li>Posix: espeak / espeak-ng</li>
 <li>Windows: SAPI</li>
 </ul>
 <p>Otherwise, an external <code>TTS</code> (Text to speech) application may be defined by the <code>--voice-command</code> option.</p>
+<p>In most cases, using <code>speech-api</code> set to <code>platform</code> will be sufficient.</p>
 <h3 id="external-commands">External Commands<a class="headerlink" href="#external-commands" title="Permanent link">#</a></h3>
 <p>Any external speech command should:</p>
 <ul>
