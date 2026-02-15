@@ -20,7 +20,6 @@
 public class MWPSettings : GLib.Object {
     public Settings settings {get; set;}
     private const string sname = "org.stronnag.mwp";
-	//    private SettingsSchema schema;
     public double latitude {get; set; default=0.0;}
     public double longitude {get; set; default=0.0;}
     public uint loiter {get; set; default=30;}
@@ -278,8 +277,8 @@ public class MWPSettings : GLib.Object {
 			});
 
 		msp2_adsb = settings.get_enum("msp2-adsb");
-		settings.changed["msp2_adsb"].connect (() => {
-				msp2_adsb = settings.get_enum("msp2_adsb");
+		settings.changed["msp2-adsb"].connect (() => {
+				msp2_adsb = settings.get_enum("msp2-adsb");
 			});
 
 		view_mode = settings.get_enum("view-mode");
@@ -289,6 +288,9 @@ public class MWPSettings : GLib.Object {
 		pane_type = settings.get_enum("sidebar-type");
 		smartport_fuel = settings.get_enum("smartport-fuel-unit");
 		radar_alert_audio = settings.get_enum("radar-alert-audio");
+		settings.changed["radar-alert-audio"].connect (() => {
+				radar_alert_audio = settings.get_enum("radar-alert-audio");
+			});
 
 		devices = settings.get_strv ("device-names");
 		if (devices == null) {
