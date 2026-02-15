@@ -567,6 +567,11 @@ namespace Radar {
 
 			altdd.selected = Mwp.conf.radar_alert_audio;
 
+			Mwp.conf.settings.changed["radar-alert-audio"].connect(() =>  {
+					Mwp.conf.radar_alert_audio = Mwp.conf.settings.get_enum("radar-alert-audio");
+					altdd.selected = Mwp.conf.radar_alert_audio;
+				});
+
 			altdd.notify["selected"].connect(() => {
 					Mwp.conf.radar_alert_audio = (int)altdd.selected;
 					Mwp.conf.settings.set_enum("radar-alert-audio", (int)altdd.selected);

@@ -272,24 +272,37 @@ public class MWPSettings : GLib.Object {
 
     public MWPSettings() {
 		forward = settings.get_enum("forward");
-		settings.changed["forward"].connect (() => {
-				forward = settings.get_enum("forward");
-			});
-
 		msp2_adsb = settings.get_enum("msp2-adsb");
-		settings.changed["msp2-adsb"].connect (() => {
-				msp2_adsb = settings.get_enum("msp2-adsb");
-			});
-
 		view_mode = settings.get_enum("view-mode");
 		speak_amps = settings.get_enum("speak-amps");
 		show_sticks = settings.get_enum("show-sticks");
-
-		pane_type = settings.get_enum("sidebar-type");
 		smartport_fuel = settings.get_enum("smartport-fuel-unit");
 		radar_alert_audio = settings.get_enum("radar-alert-audio");
-		settings.changed["radar-alert-audio"].connect (() => {
-				radar_alert_audio = settings.get_enum("radar-alert-audio");
+		pane_type = settings.get_enum("sidebar-type");
+
+		settings.changed.connect((s) => {
+				switch(s) {
+				case "forward":
+				forward = settings.get_enum("forward");
+				break;
+				case "msp2-adsb":
+				msp2_adsb = settings.get_enum("msp2-adsb");
+				break;
+				case "view-mode":
+				view_mode = settings.get_enum("view-mode");
+				break;
+				case "speak-amps":
+				speak_amps = settings.get_enum("speak-amps");
+				break;
+				case "show-sticks":
+				show_sticks = settings.get_enum("show-sticks");
+				break;
+				case "smartport-fuel-unit":
+				smartport_fuel = settings.get_enum("smartport-fuel-unit");
+				break;
+				default:
+				break;
+				}
 			});
 
 		devices = settings.get_strv ("device-names");
