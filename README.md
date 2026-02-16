@@ -88,3 +88,7 @@ GPL v3 or later
 
 * IRC [irc.libera.chat #mwptools](ircs://irc.libera.chat/mwptools)
 * Codeberg [Issues / Discussions](https://codeberg.org/stronnag/mwptools/issues)
+
+## Repository Feed
+
+* [RSS Feed](https://codeberg.org/stronnag/mwptools.rss)
