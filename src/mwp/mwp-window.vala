@@ -906,6 +906,11 @@ namespace Mwp {
 			}
 		}
 
+		private void do_geo_search() {
+			var w = new GeoSearchWindow();
+			w.present();
+		}
+
 		private void setup_accels(Adw.Application app) {
 			GLib.ActionEntry[] winacts = {
 				{"quit",  Mwp.window.close},
@@ -968,6 +973,7 @@ namespace Mwp {
 				{"trackdump", do_trackdump},
 				{"msprc", do_msprc},
 				{"show-channels", do_show_channels},
+				{"geosearch", do_geo_search},
 			};
 
             add_action_entries (winacts, this);

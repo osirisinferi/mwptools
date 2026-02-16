@@ -77,6 +77,7 @@ mwpsrcs = files('mwp-about.vala', 'mwp-ah_widget.vala', 'mwp-css.vala',
                 'mwp-boxed.vala',
                 'mwp-video-viewer.vala',
                 'mwp-moving-circle.vala',
+                'mwp-geosearch.vala',
                )
 
 adwaita = dependency ('libadwaita-1', version: '>= 1.5')
