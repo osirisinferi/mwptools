@@ -69,6 +69,7 @@ The following tables summarise the available menu options. Where usage is not ob
 | Zoom to Mission | Zooms the map to the currently loaded mission |
 | Set location as default | Sets the current location as the default (startup) location |
 | Centre on position ... | Shows the ["Centre on Position" selector and "favourite places" editor"](misc-ui-elements.md#favourite-places) |
+| Location Search ... | Invokes a free text [geo-location search](geosearch.md)
 | Measure Distance | Invokes the distance measurement tool |
 | GPS Statistics | Displays FC GPS status (rate, packets, errors, timeouts, HDOP/EPV/EPH) |
 | ADSB/Radar Vehicle List | Displays the [ADSB / Radar (inav radar etc.) tote](mwp-Radar-View.md) |
