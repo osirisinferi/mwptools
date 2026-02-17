@@ -8,10 +8,14 @@ public struct LocData {
 
 public class GeoSearchWindow : Adw.Window {
 	LocData []ld;
+	Gtk.Button sbutton;
+	Gtk.Entry entry;
+	Gtk.ProgressBar pbar;
 	public GeoSearchWindow() {
 		ld = {};
 		title = "Geo Search";
 		default_width = 720;
+		set_transient_for(Mwp.window);
 		var tbox = new Adw.ToolbarView();
 		var headerBar = new Adw.HeaderBar();
 		tbox.add_top_bar(headerBar);
@@ -23,27 +27,57 @@ public class GeoSearchWindow : Adw.Window {
 		l0.use_markup = true;
 		l0.hexpand = false;
 		grid.attach (l0, 0, 0);
-		var ent = new Gtk.Entry();
-		ent.placeholder_text = "field1+field2+fieldN";
-		ent.hexpand=true;
-		grid.attach (ent, 1, 0);
-		var b1 = new Gtk.Button.with_label("Search");
-		b1.halign = Gtk.Align.END;
-		b1.hexpand = true;
+		entry = new Gtk.Entry();
+		entry.placeholder_text = "field1+field2+fieldN";
+		entry.hexpand=true;
+		grid.attach (entry, 1, 0);
+		sbutton = new Gtk.Button.with_label("Search");
+		sbutton.halign = Gtk.Align.END;
+		sbutton.hexpand = true;
 		btnbox.hexpand = true;
-		btnbox.append(b1);
+		btnbox.append(sbutton);
 		btnbox.add_css_class("toolbar");
 		tbox.add_bottom_bar(btnbox);
 		tbox.set_content(grid);
 
-		b1.clicked.connect(() => {
-				if(ent.text.length > 0) {
-					this.perform_search.begin(ent.text, (obj,res) => {
-							this.perform_search.end(res);
-						});
-				}
+		sbutton.clicked.connect(() => {
+				execute_search();
 			});
+		entry.activate.connect(() => {
+				execute_search();
+			});
+
+		var urllab = new Gtk.Label(null);
+		urllab.set_markup("Search by <a href=\"https://nominatim.org/release-docs/latest/api/Search/\" title=\"Nominatim\">Nominatim</a>");
+		urllab.xalign = 1.0f;
+		grid.attach(urllab,1, 2);
+
+		pbar = new Gtk.ProgressBar();
+		pbar.text = "Searching ...";
+		pbar.show_text = true;
+		grid.attach(pbar,1, 1);
+		pbar.visible = false;
 		set_content(tbox);
+	}
+
+	private void execute_search() {
+		if(entry.text.length > 0) {
+			uint tid = 0;
+			sbutton.sensitive = false;
+			pbar.visible = true;
+			tid = Timeout.add(200, () => {
+					pbar.pulse();
+					return true;
+				});
+
+			this.perform_search.begin(entry.text, (obj,res) => {
+					this.perform_search.end(res);
+					sbutton.sensitive = true;
+					Source.remove(tid);
+					tid = 0;
+					pbar.visible = false;
+				});
+		}
 	}
 
 	async bool perform_search(string s) {
@@ -65,6 +99,9 @@ public class GeoSearchWindow : Adw.Window {
 				show_result((string)u);
 				if (ld.length > 0) {
 					display_result();
+				} else {
+					var wb = new Utils.Warning_box("Query returned no results", 0, this);
+					wb.present();
 				}
 				return true;
 			} else {
