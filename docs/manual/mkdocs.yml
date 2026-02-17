@@ -99,7 +99,7 @@ nav:
       - mwp-area-planner.md
       - mwp_video_player.md
       - mwp-text-to-speech.md
-      - geosearch.md
+      - 'Location Search' : mwp-geosearch.md
       - Fly-By-Home-waypoints-(inav-4-new-feature).md
       - Black-Ops.md
       - mwp-follow-me.md
