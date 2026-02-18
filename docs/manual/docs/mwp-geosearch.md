@@ -32,4 +32,4 @@ Search queries are free text place name search items, separated by `+` sign, for
 
   ![geosearch6](images/geosearch6.avif)
 
-* That is the correct location (Osaka bay).
+* That is the correct location (Osaka bay). The same result would have been obtained with the search query: `Sakai+Osaka+Japan`.

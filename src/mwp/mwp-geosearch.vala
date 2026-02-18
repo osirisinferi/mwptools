@@ -4,6 +4,7 @@ public struct LocData {
 	MapUtils.BoundingBox bb;
 	string ltype;
 	string title;
+	int zoom;
 }
 
 public class GeoSearchWindow : Adw.Window {
@@ -11,6 +12,8 @@ public class GeoSearchWindow : Adw.Window {
 	Gtk.Button sbutton;
 	Gtk.Entry entry;
 	Gtk.ProgressBar pbar;
+	Gtk.Label errlab;
+
 	public GeoSearchWindow() {
 		ld = {};
 		title = "Geo Search";
@@ -47,6 +50,10 @@ public class GeoSearchWindow : Adw.Window {
 				execute_search();
 			});
 
+		entry.changed.connect(() => {
+				errlab.visible = false;
+			});
+
 		var urllab = new Gtk.Label(null);
 		urllab.set_markup("Search by <a href=\"https://nominatim.org/release-docs/latest/api/Search/\" title=\"Nominatim\">Nominatim</a>");
 		urllab.xalign = 1.0f;
@@ -57,6 +64,12 @@ public class GeoSearchWindow : Adw.Window {
 		pbar.show_text = true;
 		grid.attach(pbar,1, 1);
 		pbar.visible = false;
+
+		errlab = new Gtk.Label(null);
+		errlab.add_css_class("error");
+		grid.attach(errlab,1, 3, 2);
+		errlab.visible = false;
+
 		set_content(tbox);
 	}
 
@@ -81,16 +94,17 @@ public class GeoSearchWindow : Adw.Window {
 	}
 
 	async bool perform_search(string s) {
+		string? emsg = null;
+		bool res = false;
 		var es = Uri.escape_string (s);
 		StringBuilder sb = new StringBuilder("https://nominatim.openstreetmap.org/search?q=");
 		sb.append(es);
 		sb.append("&format=jsonv2");
-		var session = new Soup.Session ();
-
 		var uri = sb.str;
+
+		var session = new Soup.Session ();
 		var msg = new Soup.Message ("GET", uri);
 		msg.get_request_headers().append("User-Agent", "mwp-find_my_place 0.1");
-
 		try {
 			var byt = yield session.send_and_read_async (msg, Priority.DEFAULT, null);
 			if (msg.status_code == 200) {
@@ -99,19 +113,26 @@ public class GeoSearchWindow : Adw.Window {
 				show_result((string)u);
 				if (ld.length > 0) {
 					display_result();
+					res = true;
 				} else {
-					var wb = new Utils.Warning_box("Query returned no results", 0, this);
-					wb.present();
+					emsg = "Query returned no results";
 				}
-				return true;
 			} else {
-				MWPLog.message("GeoSearch failed %s %u %s\n", uri, msg.status_code, msg.reason_phrase);
-				return false;
+				emsg = "Network error %s %u %s".printf(uri, msg.status_code, msg.reason_phrase);
 			}
 		} catch (Error e) {
-			MWPLog.message("GeoSearch fails: %s %s (q:%u/c:%d)\n", uri, e.message, e.domain, e.code);
-			return false;
+			emsg = "Network error: %s %s".printf(uri, e.message);
 		}
+		if (res == false) {
+			if(emsg != null) {
+				MWPLog.message("GeoSearch %s\n", emsg);
+			} else {
+				emsg = "Unknown error";
+			}
+			errlab.label = emsg;
+			errlab.visible = true;
+		}
+		return res;
 	}
 
 	private void display_result() {
@@ -124,7 +145,7 @@ public class GeoSearchWindow : Adw.Window {
 		var lbox = new Gtk.ListBox();
 		foreach (var ir in ld) {
 			var lb = new Gtk.ListBoxRow();
-			var str = "%s\nType: %s\nCentre: %f %f\nBounding Box: ll=(%f, %f) ur=(%f, %f)\n".printf(ir.title, ir.ltype, ir.lat, ir.lon, ir.bb.minlat, ir.bb.minlon, ir.bb.maxlat, ir.bb.maxlon);
+			var str = "%s\nType: %s\nCentre: %f %f\nBounding Box: ll=(%f, %f) ur=(%f, %f), Zoom=%d\n".printf(ir.title, ir.ltype, ir.lat, ir.lon, ir.bb.minlat, ir.bb.minlon, ir.bb.maxlat, ir.bb.maxlon, ir.zoom);
 			var sval = new Gtk.Label(str);
 			sval.xalign = 0;
 			lb.set_child(sval);
@@ -142,10 +163,7 @@ public class GeoSearchWindow : Adw.Window {
 		vbox.append(sw);
 		lbox.row_activated.connect((row)  => {
 				var i = row.get_index();
-				//var str = "%s\nType: %s\n,Centre: %f %f\nBounding Box: ll=(%f, %f) ur=(%f, %f)\n".printf(ld[i].title, ld[i].ltype, ld[i].lat, ld[i].lon, ld[i].bb.minlat, ld[i].bb.minlon, ld[i].bb.maxlat, ld[i].bb.maxlon);
-				//print("%s\n", str);
-				var z= MapUtils.evince_zoom(ld[i].bb);
-				MapUtils.centre_on(ld[i].lat, ld[i].lon, z);
+				MapUtils.centre_on(ld[i].lat, ld[i].lon, ld[i].zoom);
 				Mwp.set_pos_label(Mwp.clat, Mwp.clon);
 				w.close();
 				this.close();
@@ -161,35 +179,38 @@ public class GeoSearchWindow : Adw.Window {
 			parser.load_from_data (js);
 			var ra = parser.get_root ().get_array ();
 			foreach (var node in ra.get_elements ()) {
-				LocData l = {};
 				var obj = node.get_object ();
-				var k = obj.get_string_member ("display_name");
-				var la = double.parse(obj.get_string_member ("lat"));
-				var lo = double.parse(obj.get_string_member ("lon"));
-				var bba = obj.get_array_member("boundingbox");
-				l.title = k;
-				var t = obj.get_string_member ("type");
-				l.ltype = t;
-				l.lat = la;
-				l.lon = lo;
-				bba.foreach_element ((a,i,n) => {
-						var vstr = (string)n.get_string();
-						switch (i) {
-						case 0:
-							l.bb.minlat = double.parse(vstr);
-							break;
-						case 1:
-							l.bb.maxlat = double.parse(vstr);
-							break;
-						case 2:
-							l.bb.minlon = double.parse(vstr);
-							break;
-						case 3:
-							l.bb.maxlon = double.parse(vstr);
-							break;
-						}
-					});
-				res += l;
+				if(obj.has_member("display_name") &&
+				   obj.has_member("lat") &&
+				   obj.has_member("lon") &&
+				   obj.has_member("type") &&
+				   obj.has_member("boundingbox")) {
+					LocData l = {};
+					l.title = obj.get_string_member ("display_name");
+					l.lat = double.parse(obj.get_string_member ("lat"));
+					l.lon = double.parse(obj.get_string_member ("lon"));
+					l.ltype = obj.get_string_member ("type");
+					var bba = obj.get_array_member("boundingbox");
+					bba.foreach_element ((a,i,n) => {
+							var vstr = (string)n.get_string();
+							switch (i) {
+							case 0:
+								l.bb.minlat = double.parse(vstr);
+								break;
+							case 1:
+								l.bb.maxlat = double.parse(vstr);
+								break;
+							case 2:
+								l.bb.minlon = double.parse(vstr);
+								break;
+							case 3:
+								l.bb.maxlon = double.parse(vstr);
+								break;
+							}
+						});
+					l.zoom = MapUtils.evince_zoom(l.bb);
+					res += l;
+				}
 			}
 		} catch (Error e) {
 			stderr.printf ("err: %s\n", e.message);
@@ -197,23 +218,3 @@ public class GeoSearchWindow : Adw.Window {
 		ld = res;
 	}
 }
-
-
-/*
-  MapUtils.centre_on(pi.lat, pi.lon);
-  Mwp.set_pos_label(Mwp.clat, Mwp.clon);
-  var z= MapUtils.evince_zoom(bbox);
-  MapUtils.centre_on(bbox.get_centre_latitude(), bbox.get_centre_longitude(), z);
- */
-
-/***********
-int main (string[] args) {
-    Gtk.init ();
-	var w = new WLWindow(args[1:]);
-	w.present();
-	var ml = MainContext.@default();
-    while(Gtk.Window.get_toplevels().get_n_items() > 0) {
-      ml.iteration(true);
-    }
-    return 0;
-************/
